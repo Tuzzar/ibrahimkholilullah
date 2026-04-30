@@ -193,39 +193,42 @@ const Index = () => {
 
         <div className="absolute inset-0 hero-noise opacity-[0.025] pointer-events-none" />
         <div
-          className="hidden md:block absolute left-12 top-0 bottom-0 w-px pointer-events-none"
+          className="hidden md:block absolute right-12 top-0 bottom-0 w-px pointer-events-none"
           style={{
             background:
               "linear-gradient(to bottom, transparent 20%, hsl(var(--border)) 50%, transparent 90%)",
           }}
         />
 
-        <p
-          className="relative text-[10px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
-          style={{ animationDelay: "0.2s" }}
-        >
-          Dhaka, Bangladesh &nbsp;·&nbsp; Personal Studio
-        </p>
-        <h1
-          className="relative font-serif-display font-light leading-[0.9] tracking-tight mb-9 animate-fade-up"
-          style={{ animationDelay: "0.4s", fontSize: "clamp(3.5rem, 9vw, 7.5rem)" }}
-        >
-          Ibrahim<br />
-          <em className="italic text-gold">Kholilullah</em>
-        </h1>
-        <div
-          className="relative w-[60px] h-px bg-border mb-8 animate-fade-up"
-          style={{ animationDelay: "0.6s" }}
-        />
-        <p
-          className="relative text-[11px] tracking-[2.5px] uppercase text-txm leading-[2.5] animate-fade-up"
-          style={{ animationDelay: "0.75s" }}
-        >
-          Web Designer &nbsp;·&nbsp; Calligraphy Artist &nbsp;·&nbsp; Photographer<br />
-          Graphics Designer &nbsp;·&nbsp; Meta Ads &nbsp;·&nbsp; E-Commerce
-        </p>
+        {/* Content moved to RIGHT side so it doesn't overlap the portrait on the left */}
+        <div className="relative w-full md:w-[55%] lg:w-[50%] md:ml-auto md:text-right">
+          <p
+            className="text-[10px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
+            style={{ animationDelay: "0.2s" }}
+          >
+            Dhaka, Bangladesh &nbsp;·&nbsp; Personal Studio
+          </p>
+          <h1
+            className="font-serif-display font-light leading-[0.9] tracking-tight mb-9 animate-fade-up"
+            style={{ animationDelay: "0.4s", fontSize: "clamp(3.5rem, 9vw, 7.5rem)" }}
+          >
+            Ibrahim<br />
+            <em className="italic text-gold">Kholilullah</em>
+          </h1>
+          <div
+            className="w-[60px] h-px bg-border mb-8 animate-fade-up md:ml-auto"
+            style={{ animationDelay: "0.6s" }}
+          />
+          <p
+            className="text-[11px] tracking-[2.5px] uppercase text-txm leading-[2.5] animate-fade-up"
+            style={{ animationDelay: "0.75s" }}
+          >
+            Web Designer &nbsp;·&nbsp; Calligraphy Artist &nbsp;·&nbsp; Photographer<br />
+            Graphics Designer &nbsp;·&nbsp; Meta Ads &nbsp;·&nbsp; E-Commerce
+          </p>
+        </div>
 
-        <div className="hidden md:flex absolute right-11 bottom-12 flex-col items-center gap-2">
+        <div className="hidden md:flex absolute left-11 bottom-12 flex-col items-center gap-2">
           <span className="text-[9px] tracking-[3px] uppercase text-txf [writing-mode:vertical-rl]">
             Scroll
           </span>
