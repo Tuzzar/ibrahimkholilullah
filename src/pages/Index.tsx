@@ -421,7 +421,7 @@ const Index = () => {
                     </span>
                   </div>
                 )
-              )}
+              ))}
             </div>
 
             <div className="bg-bgc border border-border p-8 md:p-10">
