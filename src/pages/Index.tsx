@@ -86,7 +86,7 @@ const Index = () => {
               <li key={i.l}>
                 <a
                   href={i.h}
-                  className="text-[10px] tracking-[2.5px] uppercase text-txm hover:text-gold transition-colors"
+                  className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
                 >
                   {i.l}
                 </a>
@@ -95,7 +95,7 @@ const Index = () => {
           </ul>
           <a
             href={`mailto:${EMAIL}`}
-            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
           >
             Hire Me
           </a>
@@ -132,7 +132,7 @@ const Index = () => {
                 <a
                   href={i.h}
                   onClick={() => setMenuOpen(false)}
-                  className="block py-3 text-[11px] tracking-[2.5px] uppercase text-txm hover:text-gold transition-colors"
+                  className="block py-3 text-[11px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
                 >
                   {i.l}
                 </a>
@@ -142,7 +142,7 @@ const Index = () => {
               <a
                 href={`mailto:${EMAIL}`}
                 onClick={() => setMenuOpen(false)}
-                className="block py-3 text-[11px] tracking-[2.5px] uppercase text-gold"
+                className="block py-3 text-[11px] tracking-[2.5px] uppercase font-semibold text-gold"
               >
                 Hire Me →
               </a>
