@@ -395,6 +395,12 @@ const Index = () => {
                     href={c.h}
                     target={c.ext ? "_blank" : undefined}
                     rel={c.ext ? "noreferrer noopener" : undefined}
+                    onClick={(e) => {
+                      if (c.ext) {
+                        e.preventDefault();
+                        window.open(c.h, "_blank", "noopener,noreferrer");
+                      }
+                    }}
                     className="py-5 border-b border-border flex justify-between items-center gap-4 group cursor-pointer"
                   >
                     <span className="text-[10px] tracking-[2px] uppercase text-txf shrink-0">
