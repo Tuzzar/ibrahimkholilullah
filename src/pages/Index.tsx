@@ -389,28 +389,38 @@ const Index = () => {
                 { l: "Location", v: "Dhaka, Bangladesh" },
                 { l: "Availability", v: "Open for projects", open: true },
               ].map((c) => (
-                <div
-                  key={c.l}
-                  className="py-5 border-b border-border flex justify-between items-center"
-                >
-                  <span className="text-[10px] tracking-[2px] uppercase text-txf">{c.l}</span>
-                  {c.h ? (
-                    <a
-                      href={c.h}
-                      target={c.ext ? "_blank" : undefined}
-                      rel={c.ext ? "noreferrer" : undefined}
-                      className="text-[13px] text-txm hover:text-gold transition-colors"
-                    >
+                c.h ? (
+                  <a
+                    key={c.l}
+                    href={c.h}
+                    target={c.ext ? "_blank" : undefined}
+                    rel={c.ext ? "noreferrer noopener" : undefined}
+                    className="py-5 border-b border-border flex justify-between items-center gap-4 group cursor-pointer"
+                  >
+                    <span className="text-[10px] tracking-[2px] uppercase text-txf shrink-0">
+                      {c.l}
+                    </span>
+                    <span className="text-[13px] text-txm group-hover:text-gold transition-colors text-right break-all">
                       {c.v}
-                    </a>
-                  ) : (
+                    </span>
+                  </a>
+                ) : (
+                  <div
+                    key={c.l}
+                    className="py-5 border-b border-border flex justify-between items-center gap-4"
+                  >
+                    <span className="text-[10px] tracking-[2px] uppercase text-txf shrink-0">
+                      {c.l}
+                    </span>
                     <span
-                      className={`text-[13px] ${c.open ? "text-[hsl(120_18%_51%)]" : "text-txm"}`}
+                      className={`text-[13px] text-right ${
+                        c.open ? "text-[hsl(120_18%_51%)]" : "text-txm"
+                      }`}
                     >
                       {c.v}
                     </span>
-                  )}
-                </div>
+                  </div>
+                )
               ))}
             </div>
 
