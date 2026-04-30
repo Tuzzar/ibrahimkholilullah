@@ -243,10 +243,10 @@ const Index = () => {
       <Fade>
         <div className="grid grid-cols-2 md:grid-cols-4 border-t border-b border-border">
           {[
-            { n: "14+", l: "Total Projects" },
-            { n: "4+", l: "Live Websites" },
-            { n: "12+", l: "Happy Clients" },
-            { n: "6Y+", l: "Experience" },
+            { n: "14+", l: "Completed Projects" },
+            { n: "4+", l: "Ongoing Projects" },
+            { n: "18+", l: "Developed Websites" },
+            { n: "6+ Years", l: "Professional Experience" },
           ].map((s, i) => (
             <div
               key={s.l}
