@@ -19,6 +19,14 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        gold: "hsl(var(--gold))",
+        goldm: "hsl(var(--goldm))",
+        tx:  "hsl(var(--tx))",
+        txm: "hsl(var(--txm))",
+        txf: "hsl(var(--txf))",
+        bgc: "hsl(var(--bgc))",
+        bgh: "hsl(var(--bgh))",
+        brs: "hsl(var(--brs))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -84,6 +92,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-up": "fade-up 0.9s ease both",
+        "scroll-line": "scroll-line 2.4s ease-in-out infinite",
       },
     },
   },

@@ -2,56 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Ibrahim Kholilullah — Personal Studio Design System
+   Dark luxury theme with gold accents. All colors HSL.
 */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Surfaces */
+    --background: 0 0% 6%;            /* near-black */
+    --foreground: 40 18% 88%;         /* soft warm white */
+    --bgc: 0 0% 8%;                   /* card surface */
+    --bgh: 0 0% 10%;                  /* hover surface */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Text scale (lightened a bit per user request) */
+    --tx:  40 18% 92%;                /* primary text — bright */
+    --txm: 40 10% 78%;                /* muted text — was much darker, now lighter */
+    --txf: 40 8%  62%;                /* faint labels — was very dark, now readable */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* Gold accent */
+    --gold:  38 55% 62%;
+    --goldm: 38 45% 50%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Borders */
+    --border: 40 8% 18%;
+    --brs:    40 8% 16%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* shadcn defaults mapped to theme */
+    --card: 0 0% 8%;
+    --card-foreground: 40 18% 92%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 40 18% 92%;
+    --primary: 38 55% 62%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 18% 92%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 40 10% 70%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 40 18% 92%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 18% 92%;
+    --input: 40 8% 18%;
+    --ring: 38 55% 62%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -101,5 +105,34 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .font-serif-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .font-body { font-family: 'Inter', system-ui, sans-serif; }
+
+  .hero-noise {
+    background-image: radial-gradient(hsl(var(--tx) / 0.4) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  .fade-init { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .fade-visible { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scroll-line {
+    0%   { transform: scaleY(0); transform-origin: top; }
+    50%  { transform: scaleY(1); transform-origin: top; }
+    51%  { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
   }
 }
