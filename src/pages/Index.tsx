@@ -1,16 +1,445 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useEffect, useRef, useState } from "react";
+import portrait from "@/assets/ibrahim-portrait.jpg";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const EMAIL = "contact@ibrahimkholilullah.com";
+const WHATSAPP_NUM = "+8801758891503";
+const WHATSAPP_LINK = "https://wa.me/8801758891503";
+const FACEBOOK = "https://www.facebook.com/ibrahimkholilullah76";
+const INSTAGRAM = "https://www.instagram.com/ibrahimkholilullah.official";
+const INSTAGRAM_HANDLE = "@ibrahimkholilullah.official";
+
+const useFadeIn = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("fade-visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+};
+
+const Fade = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => {
+  const ref = useFadeIn();
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div ref={ref} className={`fade-init ${className}`}>
+      {children}
     </div>
   );
 };
 
-const Index = PlaceholderIndex;
+const Index = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const services = [
+    { n: "01", name: "Web Design & Development", desc: "Pixel-perfect, responsive websites built for impact, speed, and conversion." },
+    { n: "02", name: "Calligraphy & Acrylic Art", desc: "Hand-crafted lettering, custom acrylic pieces, and typographic art for brands and interiors." },
+    { n: "03", name: "Graphics Design", desc: "Brand identity, social media visuals, and storytelling design that speaks before words." },
+    { n: "04", name: "Photography & Video", desc: "Product, portrait, and content photography. Visual storytelling that converts." },
+    { n: "05", name: "Meta Ads & Marketing", desc: "Targeted Facebook & Instagram ad campaigns — structured to convert and scale your business." },
+    { n: "06", name: "New Business Support", desc: "E-commerce setup, brand launch, and full support for businesses starting fresh." },
+  ];
+
+  const process = [
+    { n: "01", t: "Discover", d: "Understanding your brand, goals, and audience before a single pixel is placed." },
+    { n: "02", t: "Design", d: "Crafting a visual direction that feels intentional, premium, and uniquely yours." },
+    { n: "03", t: "Deliver", d: "Clean handoff — live, tested, and ready to represent you online." },
+    { n: "04", t: "Grow", d: "Ongoing support — ads, content, and strategy to keep momentum going." },
+  ];
+
+  const tags = ["Web Design", "Calligraphy", "Meta Ads", "Photography", "E-Commerce", "Branding", "Video Content"];
+
+  return (
+    <div className="min-h-screen bg-background text-tx font-body">
+      {/* NAV */}
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 transition-colors ${
+          scrolled ? "border-b border-border" : "border-b border-transparent"
+        }`}
+      >
+        <div className="flex items-center justify-between px-6 md:px-12 py-5">
+          <span className="font-serif-display text-lg font-light text-tx tracking-wide">Ibrahim Kholilullah</span>
+          <ul className="hidden md:flex gap-10 list-none">
+            {[
+              { l: "About", h: "#about" },
+              { l: "Services", h: "#services" },
+              { l: "Process", h: "#process" },
+              { l: "Contact", h: "#contact" },
+            ].map((i) => (
+              <li key={i.l}>
+                <a
+                  href={i.h}
+                  className="text-[10px] tracking-[2.5px] uppercase text-txm hover:text-gold transition-colors"
+                >
+                  {i.l}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+          >
+            Hire Me
+          </a>
+          {/* Mobile menu toggle */}
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((o) => !o)}
+            className="md:hidden flex flex-col justify-center items-center gap-[5px] w-9 h-9 -mr-2"
+          >
+            <span
+              className={`block w-5 h-px bg-tx transition-transform ${menuOpen ? "translate-y-[3px] rotate-45" : ""}`}
+            />
+            <span
+              className={`block w-5 h-px bg-tx transition-transform ${menuOpen ? "-translate-y-[3px] -rotate-45" : ""}`}
+            />
+          </button>
+        </div>
+        {/* Mobile menu */}
+        <div
+          className={`md:hidden overflow-hidden transition-[max-height] duration-300 border-t border-border ${
+            menuOpen ? "max-h-96" : "max-h-0 border-transparent"
+          }`}
+        >
+          <ul className="flex flex-col list-none px-6 py-4">
+            {[
+              { l: "About", h: "#about" },
+              { l: "Services", h: "#services" },
+              { l: "Process", h: "#process" },
+              { l: "Contact", h: "#contact" },
+            ].map((i) => (
+              <li key={i.l}>
+                <a
+                  href={i.h}
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-3 text-[11px] tracking-[2.5px] uppercase text-txm hover:text-gold transition-colors"
+                >
+                  {i.l}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={`mailto:${EMAIL}`}
+                onClick={() => setMenuOpen(false)}
+                className="block py-3 text-[11px] tracking-[2.5px] uppercase text-gold"
+              >
+                Hire Me →
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section
+        id="hero"
+        className="min-h-screen flex flex-col justify-end px-6 md:px-12 pb-20 md:pb-24 relative overflow-hidden"
+      >
+        {/* Portrait — top left, blended into dark, no border/circle */}
+        <div className="absolute top-0 left-0 h-[60vh] md:h-[100vh] w-[90vw] md:w-[58vw] lg:w-[52vw] pointer-events-none overflow-hidden">
+          <img
+            src={portrait}
+            alt="Ibrahim Kholilullah"
+            loading="eager"
+            decoding="async"
+            className="w-full h-full object-cover object-center animate-fade-up"
+            style={{
+              animationDelay: "0.1s",
+              filter: "brightness(1.35) contrast(1.1)",
+              maskImage:
+                "radial-gradient(ellipse 90% 95% at 28% 42%, #000 55%, rgba(0,0,0,0.7) 75%, transparent 95%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 90% 95% at 28% 42%, #000 55%, rgba(0,0,0,0.7) 75%, transparent 95%)",
+            }}
+          />
+          {/* Right-side gradient blend into background */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to left, hsl(var(--background)) 0%, hsl(var(--background) / 0.7) 18%, transparent 50%)",
+            }}
+          />
+          {/* Bottom blend */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, hsl(var(--background)) 0%, transparent 35%)",
+            }}
+          />
+        </div>
+
+        <div className="absolute inset-0 hero-noise opacity-[0.025] pointer-events-none" />
+        <div
+          className="hidden md:block absolute left-12 top-0 bottom-0 w-px pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to bottom, transparent 20%, hsl(var(--border)) 50%, transparent 90%)",
+          }}
+        />
+
+        <p
+          className="relative text-[10px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
+          style={{ animationDelay: "0.2s" }}
+        >
+          Dhaka, Bangladesh &nbsp;·&nbsp; Personal Studio
+        </p>
+        <h1
+          className="relative font-serif-display font-light leading-[0.9] tracking-tight mb-9 animate-fade-up"
+          style={{ animationDelay: "0.4s", fontSize: "clamp(3.5rem, 9vw, 7.5rem)" }}
+        >
+          Ibrahim<br />
+          <em className="italic text-gold">Kholilullah</em>
+        </h1>
+        <div
+          className="relative w-[60px] h-px bg-border mb-8 animate-fade-up"
+          style={{ animationDelay: "0.6s" }}
+        />
+        <p
+          className="relative text-[11px] tracking-[2.5px] uppercase text-txm leading-[2.5] animate-fade-up"
+          style={{ animationDelay: "0.75s" }}
+        >
+          Web Designer &nbsp;·&nbsp; Calligraphy Artist &nbsp;·&nbsp; Photographer<br />
+          Graphics Designer &nbsp;·&nbsp; Meta Ads &nbsp;·&nbsp; E-Commerce
+        </p>
+
+        <div className="hidden md:flex absolute right-11 bottom-12 flex-col items-center gap-2">
+          <span className="text-[9px] tracking-[3px] uppercase text-txf [writing-mode:vertical-rl]">
+            Scroll
+          </span>
+          <div
+            className="w-px h-[60px] animate-scroll-line"
+            style={{ background: "linear-gradient(to bottom, hsl(var(--gold)), transparent)" }}
+          />
+        </div>
+      </section>
+
+      {/* STATS */}
+      <Fade>
+        <div className="grid grid-cols-2 md:grid-cols-4 border-t border-b border-border">
+          {[
+            { n: "14+", l: "Total Projects" },
+            { n: "4+", l: "Live Websites" },
+            { n: "12+", l: "Happy Clients" },
+            { n: "6Y+", l: "Experience" },
+          ].map((s, i) => (
+            <div
+              key={s.l}
+              className={`py-9 px-6 text-center border-border ${
+                i < 3 ? "md:border-r" : ""
+              } ${i === 0 ? "border-r" : ""} ${i === 2 ? "border-r" : ""}`}
+            >
+              <div className="font-serif-display text-5xl font-light text-gold leading-none">
+                {s.n}
+              </div>
+              <div className="text-[9px] tracking-[2.5px] uppercase text-txf mt-2">{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </Fade>
+
+      {/* ABOUT */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="about">
+        <Fade>
+          <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
+            <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">About</p>
+            <div>
+              <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+                Not an agency —<br />
+                <em className="italic text-gold">but works like one.</em>
+              </h2>
+              <p className="text-[13.5px] text-txm leading-[1.9] max-w-[520px]">
+                I'm <strong className="text-tx font-normal">Ibrahim Kholilullah</strong>, a multi-disciplinary creative based in Dhaka. With over 6 years of hands-on experience, I work at the intersection of design, art, and digital marketing — helping brands look better, communicate clearly, and grow faster.
+              </p>
+              <p className="text-[13.5px] text-txm leading-[1.9] max-w-[520px] mt-4">
+                I work solo but deliver like a team. Whether you need a website, a campaign, acrylic art, or a completely new brand identity — I handle it end to end, with the care and detail that only a passionate individual brings.
+              </p>
+              <div className="flex flex-wrap gap-2 mt-8">
+                {tags.map((t) => (
+                  <span
+                    key={t}
+                    className="px-3 py-1.5 border border-border text-[10px] tracking-[1.5px] uppercase text-txm rounded-full hover:border-[hsl(var(--goldm))] hover:text-gold transition-all"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Fade>
+      </section>
+
+      {/* SERVICES */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="services">
+        <Fade>
+          <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
+            <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Services</p>
+            <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+              What I<br />
+              <em className="italic text-gold">bring to the table.</em>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 mt-12 border-t border-l border-brs">
+            {services.map((s) => (
+              <div
+                key={s.n}
+                className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"
+              >
+                <p className="font-serif-display text-[10px] tracking-[2px] text-txf mb-4">{s.n}</p>
+                <p className="font-serif-display text-lg font-light text-gold mb-2">{s.name}</p>
+                <p className="text-xs text-txm leading-[1.8]">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Fade>
+      </section>
+
+      {/* PROCESS */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="process">
+        <Fade>
+          <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
+            <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Process</p>
+            <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+              How I<br />
+              <em className="italic text-gold">work with you.</em>
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 mt-10 border-t border-border">
+            {process.map((p, i) => (
+              <div
+                key={p.n}
+                className={`py-8 pr-6 ${i < process.length - 1 ? "border-r border-border" : ""}`}
+              >
+                <div className="font-serif-display text-4xl font-light text-txf leading-none mb-4">
+                  {p.n}
+                </div>
+                <p className="text-[10px] tracking-[2px] uppercase text-tx mb-2">{p.t}</p>
+                <p className="text-xs text-txm leading-[1.8]">{p.d}</p>
+              </div>
+            ))}
+          </div>
+        </Fade>
+      </section>
+
+      {/* QUOTE */}
+      <section className="px-6 md:px-12 py-20 md:py-24 text-center border-b border-border relative overflow-hidden">
+        <div
+          className="font-serif-display absolute top-2 left-1/2 -translate-x-1/2 text-txf opacity-20 pointer-events-none select-none leading-none"
+          style={{ fontSize: "10rem" }}
+        >
+          “
+        </div>
+        <Fade>
+          <p
+            className="font-serif-display font-light italic text-tx leading-[1.45] max-w-[680px] mx-auto mb-6 relative z-10"
+            style={{ fontSize: "clamp(1.5rem, 3.2vw, 2.4rem)" }}
+          >
+            Design is not just what it looks like.<br />
+            Design is how it <em className="text-gold">works for you.</em>
+          </p>
+          <p className="text-[10px] tracking-[3px] uppercase text-txf">
+            — Ibrahim Kholilullah &nbsp;·&nbsp; Personal Studio
+          </p>
+        </Fade>
+      </section>
+
+      {/* CONTACT */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="contact">
+        <Fade>
+          <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
+            <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Contact</p>
+            <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+              Let's create<br />
+              <em className="italic text-gold">something great.</em>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 mt-12 items-start">
+            <div>
+              {[
+                { l: "Email", v: EMAIL, h: `mailto:${EMAIL}` },
+                { l: "WhatsApp", v: WHATSAPP_NUM, h: WHATSAPP_LINK, ext: true },
+                { l: "Instagram", v: INSTAGRAM_HANDLE, h: INSTAGRAM, ext: true },
+                { l: "Facebook", v: "Facebook Profile", h: FACEBOOK, ext: true },
+                { l: "Location", v: "Dhaka, Bangladesh" },
+                { l: "Availability", v: "Open for projects", open: true },
+              ].map((c) => (
+                <div
+                  key={c.l}
+                  className="py-5 border-b border-border flex justify-between items-center"
+                >
+                  <span className="text-[10px] tracking-[2px] uppercase text-txf">{c.l}</span>
+                  {c.h ? (
+                    <a
+                      href={c.h}
+                      target={c.ext ? "_blank" : undefined}
+                      rel={c.ext ? "noreferrer" : undefined}
+                      className="text-[13px] text-txm hover:text-gold transition-colors"
+                    >
+                      {c.v}
+                    </a>
+                  ) : (
+                    <span
+                      className={`text-[13px] ${c.open ? "text-[hsl(120_18%_51%)]" : "text-txm"}`}
+                    >
+                      {c.v}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-bgc border border-border p-8 md:p-10">
+              <p className="font-serif-display text-3xl font-light italic text-gold mb-4 leading-tight">
+                Ready to work<br />together?
+              </p>
+              <p className="text-[13px] text-txm leading-[1.9] mb-7">
+                I'm currently accepting new clients for web design, Meta Ads, calligraphy, and creative projects. Tell me what you're building — let's make it look extraordinary.
+              </p>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-block px-7 py-3 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-medium hover:opacity-80 transition-opacity"
+              >
+                Start a Project →
+              </a>
+            </div>
+          </div>
+        </Fade>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="px-6 md:px-12 py-7 flex flex-col md:flex-row gap-2 justify-between items-center border-t border-border text-center">
+        <span className="font-serif-display text-base font-light text-txf">
+          Ibrahim Kholilullah &nbsp;·&nbsp; Studio
+        </span>
+        <span className="text-[10px] tracking-[2px] uppercase text-txf">
+          Dhaka &nbsp;·&nbsp; Bangladesh &nbsp;·&nbsp; {new Date().getFullYear()}
+        </span>
+      </footer>
+    </div>
+  );
+};
 
 export default Index;
