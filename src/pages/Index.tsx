@@ -329,17 +329,17 @@ const Index = () => {
               <em className="italic text-gold">work with you.</em>
             </h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 mt-10 border-t border-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 mt-10 border-t border-border">
             {process.map((p, i) => (
               <div
                 key={p.n}
-                className={`py-8 px-6 md:px-8 ${i < process.length - 1 ? "border-r border-border" : ""}`}
+                className={`py-8 px-7 sm:px-8 lg:px-12 ${i < process.length - 1 ? "md:border-r border-border" : ""} ${i % 2 === 0 ? "sm:border-r md:border-r" : ""}`}
               >
                 <div className="font-serif-display text-4xl font-light text-txf leading-none mb-4">
                   {p.n}
                 </div>
                 <p className="text-[10px] tracking-[2px] uppercase text-tx mb-2">{p.t}</p>
-                <p className="text-xs text-txm leading-[1.8]">{p.d}</p>
+                <p className="text-xs text-txm leading-[1.9] max-w-[220px]">{p.d}</p>
               </div>
             ))}
           </div>
