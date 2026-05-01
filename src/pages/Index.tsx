@@ -333,7 +333,7 @@ const Index = () => {
             {process.map((p, i) => (
               <div
                 key={p.n}
-                className={`py-8 pr-6 ${i < process.length - 1 ? "border-r border-border" : ""}`}
+                className={`py-8 px-6 md:px-8 ${i < process.length - 1 ? "border-r border-border" : ""}`}
               >
                 <div className="font-serif-display text-4xl font-light text-txf leading-none mb-4">
                   {p.n}
