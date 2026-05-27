@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://ibrahimkholilullah.lovable.app/sitemap.xml
