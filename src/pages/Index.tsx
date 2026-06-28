@@ -79,6 +79,7 @@ const Index = () => {
           <ul className="hidden md:flex gap-10 list-none">
             {[
               { l: "About", h: "#about" },
+              { l: "Projects", h: "/projects" },
               { l: "Services", h: "#services" },
               { l: "Process", h: "#process" },
               { l: "Contact", h: "#contact" },
@@ -124,6 +125,7 @@ const Index = () => {
           <ul className="flex flex-col list-none px-6 py-4">
             {[
               { l: "About", h: "#about" },
+              { l: "Projects", h: "/projects" },
               { l: "Services", h: "#services" },
               { l: "Process", h: "#process" },
               { l: "Contact", h: "#contact" },
