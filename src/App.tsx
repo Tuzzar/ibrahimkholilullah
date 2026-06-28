@@ -7,6 +7,15 @@ import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import About from "./pages/About.tsx";
 import Projects from "./pages/Projects.tsx";
+import Auth from "./pages/Auth.tsx";
+import AdminLayout from "./components/admin/AdminLayout.tsx";
+import Dashboard from "./pages/admin/Dashboard.tsx";
+import AdminProjects from "./pages/admin/AdminProjects.tsx";
+import AdminMessages from "./pages/admin/AdminMessages.tsx";
+import AdminContact from "./pages/admin/AdminContact.tsx";
+import AdminContent from "./pages/admin/AdminContent.tsx";
+import AdminUsers from "./pages/admin/AdminUsers.tsx";
+import { AuthProvider } from "./contexts/AuthContext";
 
 const queryClient = new QueryClient();
 
@@ -16,13 +25,24 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-        <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AuthProvider>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="projects" element={<AdminProjects />} />
+              <Route path="messages" element={<AdminMessages />} />
+              <Route path="contact" element={<AdminContact />} />
+              <Route path="content" element={<AdminContent />} />
+              <Route path="users" element={<AdminUsers />} />
+            </Route>
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
