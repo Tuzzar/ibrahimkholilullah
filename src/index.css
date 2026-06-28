@@ -115,6 +115,10 @@
   .font-serif-display { font-family: 'Cormorant Garamond', Georgia, serif; }
   .font-body { font-family: 'Inter', system-ui, sans-serif; }
 
+  .input {
+    @apply w-full bg-transparent border border-border px-3 py-2 text-tx outline-none focus:border-[hsl(var(--gold))] text-sm;
+  }
+
   .hero-noise {
     background-image: radial-gradient(hsl(var(--tx) / 0.4) 1px, transparent 1px);
     background-size: 3px 3px;
