@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ComingSoonCard, ProjectCard } from "@/components/ProjectCard";
-import { categories, projects } from "@/data/projects";
+import { categories, projects as fallbackProjects, type Project } from "@/data/projects";
+import { supabase } from "@/integrations/supabase/client";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 
@@ -32,6 +33,30 @@ const Projects = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState<(typeof categories)[number]>("All");
   const [gridKey, setGridKey] = useState(0);
+  const [projects, setProjects] = useState<Project[]>(fallbackProjects);
+
+  useEffect(() => {
+    supabase
+      .from("projects")
+      .select("*")
+      .eq("published", true)
+      .order("order_index", { ascending: true })
+      .then(({ data }) => {
+        if (data && data.length) {
+          setProjects(
+            data.map((p: any) => ({
+              id: p.id,
+              title: p.title,
+              category: p.category,
+              cover: p.cover,
+              aspect: p.aspect,
+              live: p.live_url ?? undefined,
+              caseStudy: p.case_study_url ?? undefined,
+            }))
+          );
+        }
+      });
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -41,7 +66,7 @@ const Projects = () => {
 
   const filtered = useMemo(
     () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
-    [filter]
+    [filter, projects]
   );
 
   const heroRef = useFadeIn();
