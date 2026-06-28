@@ -1,59 +1,62 @@
-## SEO Plan — Ibrahim Kholilullah Portfolio
+## Projects Page Plan
 
-সাইটের design, layout, content কিচ্ছু ভাঙবে না। শুধু **invisible/meta level** এ SEO improve করব যাতে Google ভালোভাবে index করতে পারে।
+Apnar existing dark + gold luxury brand (Cormorant Garamond + Inter) match kore notun Projects page banabo.
 
-### কী কী করব
+### 1. Route & Navigation
+- New route: `/projects` (register in `src/App.tsx`)
+- Nav er "Hire Me" pasher menu te "Projects" link add korbo (Index + About duitatei)
 
-**1. `index.html` meta tags optimize**
-- `<title>` — keyword-rich, <60 chars (e.g. "Ibrahim Kholilullah — Web Designer & Calligraphy Artist, Dhaka")
-- `<meta name="description">` — <160 chars, service + location সহ
-- `<meta name="keywords">` — relevant terms
-- `<meta name="author">`, `<link rel="canonical">`
-- Open Graph tags (Facebook/WhatsApp share preview)
-- Twitter Card tags
-- Favicon ঠিক আছে কিনা check
+### 2. Page Structure (`src/pages/Projects.tsx`)
 
-**2. Structured Data (JSON-LD)**
-- `Person` schema (name, job title, location, social links, email)
-- `ProfessionalService` schema (services list)
-- এতে Google rich results দেখাতে পারবে
+**Section A — Hero strip**
+- Big serif heading: "Selected Work"
+- Subline: "A curated archive of websites, landing pages and brand systems shipped between 2019–2026"
+- Small gold counter chip: "05 Projects · 18+ Sites Delivered"
 
-**3. Semantic HTML check (Index.tsx)**
-- `<h1>` একটাই আছে কিনা confirm (এখন আছে — Ibrahim Kholilullah)
-- Section heading hierarchy ঠিক (h2 → h3)
-- Portrait image এর `alt` already আছে — ✓
-- `<nav>`, `<section>`, `<footer>` already semantic — ✓
+**Section B — Filter bar (sticky, minimal)**
+- Pills: `All · WordPress · Landing Page · E-commerce · Custom`
+- Active pill = gold underline, smooth transition
 
-**4. `public/robots.txt` + `sitemap.xml`**
-- robots.txt এ sitemap reference add
-- Static sitemap.xml তৈরি (`/` এবং `/about`)
+**Section C — Masonry Grid (core)**
+- True CSS masonry (CSS columns: `columns-1 md:columns-2 lg:columns-3`, varying image heights)
+- Each card:
+  - Project cover image (varying aspect ratios for masonry feel)
+  - Hover: image scale 1.05, dark overlay fade-in, gold corner accent reveals
+  - Bottom info bar: Title (serif) · Category (gold uppercase micro-text)
+  - Two icon buttons appear on hover: **Live Site** (↗) + **Case Study** (→)
+- 5 real project slots + 1 "More coming soon" placeholder card
 
-**5. Performance/technical SEO**
-- Portrait image already `loading="eager"` (LCP এর জন্য ঠিক) — রাখব
-- Viewport meta check (index.html এ আছে কিনা)
-- Language attribute `<html lang="en">` ঠিক আছে কিনা
+**Section D — CTA footer**
+- "Have a project in mind?" + Hire Me button (matches existing site)
 
-**6. About page (`/about`)** — যদি meta missing থাকে, সেটাও add করব (react-helmet বা document.title পদ্ধতিতে)
+### 3. Animations (level 3 — balanced)
+- **Scroll-triggered fade-up** on each card with stagger (IntersectionObserver, no library needed)
+- **Hover**: image zoom + overlay + info slide-up (CSS transitions, 400ms ease-out)
+- **Filter switch**: cards fade-out → re-fade-in with slight Y movement
+- **Hero**: existing `fade-up` animation reused
+- **Cursor follow** subtle gold dot on cards (optional, lightweight)
 
-### যা করব না (Safety)
+### 4. Reusable Component
+- `src/components/ProjectCard.tsx` — card with image, hover overlay, links
+- `src/data/projects.ts` — array of 5 projects (apni pore real data + image dile shaja replace korbo)
 
-- কোনো visible design/layout/color/font change না
-- কোনো content text rewrite না (যদি না তুমি বলো)
-- কোনো dependency add না (react-helmet দরকার হলে আগে জিজ্ঞেস করব)
-- Routing বা component structure ভাঙব না
-- Backend / Cloud কিছু touch করব না
+### 5. Design Tokens (reusing existing)
+- Background: `--background` (dark)
+- Accent: `--gold`
+- Text: existing `--tx`, `--txm`, `--txf`
+- Card border: gold 10% opacity, hover 40%
+- No new colors needed — purely uses existing system
 
-### Files যেগুলো change হবে
-
-- `index.html` (meta, OG, JSON-LD)
-- `public/robots.txt`
-- `public/sitemap.xml` (new)
-- হয়তো `src/pages/About.tsx` (শুধু meta এর জন্য, যদি দরকার হয়)
-
-### Result
-
-Google/Facebook এ search ও share করলে proper title, description, preview image দেখাবে। Ranking এর সম্ভাবনা বাড়বে। সাইটের চেহারা একদম unchanged থাকবে।
+### 6. Placeholder Content
+5 ta sample project entry banabo (WordPress site, Landing page, E-commerce, Portfolio, Custom build) — title, category, dummy live link, dummy image (Unsplash placeholder). Apni pore real image + link diye replace korben.
 
 ---
 
-Plan approve করলে implement করব। কোনো অংশ skip বা add করতে চাইলে বলো।
+**Implementation order:**
+1. `src/data/projects.ts` — data array
+2. `src/components/ProjectCard.tsx` — card component with hover + scroll animation
+3. `src/pages/Projects.tsx` — full page (hero + filter + masonry + CTA)
+4. `src/App.tsx` — register `/projects` route
+5. Add "Projects" link to nav in Index.tsx + About.tsx
+
+Approve korle implement kore deboo.
