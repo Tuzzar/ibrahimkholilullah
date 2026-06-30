@@ -324,6 +324,20 @@ const Index = () => {
         </Fade>
       </section>
 
+      {/* MARQUEE STRIP */}
+      <Marquee
+        items={[
+          "Web Design",
+          "Calligraphy",
+          "Brand Identity",
+          "Meta Ads",
+          "Photography",
+          "WordPress",
+          "Elementor Pro",
+          "Landing Pages",
+        ]}
+      />
+
       {/* SERVICES */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="services">
         <Fade>
