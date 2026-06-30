@@ -25,7 +25,7 @@ const Logo = ({
         width={size}
         height={size}
         className="object-contain select-none"
-        style={{ height: size, width: size }}
+        style={{ height: size, width: size, filter: "brightness(0) invert(1)" }}
         draggable={false}
       />
       {showText && <span className={textClassName}>Ibrahim Kholilullah</span>}
