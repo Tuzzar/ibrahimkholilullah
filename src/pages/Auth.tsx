@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
+import Logo from "@/components/Logo";
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -35,9 +36,9 @@ const Auth = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body flex items-center justify-center px-6">
       <div className="w-full max-w-md">
-        <Link to="/" className="block font-serif-display text-2xl text-tx text-center mb-2">
-          Ibrahim Kholilullah
-        </Link>
+        <div className="flex justify-center mb-2">
+          <Logo to="/" size={56} textClassName="font-serif-display text-2xl text-tx" />
+        </div>
         <p className="text-center text-[10px] tracking-[3px] uppercase text-gold mb-10">Admin Console</p>
 
         <form onSubmit={onSubmit} className="space-y-5 border border-border p-8">

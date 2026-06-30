@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ComingSoonCard, ProjectCard } from "@/components/ProjectCard";
 import { categories, projects as fallbackProjects, type Project } from "@/data/projects";
 import { supabase } from "@/integrations/supabase/client";
+import Logo from "@/components/Logo";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 
@@ -85,9 +86,7 @@ const Projects = () => {
         }`}
       >
         <div className="flex items-center justify-between px-6 md:px-12 py-5">
-          <Link to="/" className="font-serif-display text-lg font-light text-tx tracking-wide">
-            Ibrahim Kholilullah
-          </Link>
+          <Logo to="/" />
           <ul className="hidden md:flex gap-10 list-none">
             {[
               { l: "About", h: "/about" },

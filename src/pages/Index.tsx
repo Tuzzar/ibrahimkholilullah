@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
+import Logo from "@/components/Logo";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 const WHATSAPP_NUM = "+8801758891503";
@@ -79,7 +80,7 @@ const Index = () => {
         }`}
       >
         <div className="flex items-center justify-between px-6 md:px-12 py-5">
-          <span className="font-serif-display text-lg font-light text-tx tracking-wide">Ibrahim Kholilullah</span>
+          <Logo to="/" />
           <ul className="hidden md:flex gap-10 list-none">
             {[
               { l: "About", h: "#about" },

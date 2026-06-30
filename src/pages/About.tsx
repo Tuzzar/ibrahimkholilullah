@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Logo from "@/components/Logo";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 
@@ -24,9 +25,7 @@ const About = () => {
       {/* NAV */}
       <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 border-b border-border">
         <div className="flex items-center justify-between px-6 md:px-12 py-5">
-          <Link to="/" className="font-serif-display text-lg font-light text-tx tracking-wide">
-            Ibrahim Kholilullah
-          </Link>
+          <Logo to="/" />
           <ul className="hidden md:flex gap-10 list-none">
             <li>
               <Link to="/" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
