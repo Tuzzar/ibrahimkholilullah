@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
+import CountUp from "@/components/CountUp";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 const WHATSAPP_NUM = "+8801758891503";
@@ -69,6 +70,8 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
+      {/* Film grain texture overlay */}
+      <div className="film-grain" aria-hidden />
       {/* NAV */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 transition-colors ${
@@ -253,10 +256,10 @@ const Index = () => {
       <Fade>
         <div className="grid grid-cols-2 md:grid-cols-4 border-t border-b border-border">
           {[
-            { n: "14+", l: "Completed Projects" },
-            { n: "4+", l: "Ongoing Projects" },
-            { n: "18+", l: "Developed Websites" },
-            { n: "6+ Years", l: "Professional Experience" },
+            { num: 14, suf: "+", l: "Completed Projects" },
+            { num: 4, suf: "+", l: "Ongoing Projects" },
+            { num: 18, suf: "+", l: "Developed Websites" },
+            { num: 6, suf: "+ Years", l: "Professional Experience" },
           ].map((s, i) => (
             <div
               key={s.l}
@@ -264,9 +267,11 @@ const Index = () => {
                 i < 3 ? "md:border-r" : ""
               } ${i === 0 ? "border-r" : ""} ${i === 2 ? "border-r" : ""}`}
             >
-              <div className="font-serif-display text-5xl font-light text-gold leading-none">
-                {s.n}
-              </div>
+              <CountUp
+                end={s.num}
+                suffix={s.suf}
+                className="font-serif-display text-5xl font-light text-gold leading-none inline-block"
+              />
               <div className="text-[9px] tracking-[2.5px] uppercase text-txf mt-2">{s.l}</div>
             </div>
           ))}
