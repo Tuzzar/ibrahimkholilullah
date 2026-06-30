@@ -198,6 +198,19 @@ const Index = () => {
         </div>
 
         <div className="absolute inset-0 hero-noise opacity-[0.025] pointer-events-none" />
+        {/* Arabic calligraphy background accent */}
+        <div
+          aria-hidden
+          className="absolute right-4 md:right-10 top-[18%] pointer-events-none select-none text-gold opacity-[0.06] leading-none"
+          style={{
+            fontFamily: "'Cormorant Garamond', serif",
+            fontSize: "clamp(7rem, 18vw, 16rem)",
+            direction: "rtl",
+            writingMode: "horizontal-tb",
+          }}
+        >
+          إبراهيم
+        </div>
         <div
           className="hidden md:block absolute right-12 top-0 bottom-0 w-px pointer-events-none"
           style={{
