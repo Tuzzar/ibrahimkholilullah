@@ -85,9 +85,7 @@ const Projects = () => {
         }`}
       >
         <div className="flex items-center justify-between px-6 md:px-12 py-5">
-          <Link to="/" className="font-serif-display text-lg font-light text-tx tracking-wide">
-            Ibrahim Kholilullah
-          </Link>
+          <Logo to="/" />
           <ul className="hidden md:flex gap-10 list-none">
             {[
               { l: "About", h: "/about" },
