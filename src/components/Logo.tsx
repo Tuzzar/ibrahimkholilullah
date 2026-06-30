@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import logoAsset from "@/assets/logo.webp.asset.json";
+
+const LOGO_URL = "/logo.webp";
 
 interface LogoProps {
   to?: string;
@@ -19,7 +20,7 @@ const Logo = ({
   const content = (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <img
-        src={logoAsset.url}
+        src={LOGO_URL}
         alt="Ibrahim Kholilullah Logo"
         width={size}
         height={size}
