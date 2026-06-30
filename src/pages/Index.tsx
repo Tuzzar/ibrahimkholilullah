@@ -3,6 +3,7 @@ import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
 import Logo from "@/components/Logo";
+import Marquee from "@/components/Marquee";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 const WHATSAPP_NUM = "+8801758891503";
