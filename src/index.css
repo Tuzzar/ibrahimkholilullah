@@ -147,3 +147,21 @@
     cursor: none !important;
   }
 }
+
+/* Hero word reveal mask */
+@keyframes word-rise {
+  0%   { transform: translateY(110%); }
+  100% { transform: translateY(0%); }
+}
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1;
+  padding-bottom: 0.12em;
+}
+.reveal-mask > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: word-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
