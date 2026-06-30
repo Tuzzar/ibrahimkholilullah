@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ComingSoonCard, ProjectCard } from "@/components/ProjectCard";
 import { categories, projects as fallbackProjects, type Project } from "@/data/projects";
 import { supabase } from "@/integrations/supabase/client";
+import Logo from "@/components/Logo";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 
