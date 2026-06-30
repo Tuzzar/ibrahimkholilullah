@@ -10,6 +10,7 @@ const CustomCursor = () => {
     const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
     if (!hasFinePointer) return;
     setEnabled(true);
+    document.documentElement.classList.add("has-custom-cursor");
 
     const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const ring = { x: mouse.x, y: mouse.y };
@@ -51,6 +52,7 @@ const CustomCursor = () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseover", onOver);
+      document.documentElement.classList.remove("has-custom-cursor");
     };
   }, []);
 
