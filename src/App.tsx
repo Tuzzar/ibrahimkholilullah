@@ -18,6 +18,7 @@ import AdminUsers from "./pages/admin/AdminUsers.tsx";
 import { AuthProvider } from "./contexts/AuthContext";
 import CustomCursor from "./components/CustomCursor";
 import LoadingScreen from "./components/LoadingScreen";
+import LiveTimePill from "./components/LiveTimePill";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
       <Sonner />
       <LoadingScreen />
       <CustomCursor />
+      <LiveTimePill />
       <BrowserRouter>
         <AuthProvider>
           <Routes>
