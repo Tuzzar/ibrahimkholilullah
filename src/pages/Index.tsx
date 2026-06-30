@@ -3,6 +3,7 @@ import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
 import Logo from "@/components/Logo";
+import Marquee from "@/components/Marquee";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 const WHATSAPP_NUM = "+8801758891503";
@@ -322,6 +323,20 @@ const Index = () => {
           </div>
         </Fade>
       </section>
+
+      {/* MARQUEE STRIP */}
+      <Marquee
+        items={[
+          "Web Design",
+          "Calligraphy",
+          "Brand Identity",
+          "Meta Ads",
+          "Photography",
+          "WordPress",
+          "Elementor Pro",
+          "Landing Pages",
+        ]}
+      />
 
       {/* SERVICES */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="services">

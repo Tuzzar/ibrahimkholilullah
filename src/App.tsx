@@ -19,6 +19,8 @@ import { AuthProvider } from "./contexts/AuthContext";
 import CustomCursor from "./components/CustomCursor";
 import LoadingScreen from "./components/LoadingScreen";
 import LiveTimePill from "./components/LiveTimePill";
+import SmoothScroll from "./components/SmoothScroll";
+import PageTransition from "./components/PageTransition";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +34,8 @@ const App = () => (
       <LiveTimePill />
       <BrowserRouter>
         <AuthProvider>
+          <SmoothScroll />
+          <PageTransition />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
