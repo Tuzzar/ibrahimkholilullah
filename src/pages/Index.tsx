@@ -212,11 +212,18 @@ const Index = () => {
             Dhaka, Bangladesh &nbsp;·&nbsp; Personal Studio
           </p>
           <h1
-            className="font-serif-display font-light leading-[0.9] tracking-tight mb-9 animate-fade-up"
-            style={{ animationDelay: "0.4s", fontSize: "clamp(3.5rem, 9vw, 7.5rem)" }}
+            className="font-serif-display font-light leading-[0.9] tracking-tight mb-9"
+            style={{ fontSize: "clamp(3.5rem, 9vw, 7.5rem)" }}
           >
-            Ibrahim<br />
-            <em className="italic text-gold">Kholilullah</em>
+            <span className="reveal-mask">
+              <span style={{ animationDelay: "0.35s" }}>Ibrahim</span>
+            </span>
+            <br />
+            <span className="reveal-mask">
+              <span style={{ animationDelay: "0.55s" }} className="italic text-gold">
+                Kholilullah
+              </span>
+            </span>
           </h1>
           <div
             className="w-[60px] h-px bg-border mb-8 animate-fade-up md:ml-auto"
