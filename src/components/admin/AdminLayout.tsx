@@ -2,6 +2,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useEffect } from "react";
 import { LayoutDashboard, FolderKanban, Mail, Phone, FileText, Users, LogOut, ExternalLink } from "lucide-react";
+import logoAsset from "@/assets/logo.webp.asset.json";
 
 const items = [
   { to: "/admin", end: true, label: "Dashboard", icon: LayoutDashboard },
@@ -33,9 +34,12 @@ const AdminLayout = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body flex">
       <aside className="w-60 border-r border-border flex flex-col">
-        <div className="px-6 py-7 border-b border-border">
-          <p className="font-serif-display text-lg text-tx leading-tight">Studio</p>
-          <p className="text-[9px] tracking-[3px] uppercase text-gold mt-1">Admin Console</p>
+        <div className="px-6 py-6 border-b border-border flex items-center gap-3">
+          <img src={logoAsset.url} alt="Logo" className="w-9 h-9 object-contain" />
+          <div>
+            <p className="font-serif-display text-base text-tx leading-tight">Studio</p>
+            <p className="text-[9px] tracking-[3px] uppercase text-gold mt-0.5">Admin Console</p>
+          </div>
         </div>
         <nav className="flex-1 py-4">
           {items.map((i) => (
