@@ -12,7 +12,7 @@ interface LogoProps {
 const Logo = ({
   to = "/",
   showText = true,
-  size = 34,
+  size = 44,
   className = "",
   textClassName = "font-serif-display text-lg font-light text-tx tracking-wide",
 }: LogoProps) => {
