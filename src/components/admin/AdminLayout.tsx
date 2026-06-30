@@ -34,7 +34,7 @@ const AdminLayout = () => {
     <div className="min-h-screen bg-background text-tx font-body flex">
       <aside className="w-60 border-r border-border flex flex-col">
         <div className="px-6 py-6 border-b border-border flex items-center gap-3">
-          <img src="/logo.webp" alt="Logo" className="w-9 h-9 object-contain" style={{ filter: "brightness(0) invert(1)" }} />
+          <img src="/logo-white.png" alt="Logo" className="w-9 h-9 object-contain drop-shadow-[0_0_10px_hsl(var(--gold)/0.18)]" />
           <div>
             <p className="font-serif-display text-base text-tx leading-tight">Studio</p>
             <p className="text-[9px] tracking-[3px] uppercase text-gold mt-0.5">Admin Console</p>

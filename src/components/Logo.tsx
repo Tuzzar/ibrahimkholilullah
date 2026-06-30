@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const LOGO_URL = "/logo.webp";
+const LOGO_URL = "/logo-white.png";
 
 interface LogoProps {
   to?: string;
@@ -24,8 +24,8 @@ const Logo = ({
         alt="Ibrahim Kholilullah Logo"
         width={size}
         height={size}
-        className="object-contain select-none"
-        style={{ height: size, width: size, filter: "brightness(0) invert(1)" }}
+        className="object-contain select-none drop-shadow-[0_0_10px_hsl(var(--gold)/0.18)]"
+        style={{ height: size, width: size }}
         draggable={false}
       />
       {showText && <span className={textClassName}>Ibrahim Kholilullah</span>}
