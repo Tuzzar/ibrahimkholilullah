@@ -71,7 +71,7 @@ const CustomCursor = () => {
         ref={dotRef}
         aria-hidden
         className={`pointer-events-none fixed top-0 left-0 z-[9999] rounded-full bg-[hsl(var(--gold))] transition-[width,height,opacity] duration-150 ease-out ${
-          hovering ? "w-0 h-0 opacity-0" : "w-[5px] h-[5px] opacity-100"
+          hovering ? "w-0 h-0 opacity-0" : "w-[9px] h-[9px] opacity-100"
         }`}
       />
     </>
