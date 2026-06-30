@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import portrait from "@/assets/ibrahim-portrait.jpg";
+import MagneticButton from "@/components/MagneticButton";
 
 const EMAIL = "contact@ibrahimkholilullah.com";
 const WHATSAPP_NUM = "+8801758891503";
@@ -94,12 +95,12 @@ const Index = () => {
               </li>
             ))}
           </ul>
-          <a
+          <MagneticButton
             href={`mailto:${EMAIL}`}
-            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold"
           >
             Hire Me
-          </a>
+          </MagneticButton>
           {/* Mobile menu toggle */}
           <button
             type="button"
@@ -439,12 +440,12 @@ const Index = () => {
               <p className="text-[13px] text-txm leading-[1.9] mb-7">
                 I'm currently accepting new clients for web design, Meta Ads, calligraphy, and creative projects. Tell me what you're building — let's make it look extraordinary.
               </p>
-              <a
+              <MagneticButton
                 href={`mailto:${EMAIL}`}
-                className="inline-block px-7 py-3 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-medium hover:opacity-80 transition-opacity"
+                className="px-7 py-3 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-medium hover:opacity-80"
               >
                 Start a Project →
-              </a>
+              </MagneticButton>
             </div>
           </div>
         </Fade>

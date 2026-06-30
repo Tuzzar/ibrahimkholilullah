@@ -140,3 +140,10 @@
     100% { transform: scaleY(0); transform-origin: bottom; }
   }
 }
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}

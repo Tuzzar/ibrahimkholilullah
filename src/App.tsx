@@ -16,6 +16,7 @@ import AdminContact from "./pages/admin/AdminContact.tsx";
 import AdminContent from "./pages/admin/AdminContent.tsx";
 import AdminUsers from "./pages/admin/AdminUsers.tsx";
 import { AuthProvider } from "./contexts/AuthContext";
+import CustomCursor from "./components/CustomCursor";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <CustomCursor />
       <BrowserRouter>
         <AuthProvider>
           <Routes>
