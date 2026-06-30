@@ -15,7 +15,7 @@ const Logo = ({
   showText = true,
   size = 44,
   className = "",
-  textClassName = "font-serif-display text-lg font-light text-tx tracking-wide",
+  textClassName = "text-tx",
 }: LogoProps) => {
   const content = (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
@@ -28,7 +28,14 @@ const Logo = ({
         style={{ height: size, width: size }}
         draggable={false}
       />
-      {showText && <span className={textClassName}>Ibrahim Kholilullah</span>}
+      {showText && (
+        <span
+          className={`text-xl font-bold uppercase tracking-tight leading-none ${textClassName}`}
+          style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+        >
+          Ibrahim
+        </span>
+      )}
     </span>
   );
 
