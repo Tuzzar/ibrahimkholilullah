@@ -138,11 +138,15 @@ const AdminProjects = () => {
 
       {editing && (
         <div
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-6 overflow-auto"
+          className="fixed inset-0 bg-black/80 z-50 flex items-start justify-center p-6 overflow-y-auto overscroll-contain"
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
           onClick={() => setEditing(null)}
         >
           <div
-            className="bg-background border border-border max-w-xl w-full p-8 my-auto"
+            className="bg-background border border-border max-w-xl w-full p-8 my-auto max-h-[85vh] overflow-y-auto overscroll-contain"
+            data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="font-serif-display text-2xl text-tx mb-6">
