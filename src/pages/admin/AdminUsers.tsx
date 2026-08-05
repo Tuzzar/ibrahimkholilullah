@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { Trash2, Search, UserPlus, RefreshCw, X } from "lucide-react";
+import { Trash2, Search, UserPlus, RefreshCw, X, KeyRound } from "lucide-react";
 
 type Role = "admin" | "editor" | null;
 type Row = {
@@ -35,6 +35,9 @@ const AdminUsers = () => {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ email: "", password: "", role: "editor" as "admin" | "editor" });
+  const [pwFor, setPwFor] = useState<Row | null>(null);
+  const [pw, setPw] = useState("");
+  const [pw2, setPw2] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -99,6 +102,24 @@ const AdminUsers = () => {
     }
   };
 
+  const savePassword = async () => {
+    if (!pwFor) return;
+    if (pw.length < 6) return toast.error("Password must be at least 6 characters");
+    if (pw !== pw2) return toast.error("Passwords do not match");
+    setBusy("pw");
+    try {
+      await call({ action: "set_password", user_id: pwFor.id, password: pw });
+      toast.success(`Password updated for ${pwFor.email}`);
+      setPwFor(null);
+      setPw("");
+      setPw2("");
+    } catch (e: any) {
+      toast.error(e.message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
   return (
     <div className="max-w-5xl">
       <p className="text-[10px] tracking-[3px] uppercase text-gold">Access</p>
@@ -136,12 +157,12 @@ const AdminUsers = () => {
       </div>
 
       <div className="mt-6 border border-border divide-y divide-border">
-        <div className="hidden md:grid grid-cols-[1fr_130px_120px_120px_40px] gap-4 px-4 py-3 text-[9px] tracking-[2px] uppercase text-txf bg-white/[0.02]">
+        <div className="hidden md:grid grid-cols-[1fr_130px_120px_120px_76px] gap-4 px-4 py-3 text-[9px] tracking-[2px] uppercase text-txf bg-white/[0.02]">
           <span>User</span>
           <span>Role</span>
           <span>Joined</span>
           <span>Last sign-in</span>
-          <span />
+          <span className="text-right">Actions</span>
         </div>
 
         {loading ? (
@@ -152,7 +173,7 @@ const AdminUsers = () => {
           filtered.map((r) => (
             <div
               key={r.id}
-              className={`grid md:grid-cols-[1fr_130px_120px_120px_40px] gap-3 md:gap-4 items-center px-4 py-4 ${
+              className={`grid md:grid-cols-[1fr_130px_120px_120px_76px] gap-3 md:gap-4 items-center px-4 py-4 ${
                 busy === r.id ? "opacity-50 pointer-events-none" : ""
               }`}
             >
@@ -186,14 +207,27 @@ const AdminUsers = () => {
               <span className="text-xs text-txm">{fmt(r.created_at)}</span>
               <span className="text-xs text-txm">{fmt(r.last_sign_in_at)}</span>
 
-              <button
-                onClick={() => remove(r)}
-                disabled={r.id === user?.id}
-                title={r.id === user?.id ? "You can't delete yourself" : "Delete user"}
-                className="text-txm hover:text-red-400 disabled:opacity-30 disabled:hover:text-txm justify-self-start md:justify-self-center"
-              >
-                <Trash2 size={14} />
-              </button>
+              <div className="flex items-center gap-4 justify-self-start md:justify-self-end">
+                <button
+                  onClick={() => {
+                    setPwFor(r);
+                    setPw("");
+                    setPw2("");
+                  }}
+                  title="Change password"
+                  className="text-txm hover:text-gold"
+                >
+                  <KeyRound size={14} />
+                </button>
+                <button
+                  onClick={() => remove(r)}
+                  disabled={r.id === user?.id}
+                  title={r.id === user?.id ? "You can't delete yourself" : "Delete user"}
+                  className="text-txm hover:text-red-400 disabled:opacity-30 disabled:hover:text-txm"
+                >
+                  <Trash2 size={14} />
+                </button>
+              </div>
             </div>
           ))
         )}
