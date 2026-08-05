@@ -127,6 +127,17 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
 
+    if (action === "set_password") {
+      const userId = String(body?.user_id ?? "");
+      const password = String(body?.password ?? "");
+      if (!UUID.test(userId)) return json({ error: "Invalid user id" }, 400);
+      if (password.length < 6 || password.length > 72)
+        return json({ error: "Password must be 6-72 characters" }, 400);
+      const { error } = await admin.auth.admin.updateUserById(userId, { password });
+      if (error) return json({ error: error.message }, 400);
+      return json({ ok: true });
+    }
+
     return json({ error: "Unknown action" }, 400);
   } catch (e) {
     return json({ error: e instanceof Error ? e.message : "Unexpected error" }, 500);
