@@ -17,7 +17,7 @@ type Project = {
 
 const empty: Omit<Project, "id"> = {
   title: "",
-  category: "WordPress",
+  category: "E-commerce",
   cover: "",
   aspect: "tall",
   live_url: "",
@@ -51,7 +51,7 @@ const AdminProjects = () => {
     }
     const payload = {
       title: editing.title,
-      category: editing.category ?? "Custom",
+      category: editing.category ?? "E-commerce",
       cover: editing.cover,
       aspect: editing.aspect ?? "tall",
       live_url: editing.live_url || null,
@@ -162,11 +162,11 @@ const AdminProjects = () => {
               </Field>
               <Field label="Category">
                 <select
-                  value={editing.category ?? "Custom"}
+                  value={editing.category ?? "E-commerce"}
                   onChange={(e) => setEditing({ ...editing, category: e.target.value })}
                   className="input"
                 >
-                  {["WordPress", "Landing Page", "E-commerce", "Portfolio", "Custom"].map((c) => (
+                  {["E-commerce", "Institute", "Portfolio", "Agency"].map((c) => (
                     <option key={c} value={c} className="bg-background">
                       {c}
                     </option>
