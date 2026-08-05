@@ -279,6 +279,48 @@ const AdminUsers = () => {
           </div>
         </div>
       )}
+
+      {pwFor && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
+          data-lenis-prevent
+        >
+          <div className="w-full max-w-md bg-background border border-border p-6 mt-16">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif-display text-2xl text-tx">Change Password</h2>
+              <button onClick={() => setPwFor(null)} className="text-txm hover:text-gold">
+                <X size={16} />
+              </button>
+            </div>
+            <p className="mt-2 text-xs text-txm truncate">
+              {pwFor.email} {pwFor.id === user?.id && "(your account)"}
+            </p>
+            <div className="mt-6 space-y-3">
+              <input
+                value={pw}
+                onChange={(e) => setPw(e.target.value)}
+                placeholder="New password (min 6 chars)"
+                type="text"
+                className="input w-full"
+              />
+              <input
+                value={pw2}
+                onChange={(e) => setPw2(e.target.value)}
+                placeholder="Confirm new password"
+                type="text"
+                className="input w-full"
+              />
+            </div>
+            <button
+              onClick={savePassword}
+              disabled={busy === "pw"}
+              className="mt-6 w-full px-5 py-3 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase text-gold hover:bg-gold hover:text-background transition-all disabled:opacity-50"
+            >
+              {busy === "pw" ? "Saving…" : "Update Password"}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
