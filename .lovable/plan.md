@@ -1,62 +1,35 @@
-## Projects Page Plan
+# Proper User Management for Admin Console
 
-Apnar existing dark + gold luxury brand (Cormorant Garamond + Inter) match kore notun Projects page banabo.
+Right now the Users page only shows raw UUIDs with no idea who they belong to. The goal is a real user management screen: see every account, who they are, when they joined, and control their access from one place.
 
-### 1. Route & Navigation
-- New route: `/projects` (register in `src/App.tsx`)
-- Nav er "Hire Me" pasher menu te "Projects" link add korbo (Index + About duitatei)
+## What the new Users page will show
 
-### 2. Page Structure (`src/pages/Projects.tsx`)
+A table of all accounts with:
+- Email address
+- Role badge (Admin / Editor / No role)
+- Signed up date and last sign-in date
+- Email confirmed status
+- "You" marker on your own account
 
-**Section A — Hero strip**
-- Big serif heading: "Selected Work"
-- Subline: "A curated archive of websites, landing pages and brand systems shipped between 2019–2026"
-- Small gold counter chip: "05 Projects · 18+ Sites Delivered"
+## Actions available to an admin
 
-**Section B — Filter bar (sticky, minimal)**
-- Pills: `All · WordPress · Landing Page · E-commerce · Custom`
-- Active pill = gold underline, smooth transition
+- Change a user's role from a dropdown (Admin, Editor, or remove role) — no more copy-pasting UUIDs
+- Invite / create a new user by email with a starting role
+- Delete a user account entirely (with confirmation)
+- Search box to filter by email
+- Safety rule: you cannot remove your own admin role or delete your own account, and the last remaining admin cannot be demoted
 
-**Section C — Masonry Grid (core)**
-- True CSS masonry (CSS columns: `columns-1 md:columns-2 lg:columns-3`, varying image heights)
-- Each card:
-  - Project cover image (varying aspect ratios for masonry feel)
-  - Hover: image scale 1.05, dark overlay fade-in, gold corner accent reveals
-  - Bottom info bar: Title (serif) · Category (gold uppercase micro-text)
-  - Two icon buttons appear on hover: **Live Site** (↗) + **Case Study** (→)
-- 5 real project slots + 1 "More coming soon" placeholder card
+## Technical section
 
-**Section D — CTA footer**
-- "Have a project in mind?" + Hire Me button (matches existing site)
+Account emails live in the protected auth store and cannot be read from the browser. So:
 
-### 3. Animations (level 3 — balanced)
-- **Scroll-triggered fade-up** on each card with stagger (IntersectionObserver, no library needed)
-- **Hover**: image zoom + overlay + info slide-up (CSS transitions, 400ms ease-out)
-- **Filter switch**: cards fade-out → re-fade-in with slight Y movement
-- **Hero**: existing `fade-up` animation reused
-- **Cursor follow** subtle gold dot on cards (optional, lightweight)
+1. New secure backend function `admin-users` (verify_jwt on) with actions: `list`, `set_role`, `create_user`, `delete_user`.
+   - Every request first validates the caller's token, then checks `has_role(uid, 'admin')`. Non-admins get 403.
+   - Uses the elevated service key only inside the function, never in the frontend.
+   - `list` joins auth users with `public.user_roles`.
+   - `set_role` deletes existing rows for that user and inserts the new role; refuses to demote the last admin or self.
+   - `delete_user` refuses self-deletion and removes the role rows too.
+2. Rewrite `src/pages/admin/AdminUsers.tsx` to call this function instead of querying `user_roles` directly — table layout, search, role dropdown, add-user dialog, delete confirmation, toast feedback, loading and empty states.
+3. Keep existing styling language (gold accents, uppercase tracking labels, bordered rows).
 
-### 4. Reusable Component
-- `src/components/ProjectCard.tsx` — card with image, hover overlay, links
-- `src/data/projects.ts` — array of 5 projects (apni pore real data + image dile shaja replace korbo)
-
-### 5. Design Tokens (reusing existing)
-- Background: `--background` (dark)
-- Accent: `--gold`
-- Text: existing `--tx`, `--txm`, `--txf`
-- Card border: gold 10% opacity, hover 40%
-- No new colors needed — purely uses existing system
-
-### 6. Placeholder Content
-5 ta sample project entry banabo (WordPress site, Landing page, E-commerce, Portfolio, Custom build) — title, category, dummy live link, dummy image (Unsplash placeholder). Apni pore real image + link diye replace korben.
-
----
-
-**Implementation order:**
-1. `src/data/projects.ts` — data array
-2. `src/components/ProjectCard.tsx` — card component with hover + scroll animation
-3. `src/pages/Projects.tsx` — full page (hero + filter + masonry + CTA)
-4. `src/App.tsx` — register `/projects` route
-5. Add "Projects" link to nav in Index.tsx + About.tsx
-
-Approve korle implement kore deboo.
+No database schema change is required — `user_roles` and `has_role` already exist and stay the source of truth.
