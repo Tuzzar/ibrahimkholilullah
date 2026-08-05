@@ -138,22 +138,6 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
 
-    if (action === "__unused_delete_user") {
-      const userId = String(body?.user_id ?? "");
-      if (!UUID.test(userId)) return json({ error: "Invalid user id" }, 400);
-      if (userId === callerId) return json({ error: "You can't delete your own account." }, 400);
-
-      const roles = await loadRoles();
-      const current = roles.find((r) => r.user_id === userId)?.role ?? null;
-      if (current === "admin" && (await countAdmins()) <= 1)
-        return json({ error: "At least one admin must remain." }, 400);
-
-      await admin.from("user_roles").delete().eq("user_id", userId);
-      const { error } = await admin.auth.admin.deleteUser(userId);
-      if (error) return json({ error: error.message }, 400);
-      return json({ ok: true });
-    }
-
     return json({ error: "Unknown action" }, 400);
   } catch (e) {
     return json({ error: e instanceof Error ? e.message : "Unexpected error" }, 500);
