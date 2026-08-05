@@ -23,7 +23,7 @@ export const projects: Project[] = [
     title: "Nuqtah Institute",
     category: "Institute",
     cover: "/projects/project-2.jpg",
-    aspect: "short",
+    aspect: "wide",
     live: "https://nuqtahinstitute.com/",
   },
   {
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     title: "Osman Al Ahnaf",
     category: "Portfolio",
     cover: "/projects/project-3.jpg",
-    aspect: "tall",
+    aspect: "wide",
     live: "https://osmanalahnaf.online/",
   },
   {
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     title: "Al Miftah",
     category: "E-commerce",
     cover: "/projects/project-5.jpg",
-    aspect: "tall",
+    aspect: "wide",
     live: "https://almiftah.ibrahimkholilullah.workers.dev/",
   },
   {
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     title: "WithU BD",
     category: "E-commerce",
     cover: "/projects/project-6.jpg",
-    aspect: "short",
+    aspect: "wide",
     live: "https://withubd.com/",
   },
 ];
