@@ -1,10 +1,3 @@
-import p1 from "@/assets/projects/project-1.jpg.asset.json";
-import p2 from "@/assets/projects/project-2.jpg.asset.json";
-import p3 from "@/assets/projects/project-3.jpg.asset.json";
-import p4 from "@/assets/projects/project-4.jpg.asset.json";
-import p5 from "@/assets/projects/project-5.jpg.asset.json";
-import p6 from "@/assets/projects/project-6.jpg.asset.json";
-
 export type Project = {
   id: string;
   title: string;
@@ -21,7 +14,7 @@ export const projects: Project[] = [
     id: "nuqtah-naturals",
     title: "Nuqtah Naturals",
     category: "E-commerce",
-    cover: p1.url,
+    cover: "/projects/project-1.jpg",
     aspect: "wide",
     live: "https://nuqtahnaturals.com/",
   },
@@ -29,7 +22,7 @@ export const projects: Project[] = [
     id: "nuqtah-institute",
     title: "Nuqtah Institute",
     category: "Institute",
-    cover: p2.url,
+    cover: "/projects/project-2.jpg",
     aspect: "short",
     live: "https://nuqtahinstitute.com/",
   },
@@ -37,7 +30,7 @@ export const projects: Project[] = [
     id: "osman-al-ahnaf",
     title: "Osman Al Ahnaf",
     category: "Portfolio",
-    cover: p3.url,
+    cover: "/projects/project-3.jpg",
     aspect: "tall",
     live: "https://osmanalahnaf.online/",
   },
@@ -45,7 +38,7 @@ export const projects: Project[] = [
     id: "nexnish",
     title: "NexNish",
     category: "Agency",
-    cover: p4.url,
+    cover: "/projects/project-4.jpg",
     aspect: "wide",
     live: "https://nexnish.com/",
   },
@@ -53,7 +46,7 @@ export const projects: Project[] = [
     id: "al-miftah",
     title: "Al Miftah",
     category: "E-commerce",
-    cover: p5.url,
+    cover: "/projects/project-5.jpg",
     aspect: "tall",
     live: "https://almiftah.ibrahimkholilullah.workers.dev/",
   },
@@ -61,7 +54,7 @@ export const projects: Project[] = [
     id: "withu-bd",
     title: "WithU BD",
     category: "E-commerce",
-    cover: p6.url,
+    cover: "/projects/project-6.jpg",
     aspect: "short",
     live: "https://withubd.com/",
   },
