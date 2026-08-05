@@ -161,7 +161,7 @@ const Projects = () => {
           </p>
           <div className="mt-8 inline-flex items-center gap-3 px-4 py-2 border border-border text-[10px] tracking-[2px] uppercase text-txm">
             <span className="w-1.5 h-1.5 bg-gold rounded-full" />
-            {projects.length.toString().padStart(2, "0")} Featured · 18+ Sites Delivered
+            {projects.length.toString().padStart(2, "0")} Featured · 22+ Sites Delivered
           </div>
         </div>
       </header>
