@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
 
-const EMAIL = "contact@ibrahimkholilullah.com";
+const EMAIL = "ibrahimkholilullah321@gmail.com";
 
 const skills = [
   "WordPress Development",

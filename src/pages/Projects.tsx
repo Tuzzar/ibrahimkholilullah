@@ -5,7 +5,7 @@ import { categories, projects as fallbackProjects, type Project } from "@/data/p
 import { supabase } from "@/integrations/supabase/client";
 import Logo from "@/components/Logo";
 
-const EMAIL = "contact@ibrahimkholilullah.com";
+const EMAIL = "ibrahimkholilullah321@gmail.com";
 
 const useFadeIn = () => {
   const ref = useRef<HTMLDivElement>(null);
