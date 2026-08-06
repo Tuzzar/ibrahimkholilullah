@@ -5,7 +5,7 @@ import CountUp from "@/components/CountUp";
 import Logo from "@/components/Logo";
 import Marquee from "@/components/Marquee";
 
-const EMAIL = "contact@ibrahimkholilullah.com";
+const EMAIL = "ibrahimkholilullah321@gmail.com";
 const WHATSAPP_NUM = "+8801758891503";
 const WHATSAPP_LINK = "https://wa.me/8801758891503";
 const FACEBOOK = "https://www.facebook.com/ibrahimkholilullah76";
