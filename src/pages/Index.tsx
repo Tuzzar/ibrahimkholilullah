@@ -364,7 +364,7 @@ const Index = () => {
                 className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"
               >
                 <p className="font-serif-display text-[10px] tracking-[2px] text-txf mb-4">{s.n}</p>
-                <p className="font-serif-display text-lg font-light text-gold mb-2">{s.name}</p>
+                <h3 className="font-serif-display text-lg font-light text-gold mb-2">{s.name}</h3>
                 <p className="text-xs text-txm leading-[1.8]">{s.desc}</p>
               </div>
             ))}
@@ -391,7 +391,7 @@ const Index = () => {
                 <div className="font-serif-display text-4xl font-light text-txf leading-none mb-4">
                   {p.n}
                 </div>
-                <p className="text-[10px] tracking-[2px] uppercase text-tx mb-2">{p.t}</p>
+                <h3 className="text-[10px] tracking-[2px] uppercase text-tx mb-2">{p.t}</h3>
                 <p className="text-xs text-txm leading-[1.9] max-w-[220px]">{p.d}</p>
               </div>
             ))}
