@@ -73,6 +73,14 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
+      <Helmet>
+        <title>Ibrahim Kholilullah — Web Designer & Calligraphy Artist, Dhaka</title>
+        <meta name="description" content="Ibrahim Kholilullah — multi-disciplinary creative in Dhaka. Web design, calligraphy, graphics, photography, Meta Ads & e-commerce support." />
+        <link rel="canonical" href="https://ibrahimkholilullah.com/" />
+        <meta property="og:url" content="https://ibrahimkholilullah.com/" />
+        <meta property="og:title" content="Ibrahim Kholilullah — Web Designer & Calligraphy Artist" />
+        <meta property="og:description" content="Multi-disciplinary creative in Dhaka. Web design, calligraphy, Meta Ads, photography, branding & e-commerce." />
+      </Helmet>
       {/* Film grain texture overlay */}
       <div className="film-grain" aria-hidden />
       {/* NAV */}

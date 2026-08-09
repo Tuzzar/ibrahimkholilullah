@@ -80,6 +80,14 @@ const Projects = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
+      <Helmet>
+        <title>Selected Projects — Ibrahim Kholilullah | Web Design Portfolio</title>
+        <meta name="description" content="Browse 22+ websites, landing pages, and brand systems shipped by Ibrahim Kholilullah for clients worldwide." />
+        <link rel="canonical" href="https://ibrahimkholilullah.com/projects" />
+        <meta property="og:url" content="https://ibrahimkholilullah.com/projects" />
+        <meta property="og:title" content="Selected Projects — Ibrahim Kholilullah" />
+        <meta property="og:description" content="Browse 22+ websites, landing pages, and brand systems shipped for clients worldwide." />
+      </Helmet>
       {/* NAV — matches Index */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 transition-colors ${
