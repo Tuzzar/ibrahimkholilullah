@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ComingSoonCard, ProjectCard } from "@/components/ProjectCard";
 import { categories, projects as fallbackProjects, type Project } from "@/data/projects";
