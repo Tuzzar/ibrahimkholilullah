@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
@@ -72,6 +73,14 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
+      <Helmet>
+        <title>Ibrahim Kholilullah — Web Designer & Calligraphy Artist, Dhaka</title>
+        <meta name="description" content="Ibrahim Kholilullah — multi-disciplinary creative in Dhaka. Web design, calligraphy, graphics, photography, Meta Ads & e-commerce support." />
+        <link rel="canonical" href="https://ibrahimkholilullah.com/" />
+        <meta property="og:url" content="https://ibrahimkholilullah.com/" />
+        <meta property="og:title" content="Ibrahim Kholilullah — Web Designer & Calligraphy Artist" />
+        <meta property="og:description" content="Multi-disciplinary creative in Dhaka. Web design, calligraphy, Meta Ads, photography, branding & e-commerce." />
+      </Helmet>
       {/* Film grain texture overlay */}
       <div className="film-grain" aria-hidden />
       {/* NAV */}
@@ -355,7 +364,7 @@ const Index = () => {
                 className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"
               >
                 <p className="font-serif-display text-[10px] tracking-[2px] text-txf mb-4">{s.n}</p>
-                <p className="font-serif-display text-lg font-light text-gold mb-2">{s.name}</p>
+                <h3 className="font-serif-display text-lg font-light text-gold mb-2">{s.name}</h3>
                 <p className="text-xs text-txm leading-[1.8]">{s.desc}</p>
               </div>
             ))}
@@ -382,7 +391,7 @@ const Index = () => {
                 <div className="font-serif-display text-4xl font-light text-txf leading-none mb-4">
                   {p.n}
                 </div>
-                <p className="text-[10px] tracking-[2px] uppercase text-tx mb-2">{p.t}</p>
+                <h3 className="text-[10px] tracking-[2px] uppercase text-tx mb-2">{p.t}</h3>
                 <p className="text-xs text-txm leading-[1.9] max-w-[220px]">{p.d}</p>
               </div>
             ))}

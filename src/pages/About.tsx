@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
 
@@ -22,6 +23,14 @@ const reasons = [
 const About = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body">
+      <Helmet>
+        <title>About — Ibrahim Kholilullah | Web Designer & Creative, Dhaka</title>
+        <meta name="description" content="Learn about Ibrahim Kholilullah, a Dhaka-based web designer, calligraphy artist, and digital creative with 6+ years of experience." />
+        <link rel="canonical" href="https://ibrahimkholilullah.com/about" />
+        <meta property="og:url" content="https://ibrahimkholilullah.com/about" />
+        <meta property="og:title" content="About — Ibrahim Kholilullah | Web Designer & Creative" />
+        <meta property="og:description" content="Dhaka-based web designer, calligraphy artist, and digital creative with 6+ years of experience." />
+      </Helmet>
       {/* NAV */}
       <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 border-b border-border">
         <div className="flex items-center justify-between px-6 md:px-12 py-5">
