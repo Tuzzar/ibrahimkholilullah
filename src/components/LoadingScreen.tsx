@@ -23,6 +23,8 @@ const LoadingScreen = () => {
           setHidden(true);
           document.body.style.overflow = "";
           sessionStorage.setItem("ik_loaded", "1");
+          // Signal pre-renderer (and any listener) that the page is fully visible.
+          window.dispatchEvent(new Event("prerender-ready"));
         }, 1200);
       } else {
         setProgress(Math.floor(p));
