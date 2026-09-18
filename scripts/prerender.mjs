@@ -75,9 +75,13 @@ async function fetchBlogSlugs() {
   }
 
   try {
+    const headers = { apikey: key };
+    if (!key.startsWith("sb_publishable_") && !key.startsWith("sb_secret_")) {
+      headers["Authorization"] = `Bearer ${key}`;
+    }
     const res = await fetch(
       `${url}/rest/v1/blog_posts?select=slug,published_at&published=eq.true&order=published_at.desc`,
-      { headers: { apikey: key, Authorization: `Bearer ${key}` } }
+      { headers }
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const posts = await res.json();
