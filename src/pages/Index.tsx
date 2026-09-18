@@ -1,10 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
 import Logo from "@/components/Logo";
 import Marquee from "@/components/Marquee";
+
+const DEFAULT_POSTS = [
+  {
+    title: "Ibrahim Kholilullah: The Web Designer Dhaka Businesses Trust",
+    slug: "ibrahim-kholilullah-web-designer-dhaka",
+    excerpt: "Meet Ibrahim Kholilullah — a multi-disciplinary creative from Dhaka who has built 18+ websites for businesses across Bangladesh and beyond.",
+    published_at: "2026-09-18T17:00:00.000Z",
+  },
+  {
+    title: "ইব্রাহিম খলিলুল্লাহ — ঢাকার সেরা ওয়েব ডিজাইনার",
+    slug: "ibrahim-kholilullah-dhaka-web-designer-bangla",
+    excerpt: "ইব্রাহিম খলিলুল্লাহ একজন পেশাদার ওয়েব ডিজাইনার যিনি ঢাকা থেকে বাংলাদেশের শত শত ব্যবসাপ্রতিষ্ঠানকে অনলাইনে সাফল্য পেতে সাহায্য করছেন।",
+    published_at: "2026-09-18T17:00:00.000Z",
+  },
+  {
+    title: "Ibrahim's Guide: How to Build a Website That Gets Real Clients in Bangladesh",
+    slug: "how-to-build-website-get-clients-bangladesh",
+    excerpt: "A practical, honest guide from Ibrahim Kholilullah on what makes a business website actually work in the Bangladeshi market.",
+    published_at: "2026-09-18T17:00:00.000Z",
+  },
+];
 
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 const WHATSAPP_NUM = "+8801758891503";
@@ -47,6 +70,22 @@ const Fade = ({ children, className = "" }: { children: React.ReactNode; classNa
 const Index = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
+
+  useEffect(() => {
+    supabase
+      .from("blog_posts")
+      .select("title, slug, excerpt, published_at")
+      .eq("published", true)
+      .order("published_at", { ascending: false })
+      .limit(3)
+      .then(({ data }) => {
+        if (data && data.length > 0) {
+          setRecentPosts(data);
+        }
+      });
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
     window.addEventListener("scroll", onScroll);
@@ -97,6 +136,7 @@ const Index = () => {
               { l: "Projects", h: "/projects" },
               { l: "Services", h: "#services" },
               { l: "Process", h: "#process" },
+              { l: "Blog", h: "/blog" },
               { l: "Contact", h: "#contact" },
             ].map((i) => (
               <li key={i.l}>
@@ -143,6 +183,7 @@ const Index = () => {
               { l: "Projects", h: "/projects" },
               { l: "Services", h: "#services" },
               { l: "Process", h: "#process" },
+              { l: "Blog", h: "/blog" },
               { l: "Contact", h: "#contact" },
             ].map((i) => (
               <li key={i.l}>
@@ -155,6 +196,7 @@ const Index = () => {
                 </a>
               </li>
             ))}
+
             <li>
               <a
                 href={`mailto:${EMAIL}`}
@@ -418,6 +460,60 @@ const Index = () => {
           <p className="text-[10px] tracking-[3px] uppercase text-txf">
             — Ibrahim Kholilullah &nbsp;·&nbsp; Personal Studio
           </p>
+        </Fade>
+      </section>
+
+      {/* BLOG / JOURNAL PREVIEW */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="blog">
+        <Fade>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="text-[10px] tracking-[3px] uppercase text-txf mb-3">Journal &amp; Insights</p>
+              <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+                Latest <em className="italic text-gold">Articles.</em>
+              </h2>
+            </div>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 text-[10px] tracking-[2px] uppercase font-semibold text-gold hover:opacity-75 transition-opacity"
+            >
+              See all articles →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px border border-border">
+            {recentPosts.map((post) => (
+              <Link
+                key={post.slug}
+                to={`/blog/${post.slug}`}
+                className="group flex flex-col p-7 md:p-8 bg-background hover:bg-bgh transition-colors"
+              >
+                <p className="text-[9px] tracking-[2.5px] uppercase text-txf mb-3">
+                  {post.published_at
+                    ? new Date(post.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+                    : "Article"}
+                </p>
+                <h3 className="font-serif-display text-xl font-light text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">
+                  {post.title}
+                </h3>
+                <p className="text-[12px] text-txm leading-[1.8] flex-1 line-clamp-3">
+                  {post.excerpt}
+                </p>
+                <span className="mt-6 text-[10px] tracking-[2px] uppercase text-gold font-medium">
+                  Read Article →
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center md:hidden">
+            <Link
+              to="/blog"
+              className="inline-block px-6 py-3 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase font-semibold text-gold"
+            >
+              See all articles →
+            </Link>
+          </div>
         </Fade>
       </section>
 

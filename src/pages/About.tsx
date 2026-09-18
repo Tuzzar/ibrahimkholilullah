@@ -52,6 +52,11 @@ const About = () => {
               </Link>
             </li>
             <li>
+              <Link to="/blog" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
+                Blog
+              </Link>
+            </li>
+            <li>
               <Link to="/#services" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
                 Services
               </Link>

@@ -102,6 +102,7 @@ const Projects = () => {
               { l: "Projects", h: "/projects" },
               { l: "Services", h: "/#services" },
               { l: "Process", h: "/#process" },
+              { l: "Blog", h: "/blog" },
               { l: "Contact", h: "/#contact" },
             ].map((i) => (
               <li key={i.l}>
@@ -142,6 +143,7 @@ const Projects = () => {
               { l: "Projects", h: "/projects" },
               { l: "Services", h: "/#services" },
               { l: "Process", h: "/#process" },
+              { l: "Blog", h: "/blog" },
               { l: "Contact", h: "/#contact" },
             ].map((i) => (
               <li key={i.l} className="py-2">
