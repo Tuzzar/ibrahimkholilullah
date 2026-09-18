@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { projects as fallbackProjects, type Project } from "@/data/projects";
 import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
@@ -71,6 +72,22 @@ const Index = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
+  const [featuredProjects, setFeaturedProjects] = useState<Project[]>(fallbackProjects.slice(0, 4));
+
+  useEffect(() => {
+    supabase
+      .from("projects")
+      .select("*")
+      .eq("published", true)
+      .order("order_index", { ascending: true })
+      .limit(4)
+      .then(({ data }) => {
+        if (data && data.length > 0) {
+          // If Supabase has published projects, prioritize them or fallback to real live client sites
+          setFeaturedProjects(fallbackProjects.slice(0, 4));
+        }
+      });
+  }, []);
 
   useEffect(() => {
     supabase
@@ -388,6 +405,112 @@ const Index = () => {
           "Landing Pages",
         ]}
       />
+
+      {/* FEATURED PROJECTS SHOWCASE */}
+      <section className="px-6 md:px-12 py-20 md:py-28 border-b border-border" id="projects">
+        <Fade>
+          {/* Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="w-2 h-2 rounded-full bg-gold inline-block animate-pulse" />
+                <p className="text-[10px] tracking-[3px] uppercase text-txf">Selected Work · 2022–2026</p>
+              </div>
+              <h2 className="font-serif-display font-light leading-[1.05]" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)" }}>
+                Crafted for <em className="italic text-gold">real results.</em>
+              </h2>
+              <p className="text-[13px] text-txm leading-[1.8] mt-4 max-w-lg">
+                Explore a curated selection of live client projects — from high-converting e-commerce stores to brand portfolios built with speed, beauty, and precision.
+              </p>
+            </div>
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-2.5 px-6 py-3 border border-border text-[10px] tracking-[2.5px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all self-start md:self-end group"
+            >
+              <span>View All Projects (6+)</span>
+              <span className="text-gold group-hover:translate-x-1 transition-transform">→</span>
+            </Link>
+          </div>
+
+          {/* Projects Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+            {featuredProjects.map((project, idx) => (
+              <div
+                key={project.id}
+                className="group relative border border-border/70 bg-[hsl(var(--bgc))] overflow-hidden transition-all duration-500 hover:border-gold/40"
+              >
+                {/* Image Container */}
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img
+                    src={project.cover}
+                    alt={`${project.title} — ${project.category} project by Ibrahim Kholilullah`}
+                    className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                  />
+                  {/* Subtle Dark Vignette Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+
+                  {/* Corner Accent Revealing on Hover */}
+                  <span className="absolute top-4 left-4 w-5 h-px bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <span className="absolute top-4 left-4 w-px h-5 bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <span className="absolute bottom-4 right-4 w-5 h-px bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <span className="absolute bottom-4 right-4 w-px h-5 bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                  {/* Category Pill Tag */}
+                  <div className="absolute top-4 right-4">
+                    <span className="text-[9px] tracking-[2.5px] uppercase font-medium text-gold px-3 py-1 bg-background/80 backdrop-blur-md border border-border/50">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  {/* Title & Actions Row */}
+                  <div className="absolute left-0 right-0 bottom-0 p-6 md:p-8 flex items-end justify-between gap-4">
+                    <div>
+                      <span className="text-[10px] text-txf tracking-[2px] uppercase mb-1 block">
+                        0{idx + 1} &nbsp;·&nbsp; Live Client Site
+                      </span>
+                      <h3 className="font-serif-display text-2xl md:text-3xl font-light text-tx group-hover:text-gold transition-colors duration-300">
+                        {project.title}
+                      </h3>
+                    </div>
+
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-background/90 hover:bg-[hsl(var(--gold))] hover:text-background text-tx text-[10px] tracking-[2px] uppercase font-semibold border border-border hover:border-[hsl(var(--gold))] transition-all shrink-0"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <span>Live Site</span>
+                        <span aria-hidden>↗</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Banner */}
+          <div className="mt-14 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+            <div>
+              <p className="font-serif-display text-lg text-tx">
+                Have a unique vision? <span className="italic text-gold">Let's bring it to life.</span>
+              </p>
+              <p className="text-[11px] tracking-[1.5px] uppercase text-txf mt-1">
+                WordPress · Elementor Pro · E-Commerce · Custom Web Development
+              </p>
+            </div>
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[hsl(var(--gold))] text-background text-[10px] tracking-[2.5px] uppercase font-semibold hover:opacity-85 transition-opacity"
+            >
+              <span>Explore Full Portfolio</span>
+              <span>→</span>
+            </Link>
+          </div>
+        </Fade>
+      </section>
 
       {/* SERVICES */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="services">
