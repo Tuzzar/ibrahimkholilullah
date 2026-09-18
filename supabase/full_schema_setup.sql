@@ -262,12 +262,13 @@ CREATE TRIGGER trg_blog_published_at
   FOR EACH ROW EXECUTE FUNCTION public.tg_blog_set_published_at();
 
 -- 8. INITIAL SEED DATA (PROJECTS, CONTACT, 5 SEO BLOG POSTS)
-INSERT INTO public.projects (title, category, cover, aspect, live_url, case_study_url, order_index) VALUES
-('Aurelia Studio','WordPress','https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=900&q=80','tall','#','#',1),
-('Northwind Coffee','E-commerce','https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=80','short','#','#',2),
-('Lumen Architects','Landing Page','https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80','wide','#','#',3),
-('Maison Noir','Portfolio','https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=900&q=80','tall','#','#',4),
-('Vela Skincare','Custom','https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80','short','#','#',5)
+INSERT INTO public.projects (title, category, cover, aspect, live_url, order_index, published) VALUES
+('Nuqtah Naturals', 'E-commerce', '/projects/project-1.jpg', 'wide', 'https://nuqtahnaturals.com/', 1, true),
+('Nuqtah Institute', 'Institute', '/projects/project-2.jpg', 'wide', 'https://nuqtahinstitute.com/', 2, true),
+('Osman Al Ahnaf', 'Portfolio', '/projects/project-3.jpg', 'wide', 'https://osmanalahnaf.online/', 3, true),
+('NexNish', 'Agency', '/projects/project-4.jpg', 'wide', 'https://nexnish.com/', 4, true),
+('Al Miftah', 'E-commerce', '/projects/project-5.jpg', 'wide', 'https://almiftah.ibrahimkholilullah.workers.dev/', 5, true),
+('WithU BD', 'E-commerce', '/projects/project-6.jpg', 'wide', 'https://withubd.com/', 6, true)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO public.contact_info (label, value, href, type, order_index) VALUES
