@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useEffect } from "react";
-import { LayoutDashboard, FolderKanban, Mail, Phone, FileText, Users, LogOut, ExternalLink } from "lucide-react";
+import { LayoutDashboard, FolderKanban, Mail, Phone, FileText, Users, LogOut, ExternalLink, BookOpen } from "lucide-react";
 
 const items = [
   { to: "/admin", end: true, label: "Dashboard", icon: LayoutDashboard },
@@ -9,6 +9,7 @@ const items = [
   { to: "/admin/messages", label: "Messages", icon: Mail },
   { to: "/admin/contact", label: "Contact Info", icon: Phone },
   { to: "/admin/content", label: "Site Content", icon: FileText },
+  { to: "/admin/blog", label: "Blog", icon: BookOpen },
   { to: "/admin/users", label: "Users", icon: Users },
 ];
 

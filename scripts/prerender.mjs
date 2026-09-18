@@ -1,5 +1,5 @@
 /**
- * prerender.mjs — Static HTML pre-rendering script
+ * prerender.mjs — Static HTML pre-rendering + dynamic sitemap generation
  *
  * Run AFTER `npm run build`:
  *   node scripts/prerender.mjs
@@ -8,13 +8,12 @@
  *   npm run build:seo
  *
  * What this does:
- *   1. Starts a local static HTTP server to serve the built `dist/` folder.
- *   2. Opens each public route in a headless Chromium browser (Puppeteer).
- *   3. Waits for the 'prerender-ready' event fired by LoadingScreen once visible.
- *   4. Captures the fully-rendered HTML and saves it to dist/<route>/index.html.
- *
- * Result: Google and other crawlers see real HTML content instead of an empty
- * <div id="root"></div>.
+ *   1. Fetches published blog posts from Supabase to get all dynamic routes.
+ *   2. Starts a local static HTTP server to serve the built `dist/` folder.
+ *   3. Opens each route (static + blog posts) in headless Chromium (Puppeteer).
+ *   4. Waits for the 'prerender-ready' event fired by LoadingScreen.
+ *   5. Saves full HTML to dist/<route>/index.html.
+ *   6. Rewrites public/sitemap.xml to include all blog post URLs.
  */
 
 import puppeteer from "puppeteer";
@@ -25,12 +24,15 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, "../dist");
-const PORT = 4174; // avoid conflict with `vite preview` default (4173)
+const PUBLIC = path.resolve(__dirname, "../public");
+const PORT = 4174;
 
-/** Routes to pre-render. Add more here as the site grows. */
-const ROUTES = ["/", "/about", "/projects"];
+const SITE_URL = "https://ibrahimkholilullah.com";
 
-/** MIME types for the tiny static file server. */
+/** Static routes always pre-rendered. */
+const STATIC_ROUTES = ["/", "/about", "/projects", "/blog"];
+
+/** MIME types for the static file server. */
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
@@ -48,20 +50,55 @@ const MIME = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Lightweight static file server (no external deps)
+// Fetch published blog slugs from Supabase REST API
+// ─────────────────────────────────────────────────────────────────────────────
+async function fetchBlogSlugs() {
+  // Read env from .env file (Vite env vars are not available in Node)
+  const envPath = path.resolve(__dirname, "../.env");
+  const env = {};
+  if (fs.existsSync(envPath)) {
+    fs.readFileSync(envPath, "utf8")
+      .split("\n")
+      .forEach((line) => {
+        const [k, ...v] = line.split("=");
+        if (k && v.length) env[k.trim()] = v.join("=").trim().replace(/^"|"$/g, "");
+      });
+  }
+
+  const url = env["VITE_SUPABASE_URL"];
+  const key = env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+
+  if (!url || !key) {
+    console.warn("  ⚠️  VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY not found in .env");
+    console.warn("      Blog posts will NOT be pre-rendered. Skipping.\n");
+    return [];
+  }
+
+  try {
+    const res = await fetch(
+      `${url}/rest/v1/blog_posts?select=slug,published_at&published=eq.true&order=published_at.desc`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` } }
+    );
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const posts = await res.json();
+    return posts.map((p) => ({ slug: p.slug, publishedAt: p.published_at }));
+  } catch (err) {
+    console.warn(`  ⚠️  Could not fetch blog posts from Supabase: ${err.message}`);
+    return [];
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Static file server
 // ─────────────────────────────────────────────────────────────────────────────
 function startServer() {
   const server = http.createServer((req, res) => {
-    // Strip query strings
     const urlPath = req.url.split("?")[0];
     let filePath = path.join(DIST, urlPath);
 
-    // Directory → try index.html inside it
     if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
       filePath = path.join(filePath, "index.html");
     }
-
-    // Unknown path → SPA fallback: serve root index.html
     if (!fs.existsSync(filePath)) {
       filePath = path.join(DIST, "index.html");
     }
@@ -70,9 +107,8 @@ function startServer() {
     const contentType = MIME[ext] ?? "application/octet-stream";
 
     try {
-      const content = fs.readFileSync(filePath);
       res.writeHead(200, { "Content-Type": contentType });
-      res.end(content);
+      res.end(fs.readFileSync(filePath));
     } catch {
       res.writeHead(500);
       res.end("Internal Server Error");
@@ -88,41 +124,32 @@ function startServer() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Pre-render a single route and write its HTML to dist/
+// Pre-render one route
 // ─────────────────────────────────────────────────────────────────────────────
 async function prerenderRoute(browser, route) {
   const page = await browser.newPage();
-
-  // Suppress non-critical console noise from the rendered page
   page.on("console", (msg) => {
-    if (msg.type() === "error") console.error(`  [page error] ${msg.text()}`);
+    if (msg.type() === "error") console.error(`  [page] ${msg.text()}`);
   });
 
   await page.setViewport({ width: 1280, height: 800 });
-
   await page.goto(`http://localhost:${PORT}${route}`, {
     waitUntil: "networkidle0",
     timeout: 30_000,
   });
 
-  // Wait for the LoadingScreen to finish and fire 'prerender-ready'.
-  // A 6-second hard timeout ensures the script never hangs indefinitely.
-  await page.evaluate(() => {
-    return new Promise((resolve) => {
+  await page.evaluate(() =>
+    new Promise((resolve) => {
       window.addEventListener("prerender-ready", resolve, { once: true });
-      setTimeout(resolve, 6_000); // fallback safety net
-    });
-  });
+      setTimeout(resolve, 6_000);
+    })
+  );
 
-  // Small extra delay so React has time to finish any post-event renders
   await new Promise((r) => setTimeout(r, 300));
 
   let html = await page.content();
-
-  // Remove localhost references that puppeteer might have left in the HTML
   html = html.replace(/http:\/\/localhost:\d+/g, "");
 
-  // Write to the correct path in dist/
   const outDir = route === "/" ? DIST : path.join(DIST, route);
   fs.mkdirSync(outDir, { recursive: true });
   const outFile = path.join(outDir, "index.html");
@@ -133,26 +160,81 @@ async function prerenderRoute(browser, route) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Rewrite public/sitemap.xml with all URLs (static + blog posts)
+// ─────────────────────────────────────────────────────────────────────────────
+function writeSitemap(blogPosts) {
+  const today = new Date().toISOString().slice(0, 10);
+
+  const staticEntries = [
+    { loc: "/", lastmod: today, freq: "weekly", pri: "1.0" },
+    { loc: "/about", lastmod: today, freq: "monthly", pri: "0.8" },
+    { loc: "/projects", lastmod: today, freq: "weekly", pri: "0.9" },
+    { loc: "/blog", lastmod: today, freq: "weekly", pri: "0.9" },
+  ];
+
+  const blogEntries = blogPosts.map((p) => ({
+    loc: `/blog/${p.slug}`,
+    lastmod: p.publishedAt ? p.publishedAt.slice(0, 10) : today,
+    freq: "monthly",
+    pri: "0.8",
+  }));
+
+  const allEntries = [...staticEntries, ...blogEntries];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${allEntries
+  .map(
+    (e) => `  <url>
+    <loc>${SITE_URL}${e.loc}</loc>
+    <lastmod>${e.lastmod}</lastmod>
+    <changefreq>${e.freq}</changefreq>
+    <priority>${e.pri}</priority>
+  </url>`
+  )
+  .join("\n")}
+</urlset>\n`;
+
+  // Write to both public/ (source) and dist/ (built)
+  fs.writeFileSync(path.join(PUBLIC, "sitemap.xml"), xml, "utf8");
+  fs.writeFileSync(path.join(DIST, "sitemap.xml"), xml, "utf8");
+
+  console.log(
+    `  🗺️  sitemap.xml updated: ${allEntries.length} URLs (${blogPosts.length} blog posts)`
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Main
 // ─────────────────────────────────────────────────────────────────────────────
 async function main() {
   console.log("\n🚀 Starting pre-render...\n");
 
   if (!fs.existsSync(DIST)) {
-    console.error('❌  dist/ folder not found. Run `npm run build` first.');
+    console.error("❌  dist/ folder not found. Run `npm run build` first.");
     process.exit(1);
   }
 
+  // 1. Fetch blog post slugs from Supabase
+  console.log("  📡 Fetching blog posts from Supabase…");
+  const blogPosts = await fetchBlogSlugs();
+  const blogRoutes = blogPosts.map((p) => `/blog/${p.slug}`);
+  console.log(`  ✓  Found ${blogPosts.length} published blog posts\n`);
+
+  const allRoutes = [...STATIC_ROUTES, ...blogRoutes];
+
+  // 2. Start server
   const server = await startServer();
 
+  // 3. Launch browser
   const browser = await puppeteer.launch({
     headless: true,
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
   });
 
   try {
-    for (const route of ROUTES) {
-      process.stdout.write(`  📄 ${route.padEnd(15)}`);
+    for (const route of allRoutes) {
+      process.stdout.write(`  📄 ${route.padEnd(45)}`);
       const outFile = await prerenderRoute(browser, route);
       const size = (fs.statSync(outFile).size / 1024).toFixed(1);
       console.log(`→ ${path.relative(DIST, outFile)} (${size} KB) ✅`);
@@ -162,7 +244,11 @@ async function main() {
     server.close();
   }
 
-  console.log("\n🎉 Pre-render complete! Google will now see real HTML content.\n");
+  // 4. Rewrite sitemap with all URLs
+  console.log();
+  writeSitemap(blogPosts);
+
+  console.log("\n🎉 Pre-render complete! Google will see real HTML for all pages.\n");
 }
 
 main().catch((err) => {
