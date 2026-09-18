@@ -8,6 +8,7 @@ import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
 import Logo from "@/components/Logo";
 import Marquee from "@/components/Marquee";
+import { NavSocialButtons } from "@/components/NavSocialButtons";
 
 const DEFAULT_POSTS = [
   {
@@ -151,8 +152,6 @@ const Index = () => {
             {[
               { l: "About", h: "#about" },
               { l: "Projects", h: "/projects" },
-              { l: "Services", h: "#services" },
-              { l: "Process", h: "#process" },
               { l: "Blog", h: "/blog" },
               { l: "Contact", h: "#contact" },
             ].map((i) => (
@@ -166,12 +165,15 @@ const Index = () => {
               </li>
             ))}
           </ul>
-          <MagneticButton
-            href={`mailto:${EMAIL}`}
-            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold"
-          >
-            Hire Me
-          </MagneticButton>
+          <div className="hidden md:flex items-center gap-3">
+            <NavSocialButtons />
+            <MagneticButton
+              href={`mailto:${EMAIL}`}
+              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            >
+              Hire Me
+            </MagneticButton>
+          </div>
           {/* Mobile menu toggle */}
           <button
             type="button"
@@ -198,8 +200,6 @@ const Index = () => {
             {[
               { l: "About", h: "#about" },
               { l: "Projects", h: "/projects" },
-              { l: "Services", h: "#services" },
-              { l: "Process", h: "#process" },
               { l: "Blog", h: "/blog" },
               { l: "Contact", h: "#contact" },
             ].map((i) => (
@@ -214,14 +214,15 @@ const Index = () => {
               </li>
             ))}
 
-            <li>
+            <li className="pt-2 flex items-center justify-between border-t border-border/50">
               <a
                 href={`mailto:${EMAIL}`}
                 onClick={() => setMenuOpen(false)}
-                className="block py-3 text-[11px] tracking-[2.5px] uppercase font-semibold text-gold"
+                className="py-3 text-[11px] tracking-[2.5px] uppercase font-semibold text-gold"
               >
                 Hire Me →
               </a>
+              <NavSocialButtons />
             </li>
           </ul>
         </div>

@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
+import { NavSocialButtons } from "@/components/NavSocialButtons";
 
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 
@@ -57,22 +58,20 @@ const About = () => {
               </Link>
             </li>
             <li>
-              <Link to="/#services" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
-                Services
-              </Link>
-            </li>
-            <li>
               <Link to="/#contact" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
                 Contact
               </Link>
             </li>
           </ul>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
-          >
-            Hire Me
-          </a>
+          <div className="hidden md:flex items-center gap-3">
+            <NavSocialButtons />
+            <a
+              href={`mailto:${EMAIL}`}
+              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            >
+              Hire Me
+            </a>
+          </div>
         </div>
       </nav>
 

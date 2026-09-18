@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Logo from "@/components/Logo";
+import { NavSocialButtons } from "@/components/NavSocialButtons";
 
 interface BlogPost {
   id: string;
@@ -120,12 +121,15 @@ const BlogPost = () => {
               </li>
             ))}
           </ul>
-          <a
-            href="mailto:ibrahimkholilullah321@gmail.com"
-            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
-          >
-            Hire Me
-          </a>
+          <div className="hidden md:flex items-center gap-3">
+            <NavSocialButtons />
+            <a
+              href="mailto:ibrahimkholilullah321@gmail.com"
+              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            >
+              Hire Me
+            </a>
+          </div>
         </div>
       </nav>
 

@@ -5,6 +5,7 @@ import { ComingSoonCard, ProjectCard } from "@/components/ProjectCard";
 import { categories, projects as fallbackProjects, type Project } from "@/data/projects";
 import { supabase } from "@/integrations/supabase/client";
 import Logo from "@/components/Logo";
+import { NavSocialButtons } from "@/components/NavSocialButtons";
 
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 
@@ -100,8 +101,6 @@ const Projects = () => {
             {[
               { l: "About", h: "/about" },
               { l: "Projects", h: "/projects" },
-              { l: "Services", h: "/#services" },
-              { l: "Process", h: "/#process" },
               { l: "Blog", h: "/blog" },
               { l: "Contact", h: "/#contact" },
             ].map((i) => (
@@ -115,12 +114,15 @@ const Projects = () => {
               </li>
             ))}
           </ul>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="hidden md:inline-block px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
-          >
-            Hire Me
-          </a>
+          <div className="hidden md:flex items-center gap-3">
+            <NavSocialButtons />
+            <a
+              href={`mailto:${EMAIL}`}
+              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            >
+              Hire Me
+            </a>
+          </div>
           <button
             type="button"
             aria-label="Toggle menu"
@@ -141,8 +143,6 @@ const Projects = () => {
             {[
               { l: "About", h: "/about" },
               { l: "Projects", h: "/projects" },
-              { l: "Services", h: "/#services" },
-              { l: "Process", h: "/#process" },
               { l: "Blog", h: "/blog" },
               { l: "Contact", h: "/#contact" },
             ].map((i) => (
