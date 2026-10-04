@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
 import { NavSocialButtons } from "@/components/NavSocialButtons";
+import { openHireModal } from "@/components/HireModal";
 
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 
@@ -65,12 +66,13 @@ const About = () => {
           </ul>
           <div className="hidden md:flex items-center gap-3">
             <NavSocialButtons />
-            <a
-              href={`mailto:${EMAIL}`}
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            <button
+              type="button"
+              onClick={openHireModal}
+              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
-            </a>
+            </button>
           </div>
         </div>
       </nav>
@@ -162,12 +164,13 @@ const About = () => {
           Let's build something<br />
           <span className="text-gold">amazing together.</span>
         </h2>
-        <a
-          href={`mailto:${EMAIL}`}
-          className="inline-block px-8 py-3.5 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-semibold hover:opacity-80 transition-opacity"
+        <button
+          type="button"
+          onClick={openHireModal}
+          className="inline-block px-8 py-3.5 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-semibold hover:opacity-80 transition-opacity cursor-pointer"
         >
           Hire Me →
-        </a>
+        </button>
       </section>
 
       {/* FOOTER */}

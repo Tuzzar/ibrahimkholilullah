@@ -4,6 +4,7 @@ import { Link, useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Logo from "@/components/Logo";
 import { NavSocialButtons } from "@/components/NavSocialButtons";
+import { openHireModal } from "@/components/HireModal";
 
 interface BlogPost {
   id: string;
@@ -123,12 +124,13 @@ const BlogPost = () => {
           </ul>
           <div className="hidden md:flex items-center gap-3">
             <NavSocialButtons />
-            <a
-              href="mailto:ibrahimkholilullah321@gmail.com"
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            <button
+              type="button"
+              onClick={openHireModal}
+              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
-            </a>
+            </button>
           </div>
         </div>
       </nav>

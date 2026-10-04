@@ -6,6 +6,7 @@ import { categories, projects as fallbackProjects, type Project } from "@/data/p
 import { supabase } from "@/integrations/supabase/client";
 import Logo from "@/components/Logo";
 import { NavSocialButtons } from "@/components/NavSocialButtons";
+import { openHireModal } from "@/components/HireModal";
 
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 
@@ -34,9 +35,17 @@ const useFadeIn = () => {
 const Projects = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [filter, setFilter] = useState<(typeof categories)[number]>("All");
+  const [filter, setFilter] = useState<string>("All");
   const [gridKey, setGridKey] = useState(0);
   const [projects, setProjects] = useState<Project[]>(fallbackProjects);
+
+  const availableCategories = useMemo(() => {
+    const set = new Set<string>(["All", "E-commerce", "Institute", "Portfolio", "Agency"]);
+    projects.forEach((p) => {
+      if (p.category?.trim()) set.add(p.category.trim());
+    });
+    return Array.from(set);
+  }, [projects]);
 
   useEffect(() => {
     supabase
@@ -74,7 +83,7 @@ const Projects = () => {
 
   const heroRef = useFadeIn();
 
-  const handleFilter = (c: (typeof categories)[number]) => {
+  const handleFilter = (c: string) => {
     setFilter(c);
     setGridKey((k) => k + 1);
   };
@@ -116,12 +125,13 @@ const Projects = () => {
           </ul>
           <div className="hidden md:flex items-center gap-3">
             <NavSocialButtons />
-            <a
-              href={`mailto:${EMAIL}`}
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+            <button
+              type="button"
+              onClick={openHireModal}
+              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
-            </a>
+            </button>
           </div>
           <button
             type="button"
@@ -156,6 +166,19 @@ const Projects = () => {
                 </Link>
               </li>
             ))}
+            <li className="pt-2 flex items-center justify-between border-t border-border/50">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openHireModal();
+                }}
+                className="py-2 text-[11px] tracking-[2.5px] uppercase font-semibold text-gold cursor-pointer"
+              >
+                Hire Me →
+              </button>
+              <NavSocialButtons />
+            </li>
           </ul>
         </div>
       </nav>
@@ -180,7 +203,7 @@ const Projects = () => {
       {/* FILTER BAR */}
       <section className="sticky top-[68px] z-40 bg-background/95 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl mx-auto px-6 md:px-12 py-4 flex gap-1 md:gap-2 overflow-x-auto scrollbar-none">
-          {categories.map((c) => {
+          {availableCategories.map((c) => {
             const active = filter === c;
             return (
               <button
@@ -230,12 +253,13 @@ const Projects = () => {
           <p className="text-txm mt-6 max-w-lg mx-auto">
             From the first concept to launch day — let's craft something memorable together.
           </p>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="inline-block mt-10 px-8 py-4 border border-[hsl(var(--gold))] text-[11px] tracking-[3px] uppercase font-semibold text-gold hover:bg-gold hover:text-background transition-all"
+          <button
+            type="button"
+            onClick={openHireModal}
+            className="inline-block mt-10 px-8 py-4 border border-[hsl(var(--gold))] text-[11px] tracking-[3px] uppercase font-semibold text-gold hover:bg-gold hover:text-background transition-all cursor-pointer"
           >
             Hire Me
-          </a>
+          </button>
         </div>
       </section>
 

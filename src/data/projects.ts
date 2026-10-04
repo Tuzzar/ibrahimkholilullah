@@ -1,7 +1,7 @@
 export type Project = {
   id: string;
   title: string;
-  category: "E-commerce" | "Institute" | "Portfolio" | "Agency";
+  category: string;
   cover: string;
   /** aspect class to drive masonry variation */
   aspect: "tall" | "short" | "wide";

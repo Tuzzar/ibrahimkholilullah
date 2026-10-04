@@ -90,12 +90,23 @@ const AdminMessages = () => {
               {open.message}
             </div>
             <div className="flex gap-3 mt-6">
-              <a
-                href={`mailto:${open.email}`}
-                className="flex-1 text-center py-3 border border-[hsl(var(--gold))] text-[11px] tracking-[3px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
-              >
-                Reply
-              </a>
+              {open.email.includes("@") ? (
+                <a
+                  href={`mailto:${open.email}`}
+                  className="flex-1 text-center py-3 border border-[hsl(var(--gold))] text-[11px] tracking-[3px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
+                >
+                  Reply Email
+                </a>
+              ) : (
+                <a
+                  href={`https://wa.me/${open.email.replace(/[^0-9]/g, "").replace(/^0/, "880")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 text-center py-3 border border-[hsl(var(--gold))] text-[11px] tracking-[3px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
+                >
+                  Reply on WhatsApp
+                </a>
+              )}
               <button
                 onClick={() => remove(open.id)}
                 className="px-4 py-3 border border-border text-txm hover:text-red-400"

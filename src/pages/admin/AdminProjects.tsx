@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Plus, Trash2, Save, Upload } from "lucide-react";
@@ -13,6 +13,21 @@ type Project = {
   case_study_url: string | null;
   order_index: number;
   published: boolean;
+};
+
+const DEFAULT_CATEGORIES = ["E-commerce", "Institute", "Portfolio", "Agency"];
+
+const getInitialCustomCategories = (): string[] => {
+  try {
+    const saved = localStorage.getItem("custom_project_categories");
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return [];
 };
 
 const empty: Omit<Project, "id"> = {
@@ -30,6 +45,9 @@ const AdminProjects = () => {
   const [items, setItems] = useState<Project[]>([]);
   const [editing, setEditing] = useState<Partial<Project> | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [customCategories, setCustomCategories] = useState<string[]>(getInitialCustomCategories);
+  const [isAddingCategory, setIsAddingCategory] = useState(false);
+  const [newCategoryInput, setNewCategoryInput] = useState("");
 
   const load = async () => {
     const { data, error } = await supabase
@@ -43,6 +61,51 @@ const AdminProjects = () => {
   useEffect(() => {
     load();
   }, []);
+
+  const allCategories = useMemo(() => {
+    const set = new Set<string>(DEFAULT_CATEGORIES);
+    items.forEach((p) => {
+      if (p.category?.trim()) set.add(p.category.trim());
+    });
+    customCategories.forEach((c) => {
+      if (c?.trim()) set.add(c.trim());
+    });
+    if (editing?.category?.trim()) {
+      set.add(editing.category.trim());
+    }
+    return Array.from(set);
+  }, [items, customCategories, editing?.category]);
+
+  const handleAddCategory = () => {
+    const trimmed = newCategoryInput.trim();
+    if (!trimmed) {
+      toast.error("Please enter a category name");
+      return;
+    }
+    const existing = allCategories.find((c) => c.toLowerCase() === trimmed.toLowerCase());
+    const finalCategory = existing || trimmed;
+
+    if (!existing) {
+      const updated = [...customCategories, trimmed];
+      setCustomCategories(updated);
+      try {
+        localStorage.setItem("custom_project_categories", JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+    }
+
+    setEditing((prev) => (prev ? { ...prev, category: finalCategory } : prev));
+    setNewCategoryInput("");
+    setIsAddingCategory(false);
+    toast.success(`Category "${finalCategory}" added`);
+  };
+
+  const closeEditor = () => {
+    setEditing(null);
+    setIsAddingCategory(false);
+    setNewCategoryInput("");
+  };
 
   const save = async () => {
     if (!editing?.title || !editing?.cover) {
@@ -65,7 +128,7 @@ const AdminProjects = () => {
     if (error) toast.error(error.message);
     else {
       toast.success("Saved");
-      setEditing(null);
+      closeEditor();
       load();
     }
   };
@@ -142,7 +205,7 @@ const AdminProjects = () => {
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
-          onClick={() => setEditing(null)}
+          onClick={closeEditor}
         >
           <div
             className="bg-background border border-border max-w-xl w-full p-8 my-auto max-h-[85vh] overflow-y-auto overscroll-contain"
@@ -161,17 +224,95 @@ const AdminProjects = () => {
                 />
               </Field>
               <Field label="Category">
-                <select
-                  value={editing.category ?? "E-commerce"}
-                  onChange={(e) => setEditing({ ...editing, category: e.target.value })}
-                  className="input"
-                >
-                  {["E-commerce", "Institute", "Portfolio", "Agency"].map((c) => (
-                    <option key={c} value={c} className="bg-background">
-                      {c}
-                    </option>
-                  ))}
-                </select>
+                {!isAddingCategory ? (
+                  <div className="flex gap-2">
+                    <select
+                      value={editing.category ?? "E-commerce"}
+                      onChange={(e) => {
+                        if (e.target.value === "__NEW__") {
+                          setIsAddingCategory(true);
+                        } else {
+                          setEditing({ ...editing, category: e.target.value });
+                        }
+                      }}
+                      className="input flex-1"
+                    >
+                      {allCategories.map((c) => (
+                        <option key={c} value={c} className="bg-background text-tx">
+                          {c}
+                        </option>
+                      ))}
+                      <option value="__NEW__" className="bg-background text-gold font-medium">
+                        + Add New Category...
+                      </option>
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => setIsAddingCategory(true)}
+                      className="px-3.5 py-2 border border-border hover:border-[hsl(var(--gold))] hover:text-gold text-[10px] tracking-[1.5px] uppercase text-txm whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer"
+                      title="Add a new category"
+                    >
+                      <Plus size={12} /> New
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-2 p-3 border border-[hsl(var(--gold))]/40 bg-white/[0.02]">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] tracking-[2px] uppercase text-gold">
+                        New Category
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsAddingCategory(false);
+                          setNewCategoryInput("");
+                        }}
+                        className="text-txf hover:text-tx text-xs cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        autoFocus
+                        placeholder="e.g. Real Estate, Restaurant, Branding"
+                        value={newCategoryInput}
+                        onChange={(e) => setNewCategoryInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            handleAddCategory();
+                          } else if (e.key === "Escape") {
+                            setIsAddingCategory(false);
+                            setNewCategoryInput("");
+                          }
+                        }}
+                        className="input flex-1"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleAddCategory}
+                        className="px-4 py-2 border border-[hsl(var(--gold))] bg-[hsl(var(--gold))] text-background hover:bg-transparent hover:text-gold text-[10px] tracking-[2px] uppercase font-semibold transition-all cursor-pointer"
+                      >
+                        Add
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsAddingCategory(false);
+                          setNewCategoryInput("");
+                        }}
+                        className="px-3 py-2 border border-border hover:border-txm text-[10px] tracking-[1px] uppercase text-txm cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                    <p className="text-[10px] text-txf">
+                      Type the category name and click Add (or press Enter).
+                    </p>
+                  </div>
+                )}
               </Field>
               <Field label="Aspect (visual size)">
                 <select
@@ -243,8 +384,8 @@ const AdminProjects = () => {
                 <Save size={14} /> Save
               </button>
               <button
-                onClick={() => setEditing(null)}
-                className="px-6 py-3 border border-border text-[11px] tracking-[3px] uppercase text-txm hover:text-tx"
+                onClick={closeEditor}
+                className="px-6 py-3 border border-border text-[11px] tracking-[3px] uppercase text-txm hover:text-tx cursor-pointer"
               >
                 Cancel
               </button>

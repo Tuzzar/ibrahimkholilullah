@@ -19,6 +19,7 @@ import AdminContent from "./pages/admin/AdminContent.tsx";
 import AdminUsers from "./pages/admin/AdminUsers.tsx";
 import AdminBlog from "./pages/admin/AdminBlog.tsx";
 import { AuthProvider } from "./contexts/AuthContext";
+import { HireModalProvider } from "./components/HireModal";
 import CustomCursor from "./components/CustomCursor";
 import LoadingScreen from "./components/LoadingScreen";
 import LiveTimePill from "./components/LiveTimePill";
@@ -37,9 +38,10 @@ const App = () => (
       <LiveTimePill />
       <BrowserRouter>
         <AuthProvider>
-          <SmoothScroll />
-          <PageTransition />
-          <Routes>
+          <HireModalProvider>
+            <SmoothScroll />
+            <PageTransition />
+            <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
@@ -58,6 +60,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </HireModalProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

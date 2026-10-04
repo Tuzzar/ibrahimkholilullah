@@ -9,6 +9,7 @@ import CountUp from "@/components/CountUp";
 import Logo from "@/components/Logo";
 import Marquee from "@/components/Marquee";
 import { NavSocialButtons } from "@/components/NavSocialButtons";
+import { openHireModal } from "@/components/HireModal";
 
 const DEFAULT_POSTS = [
   {
@@ -168,8 +169,8 @@ const Index = () => {
           <div className="hidden md:flex items-center gap-3">
             <NavSocialButtons />
             <MagneticButton
-              href={`mailto:${EMAIL}`}
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all"
+              onClick={openHireModal}
+              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
             </MagneticButton>
@@ -215,13 +216,16 @@ const Index = () => {
             ))}
 
             <li className="pt-2 flex items-center justify-between border-t border-border/50">
-              <a
-                href={`mailto:${EMAIL}`}
-                onClick={() => setMenuOpen(false)}
-                className="py-3 text-[11px] tracking-[2.5px] uppercase font-semibold text-gold"
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openHireModal();
+                }}
+                className="py-3 text-[11px] tracking-[2.5px] uppercase font-semibold text-gold cursor-pointer"
               >
                 Hire Me →
-              </a>
+              </button>
               <NavSocialButtons />
             </li>
           </ul>
@@ -711,8 +715,8 @@ const Index = () => {
                 I'm currently accepting new clients for web design, Meta Ads, calligraphy, and creative projects. Tell me what you're building — let's make it look extraordinary.
               </p>
               <MagneticButton
-                href={`mailto:${EMAIL}`}
-                className="px-7 py-3 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-medium hover:opacity-80"
+                onClick={openHireModal}
+                className="px-7 py-3 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-medium hover:opacity-80 cursor-pointer"
               >
                 Start a Project →
               </MagneticButton>
