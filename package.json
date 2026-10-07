@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && (node scripts/prerender.mjs || true)",
+    "build": "vite build && node scripts/static-seo.mjs && (node scripts/prerender.mjs || true)",
     "prerender": "node scripts/prerender.mjs",
-    "build:seo": "vite build && node scripts/prerender.mjs",
+    "build:seo": "vite build && node scripts/static-seo.mjs && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

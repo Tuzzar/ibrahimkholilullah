@@ -1,0 +1,212 @@
+/**
+ * static-seo.mjs — Browser-free SEO fallback, run right after `vite build`.
+ *
+ * The Puppeteer pre-render (scripts/prerender.mjs) needs Chromium, which is
+ * not available on every build server (e.g. Cloudflare). When it fails, the
+ * site ships an empty <div id="root"></div> with the homepage's head tags on
+ * every URL — Google then sees blank, duplicate pages.
+ *
+ * This script guarantees that every public route gets its own
+ * dist/<route>/index.html with:
+ *   - its own <title>, description, canonical and Open Graph tags
+ *   - crawlable text + links inside #root (React replaces it on load)
+ * and that dist/sitemap.xml lists every published blog post.
+ *
+ * If prerender.mjs runs afterwards and succeeds, it overwrites these files
+ * with the full rendered HTML.
+ */
+
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DIST = path.resolve(__dirname, "../dist");
+const SITE_URL = "https://ibrahimkholilullah.com";
+
+const STATIC_PAGES = [
+  {
+    route: "/",
+    title: "Ibrahim Kholilullah — Web Designer & Calligraphy Artist, Dhaka",
+    description:
+      "Ibrahim Kholilullah — multi-disciplinary creative in Dhaka. Web design, calligraphy, graphics, photography, Meta Ads & e-commerce support.",
+    ogTitle: "Ibrahim Kholilullah — Web Designer & Calligraphy Artist",
+    ogDescription:
+      "Multi-disciplinary creative in Dhaka. Web design, calligraphy, Meta Ads, photography, branding & e-commerce.",
+    heading: "Ibrahim Kholilullah — Web Designer & Calligraphy Artist in Dhaka",
+    freq: "weekly",
+    pri: "1.0",
+  },
+  {
+    route: "/about",
+    title: "About — Ibrahim Kholilullah | Web Designer & Creative, Dhaka",
+    description:
+      "Learn about Ibrahim Kholilullah, a Dhaka-based web designer, calligraphy artist, and digital creative with 6+ years of experience.",
+    ogTitle: "About — Ibrahim Kholilullah | Web Designer & Creative",
+    ogDescription:
+      "Dhaka-based web designer, calligraphy artist, and digital creative with 6+ years of experience.",
+    heading: "About Ibrahim Kholilullah",
+    freq: "monthly",
+    pri: "0.8",
+  },
+  {
+    route: "/projects",
+    title: "Selected Projects — Ibrahim Kholilullah | Web Design Portfolio",
+    description:
+      "Browse 22+ websites, landing pages, and brand systems shipped by Ibrahim Kholilullah for clients worldwide.",
+    ogTitle: "Selected Projects — Ibrahim Kholilullah",
+    ogDescription:
+      "Browse 22+ websites, landing pages, and brand systems shipped for clients worldwide.",
+    heading: "Selected Projects by Ibrahim Kholilullah",
+    freq: "weekly",
+    pri: "0.9",
+  },
+  {
+    route: "/blog",
+    title: "Blog — Ibrahim Kholilullah | Web Design & Creative Tips",
+    description:
+      "Articles by Ibrahim Kholilullah on web design, calligraphy, Meta Ads, and digital creativity from Dhaka, Bangladesh.",
+    ogTitle: "Blog — Ibrahim Kholilullah",
+    ogDescription:
+      "Articles by Ibrahim Kholilullah on web design, calligraphy, Meta Ads, and digital creativity.",
+    heading: "Blog — Ibrahim Kholilullah",
+    freq: "weekly",
+    pri: "0.9",
+  },
+];
+
+const esc = (s = "") =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+// Env comes from the build server's environment first, then the local .env file.
+function readEnv() {
+  const env = { ...process.env };
+  const envPath = path.resolve(__dirname, "../.env");
+  if (fs.existsSync(envPath)) {
+    fs.readFileSync(envPath, "utf8")
+      .split("\n")
+      .forEach((line) => {
+        const [k, ...v] = line.split("=");
+        if (k && v.length && !env[k.trim()]) {
+          env[k.trim()] = v.join("=").trim().replace(/^"|"$/g, "");
+        }
+      });
+  }
+  return env;
+}
+
+async function fetchBlogPosts() {
+  const env = readEnv();
+  const url = env.VITE_SUPABASE_URL;
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) {
+    console.warn("  ⚠️  Supabase env missing — blog posts skipped.");
+    return [];
+  }
+  try {
+    const headers = { apikey: key };
+    if (!key.startsWith("sb_publishable_") && !key.startsWith("sb_secret_")) {
+      headers.Authorization = `Bearer ${key}`;
+    }
+    const res = await fetch(
+      `${url}/rest/v1/blog_posts?select=slug,title,excerpt,published_at,updated_at&published=eq.true&order=published_at.desc`,
+      { headers }
+    );
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.warn(`  ⚠️  Could not fetch blog posts: ${err.message}`);
+    return [];
+  }
+}
+
+/** Replace the content attribute of a <meta>/<link> tag matched by `attrMatch`. */
+function setTag(html, attrMatch, valueAttr, value) {
+  const re = new RegExp(`(<(?:meta|link)[^>]*${attrMatch}[^>]*${valueAttr}=")[^"]*(")`);
+  return html.replace(re, `$1${esc(value)}$2`);
+}
+
+function renderPage(template, page, navLinks) {
+  const url = `${SITE_URL}${page.route === "/" ? "/" : page.route}`;
+  let html = template;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(page.title)}</title>`);
+  html = setTag(html, 'name="description"', "content", page.description);
+  html = setTag(html, 'rel="canonical"', "href", url);
+  html = setTag(html, 'property="og:url"', "content", url);
+  html = setTag(html, 'property="og:title"', "content", page.ogTitle ?? page.title);
+  html = setTag(html, 'property="og:description"', "content", page.ogDescription ?? page.description);
+  if (page.ogType) html = setTag(html, 'property="og:type"', "content", page.ogType);
+
+  const links = navLinks
+    .map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`)
+    .join("");
+  const body = `<main><h1>${esc(page.heading)}</h1><p>${esc(page.description)}</p><nav><ul>${links}</ul></nav></main>`;
+
+  return html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${body}</div>`);
+}
+
+async function main() {
+  console.log("\n🔎 Writing static SEO pages…");
+  const templatePath = path.join(DIST, "index.html");
+  if (!fs.existsSync(templatePath)) {
+    console.error("❌  dist/index.html not found. Run `vite build` first.");
+    process.exit(1);
+  }
+  const template = fs.readFileSync(templatePath, "utf8");
+  const posts = await fetchBlogPosts();
+
+  const postPages = posts.map((p) => ({
+    route: `/blog/${p.slug}`,
+    title: `${p.title} — Ibrahim Kholilullah`,
+    description: p.excerpt || `${p.title} — an article by Ibrahim Kholilullah.`,
+    heading: p.title,
+    ogType: "article",
+    lastmod: (p.updated_at || p.published_at || "").slice(0, 10),
+    freq: "monthly",
+    pri: "0.8",
+  }));
+
+  const navLinks = [
+    { href: "/", label: "Home — Ibrahim Kholilullah" },
+    { href: "/about", label: "About Ibrahim Kholilullah" },
+    { href: "/projects", label: "Projects" },
+    { href: "/blog", label: "Blog" },
+    ...postPages.map((p) => ({ href: p.route, label: p.heading })),
+    { href: "https://www.facebook.com/ibrahimkholilullah76", label: "Facebook" },
+    { href: "https://www.instagram.com/ibrahimkholilullah.official", label: "Instagram" },
+  ];
+
+  for (const page of [...STATIC_PAGES, ...postPages]) {
+    const outDir = page.route === "/" ? DIST : path.join(DIST, page.route);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, "index.html"), renderPage(template, page, navLinks), "utf8");
+    console.log(`  ✓ ${page.route}`);
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...STATIC_PAGES, ...postPages]
+  .map(
+    (p) => `  <url>
+    <loc>${SITE_URL}${p.route}</loc>
+    <lastmod>${p.lastmod || today}</lastmod>
+    <changefreq>${p.freq}</changefreq>
+    <priority>${p.pri}</priority>
+  </url>`
+  )
+  .join("\n")}
+</urlset>\n`;
+  fs.writeFileSync(path.join(DIST, "sitemap.xml"), xml, "utf8");
+  console.log(`  🗺️  sitemap.xml: ${STATIC_PAGES.length + postPages.length} URLs\n`);
+}
+
+main().catch((err) => {
+  console.error("❌ static-seo failed:", err.message);
+  process.exit(1);
+});
