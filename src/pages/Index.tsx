@@ -8,7 +8,7 @@ import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
 import Marquee from "@/components/Marquee";
 import { openHireModal } from "@/components/HireModal";
-import { visibleTestimonials } from "@/data/testimonials";
+import { useSiteContent } from "@/lib/siteContent";
 import SiteFooter from "@/components/SiteFooter";
 import { caseStudyPathFor } from "@/data/caseStudies";
 import SiteNav from "@/components/SiteNav";
@@ -78,6 +78,9 @@ const Fade = ({ children, className = "" }: { children: React.ReactNode; classNa
 };
 
 const Index = () => {
+  const content = useSiteContent();
+  const { hero, about, contact } = content;
+  const visibleTestimonials = content.testimonials.filter((t) => t.visible && t.quote.trim());
   const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
   const [allProjects, setAllProjects] = useState<Project[]>(fallbackProjects);
   const featuredProjects = allProjects.slice(0, 4);
@@ -221,19 +224,19 @@ const Index = () => {
             className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
             style={{ animationDelay: "0.2s" }}
           >
-            Dhaka, Bangladesh &nbsp;·&nbsp; Personal Studio
+            {hero.eyebrow}
           </p>
           <h1
             className="font-serif-display font-light leading-[0.9] tracking-tight mb-9"
             style={{ fontSize: "clamp(3.5rem, 9vw, 7.5rem)" }}
           >
             <span className="reveal-mask">
-              <span style={{ animationDelay: "0.35s" }}>Ibrahim</span>
+              <span style={{ animationDelay: "0.35s" }}>{hero.firstName}</span>
             </span>
             <br />
             <span className="reveal-mask">
               <span style={{ animationDelay: "0.55s" }} className="italic text-gold">
-                Kholilullah
+                {hero.lastName}
               </span>
             </span>
           </h1>
@@ -242,11 +245,10 @@ const Index = () => {
             style={{ animationDelay: "0.6s" }}
           />
           <p
-            className="text-[11px] tracking-[2.5px] uppercase text-txm leading-[2.5] animate-fade-up"
+            className="whitespace-pre-line text-[11px] tracking-[2.5px] uppercase text-txm leading-[2.5] animate-fade-up"
             style={{ animationDelay: "0.75s" }}
           >
-            Web Designer &nbsp;·&nbsp; Developer &nbsp;·&nbsp; Photographer<br />
-            Graphics Designer &nbsp;·&nbsp; Meta Ads &nbsp;·&nbsp; E-Commerce
+            {hero.roles}
           </p>
         </div>
 
@@ -264,24 +266,19 @@ const Index = () => {
       {/* STATS */}
       <Fade>
         <div className="grid grid-cols-2 md:grid-cols-4 border-t border-b border-border">
-          {[
-            { num: 14, suf: "+", l: "Completed Projects" },
-            { num: 4, suf: "+", l: "Ongoing Projects" },
-            { num: 18, suf: "+", l: "Developed Websites" },
-            { num: 6, suf: "+ Years", l: "Professional Experience" },
-          ].map((s, i) => (
+          {content.stats.map((s, i) => (
             <div
-              key={s.l}
+              key={s.label}
               className={`py-9 px-6 text-center border-border ${
                 i < 3 ? "md:border-r" : ""
               } ${i === 0 ? "border-r" : ""} ${i === 2 ? "border-r" : ""}`}
             >
               <CountUp
-                end={s.num}
-                suffix={s.suf}
+                end={s.value}
+                suffix={s.suffix}
                 className="font-serif-display text-5xl font-light text-gold leading-none inline-block"
               />
-              <div className="text-[10.5px] tracking-[2.5px] uppercase text-txf mt-2">{s.l}</div>
+              <div className="text-[10.5px] tracking-[2.5px] uppercase text-txf mt-2">{s.label}</div>
             </div>
           ))}
         </div>
@@ -317,14 +314,14 @@ const Index = () => {
             <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">About</p>
             <div>
               <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-                Not an agency —<br />
-                <em className="italic text-gold">but works like one.</em>
+                {about.heading}<br />
+                <em className="italic text-gold">{about.headingAccent}</em>
               </h2>
               <p className="text-[13.5px] text-txm leading-[1.9] max-w-[520px]">
-                I'm <strong className="text-tx font-normal">Ibrahim Kholilullah</strong>, a multi-disciplinary creative based in Dhaka. With over 6 years of hands-on experience, I work at the intersection of design, art, and digital marketing — helping brands look better, communicate clearly, and grow faster.
+                {about.p1}
               </p>
               <p className="text-[13.5px] text-txm leading-[1.9] max-w-[520px] mt-4">
-                I work solo but deliver like a team. Whether you need a website, an online store, an ad campaign, or a completely new brand identity — I handle it end to end, with the care and detail that only a passionate individual brings.
+                {about.p2}
               </p>
               <div className="flex flex-wrap gap-2 mt-8">
                 {tags.map((t) => (
@@ -537,7 +534,7 @@ const Index = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px mt-12 border border-border bg-border">
               {visibleTestimonials.map((t) => (
-                <figure key={t.name} className="relative flex flex-col bg-background p-8 md:p-10">
+                <figure key={t.name + t.quote.slice(0, 12)} className="relative flex flex-col bg-background p-8 md:p-10">
                   <span aria-hidden className="font-serif-display text-6xl leading-none text-gold/60 mb-4">“</span>
                   <blockquote className="font-serif-display text-xl md:text-[1.35rem] font-medium text-tx leading-[1.55] flex-1">
                     {t.quote}
@@ -546,11 +543,6 @@ const Index = () => {
                     <p className="text-[13px] text-tx">{t.name}</p>
                     <p className="text-[11.5px] tracking-[2px] uppercase text-txf mt-1">{t.role}</p>
                   </figcaption>
-                  {t.placeholder && (
-                    <span className="absolute top-3 right-3 text-[10px] tracking-[2px] uppercase px-2 py-0.5 border border-dashed border-gold/60 text-gold">
-                      Demo — dev only
-                    </span>
-                  )}
                 </figure>
               ))}
             </div>
@@ -683,15 +675,8 @@ const Index = () => {
           <div className="grid md:grid-cols-2 gap-10 md:gap-16 mt-12 items-start">
             <div>
               {[
-                { l: "Email", v: EMAIL, h: `mailto:${EMAIL}` },
-                { l: "WhatsApp", v: WHATSAPP_NUM, h: WHATSAPP_LINK, ext: true },
-                { l: "Instagram", v: INSTAGRAM_HANDLE, h: INSTAGRAM, ext: true },
-                { l: "Facebook", v: "Facebook Profile", h: FACEBOOK, ext: true },
-                { l: "LinkedIn", v: "Ibrahim Kholilullah", h: LINKEDIN, ext: true },
-                { l: "Threads", v: INSTAGRAM_HANDLE, h: THREADS, ext: true },
-                { l: "Pinterest", v: "@ibrahimkholilullahofficial", h: PINTEREST, ext: true },
-                { l: "Location", v: "Dhaka, Bangladesh" },
-                { l: "Availability", v: "Open for projects", open: true },
+                ...contact.items.map((i) => ({ l: i.label, v: i.value, h: i.href, ext: /^https?:/.test(i.href), open: false })),
+                { l: "Availability", v: contact.availability, h: "", ext: false, open: true },
               ].map((c) => (
                 c.h ? (
                   <a
@@ -736,16 +721,16 @@ const Index = () => {
 
             <div className="bg-bgc border border-border p-8 md:p-10">
               <p className="font-serif-display text-3xl font-light italic text-gold mb-4 leading-tight">
-                Ready to work<br />together?
+                {contact.cardTitle}
               </p>
               <p className="text-[13px] text-txm leading-[1.9] mb-7">
-                I'm currently accepting new clients for web design, e-commerce, Meta Ads, and branding projects. Tell me what you're building — let's make it look extraordinary.
+                {contact.cardText}
               </p>
               <MagneticButton
                 onClick={openHireModal}
                 className="px-7 py-3 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11.5px] tracking-[2.5px] uppercase font-medium hover:opacity-80 cursor-pointer"
               >
-                Start a Project →
+                {contact.buttonLabel}
               </MagneticButton>
             </div>
           </div>

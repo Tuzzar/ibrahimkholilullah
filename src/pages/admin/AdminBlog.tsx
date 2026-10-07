@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { PlusCircle, Pencil, Trash2, Eye, EyeOff, X, Save } from "lucide-react";
+import { toast } from "sonner";
+import { PlusCircle, Pencil, Trash2, Eye, EyeOff, X, Save, Upload } from "lucide-react";
+import { PageHeader, btn } from "@/components/admin/ui";
 
 interface Post {
   id: string;
@@ -37,6 +39,24 @@ const AdminBlog = () => {
   const [editing, setEditing] = useState<Partial<Post> | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+
+  const uploadCover = async (file: File) => {
+    setUploading(true);
+    try {
+      const ext = file.name.split(".").pop();
+      const name = `blog/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const { error } = await supabase.storage.from("project-covers").upload(name, file);
+      if (error) throw error;
+      const { data } = supabase.storage.from("project-covers").getPublicUrl(name);
+      setEditing((prev) => ({ ...prev, cover_image: data.publicUrl }));
+      toast.success("Cover uploaded");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const load = async () => {
     const { data } = await supabase
@@ -107,32 +127,30 @@ const AdminBlog = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="font-serif-display text-3xl font-light text-tx">Blog</h1>
-          <p className="text-[11px] tracking-[2px] uppercase text-txf mt-1">{posts.length} posts</p>
-        </div>
-        <button
-          onClick={openNew}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[hsl(var(--gold))] text-background text-[10px] tracking-[2px] uppercase font-semibold hover:opacity-80 transition-opacity"
-        >
-          <PlusCircle size={14} /> New Post
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="Content"
+        title="Blog"
+        description={`${posts.length} posts. Regular articles help you rank on Google.`}
+        actions={
+          <button onClick={openNew} className={btn.primary}>
+            <PlusCircle size={14} /> New post
+          </button>
+        }
+      />
 
       {/* POST LIST */}
-      <div className="border border-border divide-y divide-border">
+      <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] overflow-hidden divide-y divide-white/[0.06]">
         {posts.length === 0 && (
           <p className="px-6 py-10 text-txf text-[11px] tracking-[2px] uppercase text-center">
             No posts yet. Click "New Post" to start.
           </p>
         )}
         {posts.map((p) => (
-          <div key={p.id} className="flex items-start gap-4 px-6 py-4 hover:bg-bgh transition-colors">
+          <div key={p.id} className="flex items-start gap-4 px-4 sm:px-6 py-4 hover:bg-white/[0.03] transition-colors">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
                 <span
-                  className={`text-[8px] tracking-[2px] uppercase font-semibold px-2 py-0.5 ${
+                  className={`text-[10px] tracking-[2px] rounded-full uppercase font-semibold px-2 py-0.5 ${
                     p.published
                       ? "bg-[hsl(120_18%_51%/0.15)] text-[hsl(120_40%_60%)]"
                       : "bg-border text-txf"
@@ -140,7 +158,7 @@ const AdminBlog = () => {
                 >
                   {p.published ? "Published" : "Draft"}
                 </span>
-                <span className="text-[9px] text-txf">{fmtDate(p.created_at)}</span>
+                <span className="text-[11px] text-txf">{fmtDate(p.created_at)}</span>
               </div>
               <p className="font-serif-display text-base text-tx truncate">{p.title}</p>
               <p className="text-[11px] text-txm truncate mt-0.5">/blog/{p.slug}</p>
@@ -191,7 +209,7 @@ const AdminBlog = () => {
             <div className="p-6 space-y-5">
               {/* Title */}
               <div>
-                <label className="block text-[9px] tracking-[2px] uppercase text-txf mb-2">Title *</label>
+                <label className="block text-[11px] tracking-[2px] uppercase text-txf mb-2">Title *</label>
                 <input
                   className="input"
                   value={editing.title ?? ""}
@@ -209,8 +227,8 @@ const AdminBlog = () => {
 
               {/* Slug */}
               <div>
-                <label className="block text-[9px] tracking-[2px] uppercase text-txf mb-2">
-                  Slug * <span className="text-txf normal-case tracking-normal text-[10px]">(URL: /blog/slug)</span>
+                <label className="block text-[11px] tracking-[2px] uppercase text-txf mb-2">
+                  Slug * <span className="text-txf normal-case tracking-normal text-[11px]">(URL: /blog/slug)</span>
                 </label>
                 <input
                   className="input font-mono"
@@ -224,8 +242,8 @@ const AdminBlog = () => {
 
               {/* Excerpt */}
               <div>
-                <label className="block text-[9px] tracking-[2px] uppercase text-txf mb-2">
-                  Excerpt * <span className="text-txf normal-case tracking-normal text-[10px]">(Google search result description)</span>
+                <label className="block text-[11px] tracking-[2px] uppercase text-txf mb-2">
+                  Excerpt * <span className="text-txf normal-case tracking-normal text-[11px]">(Google search result description)</span>
                 </label>
                 <textarea
                   className="input min-h-[70px] resize-y"
@@ -237,7 +255,20 @@ const AdminBlog = () => {
 
               {/* Cover Image */}
               <div>
-                <label className="block text-[9px] tracking-[2px] uppercase text-txf mb-2">Cover Image URL</label>
+                <label className="block text-[11px] tracking-[2px] uppercase text-txf mb-2">Cover Image</label>
+                {editing.cover_image && (
+                  <img src={editing.cover_image} alt="" className="w-full aspect-[16/9] object-cover rounded-xl border border-white/10 mb-3" />
+                )}
+                <label className={`${btn.ghost} mb-3`}>
+                  <Upload size={13} /> {uploading ? "Uploading…" : "Upload image"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={uploading}
+                    onChange={(e) => e.target.files?.[0] && uploadCover(e.target.files[0])}
+                  />
+                </label>
                 <input
                   className="input"
                   value={editing.cover_image ?? ""}
@@ -253,8 +284,8 @@ const AdminBlog = () => {
 
               {/* Content */}
               <div>
-                <label className="block text-[9px] tracking-[2px] uppercase text-txf mb-2">
-                  Content (HTML) <span className="text-txf normal-case tracking-normal text-[10px]">— use &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;strong&gt;, &lt;a&gt;</span>
+                <label className="block text-[11px] tracking-[2px] uppercase text-txf mb-2">
+                  Content (HTML) <span className="text-txf normal-case tracking-normal text-[11px]">— use &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;strong&gt;, &lt;a&gt;</span>
                 </label>
                 <textarea
                   className="input min-h-[280px] resize-y font-mono text-[12px] leading-relaxed"
@@ -280,7 +311,7 @@ const AdminBlog = () => {
                     }`}
                   />
                 </div>
-                <span className="text-[10px] tracking-[2px] uppercase text-txm">
+                <span className="text-[11px] tracking-[2px] uppercase text-txm">
                   {editing.published ? "Published" : "Draft"}
                 </span>
               </label>
@@ -288,13 +319,13 @@ const AdminBlog = () => {
 
             {/* Footer */}
             <div className="px-6 py-4 border-t border-border flex justify-end gap-3">
-              <button onClick={close} className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase text-txm hover:text-tx transition-colors">
+              <button onClick={close} className="px-5 py-2 border border-border text-[11px] tracking-[2px] uppercase text-txm hover:text-tx transition-colors">
                 Cancel
               </button>
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="flex items-center gap-2 px-5 py-2 bg-[hsl(var(--gold))] text-background text-[10px] tracking-[2px] uppercase font-semibold hover:opacity-80 disabled:opacity-50 transition-opacity"
+                className="flex items-center gap-2 px-5 py-2 bg-[hsl(var(--gold))] text-background text-[11px] tracking-[2px] uppercase font-semibold hover:opacity-80 disabled:opacity-50 transition-opacity"
               >
                 <Save size={13} /> {saving ? "Saving…" : "Save Post"}
               </button>

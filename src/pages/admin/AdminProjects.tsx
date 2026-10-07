@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Plus, Trash2, Save, Upload } from "lucide-react";
+import { PageHeader, btn } from "@/components/admin/ui";
 
 type Project = {
   id: string;
@@ -161,34 +162,32 @@ const AdminProjects = () => {
   };
 
   return (
-    <div className="max-w-6xl">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-[10px] tracking-[3px] uppercase text-gold">Portfolio</p>
-          <h1 className="font-serif-display text-4xl font-light text-tx mt-2">Projects</h1>
-        </div>
-        <button
-          onClick={() => setEditing(empty)}
-          className="flex items-center gap-2 px-5 py-3 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
-        >
-          <Plus size={14} /> New
-        </button>
-      </div>
+    <div>
+      <PageHeader
+        eyebrow="Content"
+        title="Projects"
+        description="Your portfolio. The order here is the order on the homepage and Projects page."
+        actions={
+          <button onClick={() => setEditing(empty)} className={btn.primary}>
+            <Plus size={14} /> New project
+          </button>
+        }
+      />
 
-      <div className="mt-10 space-y-3">
+      <div className="space-y-3">
         {items.map((p) => (
           <div
             key={p.id}
-            className="flex items-center gap-4 border border-border p-3 hover:border-[hsl(var(--gold))]/40 transition-colors"
+            className="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3 hover:border-[hsl(var(--gold))]/40 transition-colors"
           >
-            <img src={p.cover} alt="" className="w-20 h-20 object-cover" />
+            <img src={p.cover} alt="" className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-tx truncate">{p.title}</p>
-              <p className="text-[10px] tracking-[2px] uppercase text-txm mt-1">
+              <p className="text-[11px] tracking-[2px] uppercase text-txm mt-1">
                 {p.category} · {p.aspect} · #{p.order_index} {p.published ? "" : "· DRAFT"}
               </p>
             </div>
-            <button onClick={() => setEditing(p)} className="text-[10px] tracking-[2px] uppercase text-txm hover:text-gold">
+            <button onClick={() => setEditing(p)} className="text-[11px] tracking-[2px] uppercase text-txm hover:text-gold">
               Edit
             </button>
             <button onClick={() => remove(p.id)} className="text-txm hover:text-red-400">
@@ -201,14 +200,14 @@ const AdminProjects = () => {
 
       {editing && (
         <div
-          className="fixed inset-0 bg-black/80 z-50 flex items-start justify-center p-6 overflow-y-auto overscroll-contain"
+          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-start justify-center p-6 overflow-y-auto overscroll-contain"
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
           onClick={closeEditor}
         >
           <div
-            className="bg-background border border-border max-w-xl w-full p-8 my-auto max-h-[85vh] overflow-y-auto overscroll-contain"
+            className="bg-[hsl(0_0%_7%)] border border-white/10 rounded-2xl shadow-2xl max-w-xl w-full p-8 my-auto max-h-[85vh] overflow-y-auto overscroll-contain"
             data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
           >
@@ -249,7 +248,7 @@ const AdminProjects = () => {
                     <button
                       type="button"
                       onClick={() => setIsAddingCategory(true)}
-                      className="px-3.5 py-2 border border-border hover:border-[hsl(var(--gold))] hover:text-gold text-[10px] tracking-[1.5px] uppercase text-txm whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-2 border border-border hover:border-[hsl(var(--gold))] hover:text-gold text-[11px] tracking-[1.5px] uppercase text-txm whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer"
                       title="Add a new category"
                     >
                       <Plus size={12} /> New
@@ -258,7 +257,7 @@ const AdminProjects = () => {
                 ) : (
                   <div className="space-y-2 p-3 border border-[hsl(var(--gold))]/40 bg-white/[0.02]">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] tracking-[2px] uppercase text-gold">
+                      <span className="text-[11px] tracking-[2px] uppercase text-gold">
                         New Category
                       </span>
                       <button
@@ -293,7 +292,7 @@ const AdminProjects = () => {
                       <button
                         type="button"
                         onClick={handleAddCategory}
-                        className="px-4 py-2 border border-[hsl(var(--gold))] bg-[hsl(var(--gold))] text-background hover:bg-transparent hover:text-gold text-[10px] tracking-[2px] uppercase font-semibold transition-all cursor-pointer"
+                        className="px-4 py-2 border border-[hsl(var(--gold))] bg-[hsl(var(--gold))] text-background hover:bg-transparent hover:text-gold text-[11px] tracking-[2px] uppercase font-semibold transition-all cursor-pointer"
                       >
                         Add
                       </button>
@@ -303,12 +302,12 @@ const AdminProjects = () => {
                           setIsAddingCategory(false);
                           setNewCategoryInput("");
                         }}
-                        className="px-3 py-2 border border-border hover:border-txm text-[10px] tracking-[1px] uppercase text-txm cursor-pointer"
+                        className="px-3 py-2 border border-border hover:border-txm text-[11px] tracking-[1px] uppercase text-txm cursor-pointer"
                       >
                         Cancel
                       </button>
                     </div>
-                    <p className="text-[10px] text-txf">
+                    <p className="text-[11px] text-txf">
                       Type the category name and click Add (or press Enter).
                     </p>
                   </div>
@@ -333,7 +332,7 @@ const AdminProjects = () => {
                   onChange={(e) => setEditing({ ...editing, cover: e.target.value })}
                   className="input"
                 />
-                <label className="mt-2 flex items-center gap-2 text-[10px] tracking-[2px] uppercase text-txm cursor-pointer hover:text-gold w-fit">
+                <label className="mt-2 flex items-center gap-2 text-[11px] tracking-[2px] uppercase text-txm cursor-pointer hover:text-gold w-fit">
                   <Upload size={12} />
                   {uploading ? "Uploading…" : "or upload file"}
                   <input
@@ -367,7 +366,7 @@ const AdminProjects = () => {
                   className="input"
                 />
               </Field>
-              <label className="flex items-center gap-2 text-[10px] tracking-[2px] uppercase text-txm">
+              <label className="flex items-center gap-2 text-[11px] tracking-[2px] uppercase text-txm">
                 <input
                   type="checkbox"
                   checked={editing.published ?? true}
@@ -379,7 +378,7 @@ const AdminProjects = () => {
             <div className="flex gap-3 mt-8">
               <button
                 onClick={save}
-                className="flex-1 flex items-center justify-center gap-2 py-3 border border-[hsl(var(--gold))] text-[11px] tracking-[3px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
+                className="flex-1 flex items-center justify-center gap-2 inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11px] tracking-[2px] uppercase font-semibold hover:opacity-90 transition-opacity cursor-pointer"
               >
                 <Save size={14} /> Save
               </button>
@@ -399,7 +398,7 @@ const AdminProjects = () => {
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <div>
-    <label className="text-[10px] tracking-[2px] uppercase text-txm">{label}</label>
+    <label className="text-[11px] tracking-[2px] uppercase text-txm">{label}</label>
     <div className="mt-2">{children}</div>
   </div>
 );

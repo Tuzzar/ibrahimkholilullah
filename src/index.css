@@ -118,6 +118,14 @@
   .input {
     @apply w-full bg-transparent border border-border px-3 py-2 text-tx outline-none focus:border-[hsl(var(--gold))] text-sm;
   }
+  .admin-shell .input {
+    @apply rounded-xl bg-white/[0.03] border-white/10 px-3.5 py-2.5 text-[14px] transition-colors placeholder:text-txf/60 focus:bg-white/[0.05] focus:ring-2 focus:ring-[hsl(var(--gold)/0.15)];
+  }
+  .admin-shell select.input option {
+    background: hsl(var(--background));
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 
   .hero-noise {
     background-image: radial-gradient(hsl(var(--tx) / 0.4) 1px, transparent 1px);

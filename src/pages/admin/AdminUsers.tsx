@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { Trash2, Search, UserPlus, RefreshCw, X, KeyRound } from "lucide-react";
+import { PageHeader, btn } from "@/components/admin/ui";
 
 type Role = "admin" | "editor" | null;
 type Row = {
@@ -121,32 +122,24 @@ const AdminUsers = () => {
   };
 
   return (
-    <div className="max-w-5xl">
-      <p className="text-[10px] tracking-[3px] uppercase text-gold">Access</p>
-      <div className="flex flex-wrap items-end justify-between gap-4 mt-2">
-        <div>
-          <h1 className="font-serif-display text-4xl font-light text-tx">Users &amp; Roles</h1>
-          <p className="text-txm mt-2 text-sm">
-            Every account on the site. Change access levels or remove people from here.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <button
-            onClick={load}
-            className="px-4 py-3 border border-border text-[10px] tracking-[2px] uppercase text-txm hover:text-gold hover:border-[hsl(var(--gold))] transition-all flex items-center gap-2"
-          >
-            <RefreshCw size={12} /> Refresh
-          </button>
-          <button
-            onClick={() => setOpen(true)}
-            className="px-5 py-3 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase text-gold hover:bg-gold hover:text-background transition-all flex items-center gap-2"
-          >
-            <UserPlus size={12} /> Add User
-          </button>
-        </div>
-      </div>
+    <div>
+      <PageHeader
+        eyebrow="Settings"
+        title="Users & Roles"
+        description="Every account on the site. Change access levels or remove people from here."
+        actions={
+          <>
+            <button onClick={load} className={btn.ghost}>
+              <RefreshCw size={13} /> Refresh
+            </button>
+            <button onClick={() => setOpen(true)} className={btn.primary}>
+              <UserPlus size={13} /> Add user
+            </button>
+          </>
+        }
+      />
 
-      <div className="mt-8 relative">
+      <div className="relative">
         <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-txf" />
         <input
           value={q}
@@ -156,8 +149,8 @@ const AdminUsers = () => {
         />
       </div>
 
-      <div className="mt-6 border border-border divide-y divide-border">
-        <div className="hidden md:grid grid-cols-[1fr_130px_120px_120px_76px] gap-4 px-4 py-3 text-[9px] tracking-[2px] uppercase text-txf bg-white/[0.02]">
+      <div className="mt-6 rounded-2xl border border-white/[0.07] bg-white/[0.02] overflow-hidden divide-y divide-white/[0.06]">
+        <div className="hidden md:grid grid-cols-[1fr_130px_120px_120px_76px] gap-4 px-4 py-3 text-[11px] tracking-[2px] uppercase text-txf bg-white/[0.02]">
           <span>User</span>
           <span>Role</span>
           <span>Joined</span>
@@ -166,9 +159,9 @@ const AdminUsers = () => {
         </div>
 
         {loading ? (
-          <p className="p-6 text-[10px] tracking-[3px] uppercase text-txm">Loading…</p>
+          <p className="p-6 text-[11px] tracking-[3px] uppercase text-txm">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="p-6 text-[10px] tracking-[3px] uppercase text-txm">No users found</p>
+          <p className="p-6 text-[11px] tracking-[3px] uppercase text-txm">No users found</p>
         ) : (
           filtered.map((r) => (
             <div
@@ -181,17 +174,17 @@ const AdminUsers = () => {
                 <div className="flex items-center gap-2">
                   <p className="text-sm text-tx truncate">{r.email || "—"}</p>
                   {r.id === user?.id && (
-                    <span className="text-[9px] tracking-[2px] uppercase text-gold border border-[hsl(var(--gold))] px-1.5 py-0.5">
+                    <span className="text-[11px] tracking-[2px] uppercase text-gold border border-[hsl(var(--gold))] px-1.5 py-0.5">
                       You
                     </span>
                   )}
                   {!r.confirmed && (
-                    <span className="text-[9px] tracking-[2px] uppercase text-txf border border-border px-1.5 py-0.5">
+                    <span className="text-[11px] tracking-[2px] uppercase text-txf border border-border px-1.5 py-0.5">
                       Unconfirmed
                     </span>
                   )}
                 </div>
-                <code className="text-[10px] text-txf block truncate">{r.id}</code>
+                <code className="text-[11px] text-txf block truncate">{r.id}</code>
               </div>
 
               <select
@@ -272,7 +265,7 @@ const AdminUsers = () => {
             <button
               onClick={create}
               disabled={busy === "new"}
-              className="mt-6 w-full px-5 py-3 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase text-gold hover:bg-gold hover:text-background transition-all disabled:opacity-50"
+              className="mt-6 w-full inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11px] tracking-[2px] uppercase font-semibold hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
             >
               {busy === "new" ? "Creating…" : "Create User"}
             </button>
@@ -314,7 +307,7 @@ const AdminUsers = () => {
             <button
               onClick={savePassword}
               disabled={busy === "pw"}
-              className="mt-6 w-full px-5 py-3 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase text-gold hover:bg-gold hover:text-background transition-all disabled:opacity-50"
+              className="mt-6 w-full inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11px] tracking-[2px] uppercase font-semibold hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
             >
               {busy === "pw" ? "Saving…" : "Update Password"}
             </button>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Trash2, Mail, MailOpen } from "lucide-react";
+import { PageHeader, btn } from "@/components/admin/ui";
 
 type Msg = {
   id: string;
@@ -43,10 +44,13 @@ const AdminMessages = () => {
 
   return (
     <div className="max-w-4xl">
-      <p className="text-[10px] tracking-[3px] uppercase text-gold">Inbox</p>
-      <h1 className="font-serif-display text-4xl font-light text-tx mt-2">Messages</h1>
+      <PageHeader
+        eyebrow="Inbox"
+        title="Messages"
+        description={`${items.filter((m) => !m.read).length} unread · ${items.length} total — from the Hire Me form.`}
+      />
 
-      <div className="mt-10 divide-y divide-border border border-border">
+      <div className="mt-2 divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-white/[0.02] overflow-hidden">
         {items.map((m) => (
           <button
             key={m.id}
@@ -61,9 +65,9 @@ const AdminMessages = () => {
             {m.read ? <MailOpen size={14} className="text-txm" /> : <Mail size={14} className="text-gold" />}
             <div className="flex-1 min-w-0">
               <p className={`truncate ${m.read ? "text-txm" : "text-tx"}`}>{m.name}</p>
-              <p className="text-[10px] tracking-[2px] uppercase text-txf truncate">{m.email}</p>
+              <p className="text-[11px] tracking-[2px] uppercase text-txf truncate">{m.email}</p>
             </div>
-            <p className="text-[10px] tracking-[2px] uppercase text-txf">
+            <p className="text-[11px] tracking-[2px] uppercase text-txf">
               {new Date(m.created_at).toLocaleDateString()}
             </p>
           </button>
@@ -73,17 +77,17 @@ const AdminMessages = () => {
 
       {open && (
         <div
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-6"
+          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6"
           onClick={() => setOpen(null)}
         >
           <div
-            className="bg-background border border-border max-w-lg w-full p-8"
+            className="bg-[hsl(0_0%_7%)] border border-white/10 rounded-2xl shadow-2xl max-w-lg w-full p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="text-[10px] tracking-[2px] uppercase text-gold">From</p>
+            <p className="text-[11px] tracking-[2px] uppercase text-gold">From</p>
             <h2 className="font-serif-display text-2xl text-tx mt-1">{open.name}</h2>
             <p className="text-txm text-sm mt-1">{open.email}</p>
-            <p className="text-[10px] tracking-[2px] uppercase text-txf mt-1">
+            <p className="text-[11px] tracking-[2px] uppercase text-txf mt-1">
               {new Date(open.created_at).toLocaleString()}
             </p>
             <div className="mt-6 p-4 border border-border text-tx whitespace-pre-wrap leading-relaxed">
@@ -93,7 +97,7 @@ const AdminMessages = () => {
               {open.email.includes("@") ? (
                 <a
                   href={`mailto:${open.email}`}
-                  className="flex-1 text-center py-3 border border-[hsl(var(--gold))] text-[11px] tracking-[3px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11px] tracking-[2px] uppercase font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   Reply Email
                 </a>
@@ -102,7 +106,7 @@ const AdminMessages = () => {
                   href={`https://wa.me/${open.email.replace(/[^0-9]/g, "").replace(/^0/, "880")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 text-center py-3 border border-[hsl(var(--gold))] text-[11px] tracking-[3px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11px] tracking-[2px] uppercase font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   Reply on WhatsApp
                 </a>

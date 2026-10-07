@@ -1,122 +1,132 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Save, Trash2 } from "lucide-react";
+import { Card, CardHeader, Field, PageHeader, btn } from "@/components/admin/ui";
+import { DEFAULT_CONTENT, fetchSiteContent, saveSection, type SiteContent } from "@/lib/siteContent";
 
-type Row = {
-  id: string;
-  label: string;
-  value: string;
-  href: string | null;
-  type: string;
-  order_index: number;
-};
+type Contact = SiteContent["contact"];
 
 const AdminContact = () => {
-  const [rows, setRows] = useState<Row[]>([]);
+  const [c, setC] = useState<Contact>(DEFAULT_CONTENT.contact);
+  const [saved, setSaved] = useState<Contact>(DEFAULT_CONTENT.contact);
+  const [busy, setBusy] = useState(false);
 
-  const load = async () => {
-    const { data } = await supabase.from("contact_info").select("*").order("order_index");
-    setRows((data as Row[]) ?? []);
-  };
   useEffect(() => {
-    load();
+    fetchSiteContent().then((s) => {
+      setC(s.contact);
+      setSaved(s.contact);
+    });
   }, []);
 
-  const update = (id: string, patch: Partial<Row>) =>
-    setRows((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+  const dirty = JSON.stringify(c) !== JSON.stringify(saved);
 
-  const save = async (r: Row) => {
-    const { error } = await supabase
-      .from("contact_info")
-      .update({
-        label: r.label,
-        value: r.value,
-        href: r.href || null,
-        type: r.type,
-        order_index: r.order_index,
-      })
-      .eq("id", r.id);
-    if (error) toast.error(error.message);
-    else toast.success("Saved");
+  const save = async () => {
+    setBusy(true);
+    const { error } = await saveSection("contact", c);
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    setSaved(c);
+    toast.success("Saved — live on the site now");
   };
 
-  const add = async () => {
-    const { error } = await supabase
-      .from("contact_info")
-      .insert({ label: "New", value: "", type: "text", order_index: rows.length + 1 });
-    if (error) toast.error(error.message);
-    else load();
-  };
+  const setItem = (i: number, patch: Partial<Contact["items"][number]>) =>
+    setC({ ...c, items: c.items.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
 
-  const remove = async (id: string) => {
-    if (!confirm("Delete this row?")) return;
-    await supabase.from("contact_info").delete().eq("id", id);
-    load();
+  const move = (i: number, d: number) => {
+    const items = [...c.items];
+    const [it] = items.splice(i, 1);
+    items.splice(i + d, 0, it);
+    setC({ ...c, items });
   };
 
   return (
-    <div className="max-w-4xl">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-[10px] tracking-[3px] uppercase text-gold">Public</p>
-          <h1 className="font-serif-display text-4xl font-light text-tx mt-2">Contact Info</h1>
-        </div>
-        <button
-          onClick={add}
-          className="flex items-center gap-2 px-5 py-3 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
-        >
-          <Plus size={14} /> Add Row
-        </button>
-      </div>
+    <div>
+      <PageHeader
+        eyebrow="Content"
+        title="Contact"
+        description="The contact list and the “Ready to work together?” card at the bottom of your homepage."
+        actions={
+          <button onClick={save} disabled={!dirty || busy} className={btn.primary}>
+            <Save size={14} /> {busy ? "Saving…" : dirty ? "Save changes" : "Saved"}
+          </button>
+        }
+      />
 
-      <div className="mt-10 space-y-3">
-        {rows.map((r) => (
-          <div key={r.id} className="border border-border p-4 grid md:grid-cols-12 gap-3 items-end">
-            <Mini label="Order" cls="md:col-span-1">
-              <input
-                type="number"
-                value={r.order_index}
-                onChange={(e) => update(r.id, { order_index: Number(e.target.value) })}
-                className="input"
-              />
-            </Mini>
-            <Mini label="Label" cls="md:col-span-2">
-              <input value={r.label} onChange={(e) => update(r.id, { label: e.target.value })} className="input" />
-            </Mini>
-            <Mini label="Value" cls="md:col-span-3">
-              <input value={r.value} onChange={(e) => update(r.id, { value: e.target.value })} className="input" />
-            </Mini>
-            <Mini label="Link (optional)" cls="md:col-span-4">
-              <input
-                value={r.href ?? ""}
-                onChange={(e) => update(r.id, { href: e.target.value })}
-                className="input"
-              />
-            </Mini>
-            <div className="md:col-span-2 flex gap-2">
-              <button
-                onClick={() => save(r)}
-                className="flex-1 py-2 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase text-gold hover:bg-gold hover:text-background transition-all"
-              >
-                Save
+      <div className="grid xl:grid-cols-[1.6fr_1fr] gap-6 items-start">
+        <Card>
+          <CardHeader
+            title="Contact list"
+            hint="Leave the link empty for plain text (e.g. Location)."
+            actions={
+              <button className={btn.ghost} onClick={() => setC({ ...c, items: [...c.items, { label: "", value: "", href: "" }] })}>
+                <Plus size={14} /> Add
               </button>
-              <button onClick={() => remove(r.id)} className="text-txm hover:text-red-400">
-                <Trash2 size={16} />
-              </button>
-            </div>
+            }
+          />
+          <div className="space-y-3 p-5 md:p-6">
+            {c.items.map((it, i) => (
+              <div key={i} className="rounded-xl border border-white/[0.07] p-4">
+                <div className="grid sm:grid-cols-[140px_1fr] gap-3">
+                  <Field label="Label">
+                    <input className="input" value={it.label} onChange={(e) => setItem(i, { label: e.target.value })} />
+                  </Field>
+                  <Field label="Shown text">
+                    <input className="input" value={it.value} onChange={(e) => setItem(i, { value: e.target.value })} />
+                  </Field>
+                  <Field label="Link" className="sm:col-span-2">
+                    <input
+                      className="input"
+                      placeholder="https://…  ·  mailto:…  ·  empty for none"
+                      value={it.href}
+                      onChange={(e) => setItem(i, { href: e.target.value })}
+                    />
+                  </Field>
+                </div>
+                <div className="flex justify-end mt-2">
+                  <button className={btn.icon} disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up">
+                    <ArrowUp size={15} />
+                  </button>
+                  <button className={btn.icon} disabled={i === c.items.length - 1} onClick={() => move(i, 1)} aria-label="Move down">
+                    <ArrowDown size={15} />
+                  </button>
+                  <button
+                    className={btn.danger}
+                    aria-label="Delete"
+                    onClick={() => confirm(`Remove “${it.label || "this row"}”?`) && setC({ ...c, items: c.items.filter((_, j) => j !== i) })}
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
+        </Card>
+
+        <div className="space-y-6">
+          <Card>
+            <CardHeader title="Availability" hint="Shown in green at the end of the list." />
+            <div className="p-5 md:p-6">
+              <input className="input" value={c.availability} onChange={(e) => setC({ ...c, availability: e.target.value })} />
+            </div>
+          </Card>
+          <Card>
+            <CardHeader title="Call-to-action card" />
+            <div className="space-y-4 p-5 md:p-6">
+              <Field label="Title">
+                <input className="input" value={c.cardTitle} onChange={(e) => setC({ ...c, cardTitle: e.target.value })} />
+              </Field>
+              <Field label="Text">
+                <textarea className="input" rows={4} value={c.cardText} onChange={(e) => setC({ ...c, cardText: e.target.value })} />
+              </Field>
+              <Field label="Button">
+                <input className="input" value={c.buttonLabel} onChange={(e) => setC({ ...c, buttonLabel: e.target.value })} />
+              </Field>
+            </div>
+          </Card>
+        </div>
       </div>
     </div>
   );
 };
-
-const Mini = ({ label, cls, children }: { label: string; cls?: string; children: React.ReactNode }) => (
-  <div className={cls}>
-    <label className="text-[9px] tracking-[2px] uppercase text-txf">{label}</label>
-    <div className="mt-1">{children}</div>
-  </div>
-);
 
 export default AdminContact;
