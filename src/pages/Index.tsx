@@ -45,7 +45,6 @@ const THREADS = "https://www.threads.com/@ibrahimkholilullah.official";
 const PINTEREST = "https://www.pinterest.com/ibrahimkholilullahofficial/";
 const NEXNISH = "https://nexnish.com/";
 
-const clients = fallbackProjects.filter((p) => p.id !== "nexnish");
 
 const useFadeIn = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -80,7 +79,9 @@ const Fade = ({ children, className = "" }: { children: React.ReactNode; classNa
 
 const Index = () => {
   const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
-  const [featuredProjects, setFeaturedProjects] = useState<Project[]>(fallbackProjects.slice(0, 4));
+  const [allProjects, setAllProjects] = useState<Project[]>(fallbackProjects);
+  const featuredProjects = allProjects.slice(0, 4);
+  const clients = allProjects.filter((p) => p.title.toLowerCase() !== "nexnish" && p.live);
 
   useEffect(() => {
     supabase
@@ -88,11 +89,19 @@ const Index = () => {
       .select("*")
       .eq("published", true)
       .order("order_index", { ascending: true })
-      .limit(4)
       .then(({ data }) => {
         if (data && data.length > 0) {
-          // If Supabase has published projects, prioritize them or fallback to real live client sites
-          setFeaturedProjects(fallbackProjects.slice(0, 4));
+          setAllProjects(
+            data.map((p) => ({
+              id: p.id,
+              title: p.title,
+              category: p.category,
+              cover: p.cover,
+              aspect: p.aspect as Project["aspect"],
+              live: p.live_url ?? undefined,
+              caseStudy: p.case_study_url ?? undefined,
+            }))
+          );
         }
       });
   }, []);
@@ -387,7 +396,7 @@ const Index = () => {
                     className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                   />
                   {/* Subtle Dark Vignette Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
 
                   {/* Corner Accent Revealing on Hover */}
                   <span className="absolute top-4 left-4 w-5 h-px bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -403,7 +412,7 @@ const Index = () => {
                   </div>
 
                   {/* Title & Actions Row */}
-                  <div className="absolute left-0 right-0 bottom-0 p-6 md:p-8 flex items-end justify-between gap-4">
+                  <div className="absolute left-0 right-0 bottom-0 p-6 md:p-8 flex flex-col items-start xl:flex-row xl:items-end justify-between gap-4">
                     <div>
                       <span className="text-[11.5px] text-txf tracking-[2px] uppercase mb-1 block">
                         0{idx + 1} &nbsp;·&nbsp; Live Client Site
@@ -413,7 +422,7 @@ const Index = () => {
                       </h3>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+                    <div className="flex flex-row flex-wrap gap-2 shrink-0">
                     {caseStudyPathFor(project.title) && (
                       <Link
                         to={caseStudyPathFor(project.title)!}
