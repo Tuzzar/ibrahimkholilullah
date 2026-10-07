@@ -10,6 +10,7 @@ import Logo from "@/components/Logo";
 import Marquee from "@/components/Marquee";
 import { NavSocialButtons } from "@/components/NavSocialButtons";
 import { openHireModal } from "@/components/HireModal";
+import { visibleTestimonials } from "@/data/testimonials";
 
 const DEFAULT_POSTS = [
   {
@@ -41,6 +42,9 @@ const INSTAGRAM_HANDLE = "@ibrahimkholilullah.official";
 const LINKEDIN = "https://www.linkedin.com/in/ibrahimofficail/";
 const THREADS = "https://www.threads.com/@ibrahimkholilullah.official";
 const PINTEREST = "https://www.pinterest.com/ibrahimkholilullahofficial/";
+const NEXNISH = "https://nexnish.com/";
+
+const clients = fallbackProjects.filter((p) => p.id !== "nexnish");
 
 const useFadeIn = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -116,7 +120,7 @@ const Index = () => {
 
   const services = [
     { n: "01", name: "Web Design & Development", desc: "Pixel-perfect, responsive websites built for impact, speed, and conversion." },
-    { n: "02", name: "Calligraphy & Acrylic Art", desc: "Hand-crafted lettering, custom acrylic pieces, and typographic art for brands and interiors." },
+    { n: "02", name: "E-Commerce Stores", desc: "Online stores that load fast, look premium, and make checkout effortless for your customers." },
     { n: "03", name: "Graphics Design", desc: "Brand identity, social media visuals, and storytelling design that speaks before words." },
     { n: "04", name: "Photography & Video", desc: "Product, portrait, and content photography. Visual storytelling that converts." },
     { n: "05", name: "Meta Ads & Marketing", desc: "Targeted Facebook & Instagram ad campaigns — structured to convert and scale your business." },
@@ -130,17 +134,17 @@ const Index = () => {
     { n: "04", t: "Grow", d: "Ongoing support — ads, content, and strategy to keep momentum going." },
   ];
 
-  const tags = ["Web Design", "Calligraphy", "Meta Ads", "Photography", "E-Commerce", "Branding", "Video Content"];
+  const tags = ["Web Design", "Web Development", "Meta Ads", "Photography", "E-Commerce", "Branding", "Video Content"];
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
-        <title>Ibrahim Kholilullah — Web Designer & Calligraphy Artist, Dhaka</title>
-        <meta name="description" content="Ibrahim Kholilullah — multi-disciplinary creative in Dhaka. Web design, calligraphy, graphics, photography, Meta Ads & e-commerce support." />
+        <title>Ibrahim Kholilullah — Web Designer & Developer in Dhaka</title>
+        <meta name="description" content="Ibrahim Kholilullah — web designer & developer in Dhaka, Bangladesh. Fast, modern websites, e-commerce stores, branding and Meta Ads for growing businesses." />
         <link rel="canonical" href="https://ibrahimkholilullah.com/" />
         <meta property="og:url" content="https://ibrahimkholilullah.com/" />
-        <meta property="og:title" content="Ibrahim Kholilullah — Web Designer & Calligraphy Artist" />
-        <meta property="og:description" content="Multi-disciplinary creative in Dhaka. Web design, calligraphy, Meta Ads, photography, branding & e-commerce." />
+        <meta property="og:title" content="Ibrahim Kholilullah — Web Designer & Developer" />
+        <meta property="og:description" content="Web designer & developer in Dhaka. Modern websites, e-commerce, branding & Meta Ads." />
       </Helmet>
       {/* Film grain texture overlay */}
       <div className="film-grain" aria-hidden />
@@ -162,7 +166,7 @@ const Index = () => {
               <li key={i.l}>
                 <a
                   href={i.h}
-                  className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
+                  className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
                 >
                   {i.l}
                 </a>
@@ -173,7 +177,7 @@ const Index = () => {
             <NavSocialButtons />
             <MagneticButton
               onClick={openHireModal}
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
+              className="px-5 py-2 border border-border text-[11.5px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
             </MagneticButton>
@@ -300,7 +304,7 @@ const Index = () => {
         {/* Content moved to RIGHT side so it doesn't overlap the portrait on the left */}
         <div className="relative w-full md:w-[55%] lg:w-[50%] md:ml-auto md:text-right">
           <p
-            className="text-[10px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
+            className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
             style={{ animationDelay: "0.2s" }}
           >
             Dhaka, Bangladesh &nbsp;·&nbsp; Personal Studio
@@ -327,13 +331,13 @@ const Index = () => {
             className="text-[11px] tracking-[2.5px] uppercase text-txm leading-[2.5] animate-fade-up"
             style={{ animationDelay: "0.75s" }}
           >
-            Web Designer &nbsp;·&nbsp; Calligraphy Artist &nbsp;·&nbsp; Photographer<br />
+            Web Designer &nbsp;·&nbsp; Developer &nbsp;·&nbsp; Photographer<br />
             Graphics Designer &nbsp;·&nbsp; Meta Ads &nbsp;·&nbsp; E-Commerce
           </p>
         </div>
 
         <div className="hidden md:flex absolute left-11 bottom-12 flex-col items-center gap-2">
-          <span className="text-[9px] tracking-[3px] uppercase text-txf [writing-mode:vertical-rl]">
+          <span className="text-[10.5px] tracking-[3px] uppercase text-txf [writing-mode:vertical-rl]">
             Scroll
           </span>
           <div
@@ -363,17 +367,40 @@ const Index = () => {
                 suffix={s.suf}
                 className="font-serif-display text-5xl font-light text-gold leading-none inline-block"
               />
-              <div className="text-[9px] tracking-[2.5px] uppercase text-txf mt-2">{s.l}</div>
+              <div className="text-[10.5px] tracking-[2.5px] uppercase text-txf mt-2">{s.l}</div>
             </div>
           ))}
         </div>
       </Fade>
 
+      {/* CLIENTS */}
+      <section className="px-6 md:px-12 py-10 border-b border-border">
+        <Fade>
+          <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf shrink-0">Trusted by</p>
+            <ul className="flex flex-wrap items-center gap-x-10 gap-y-4 list-none">
+              {clients.map((c) => (
+                <li key={c.id}>
+                  <a
+                    href={c.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-serif-display text-xl md:text-2xl font-light text-txm hover:text-gold transition-colors"
+                  >
+                    {c.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Fade>
+      </section>
+
       {/* ABOUT */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="about">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">About</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">About</p>
             <div>
               <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
                 Not an agency —<br />
@@ -383,13 +410,13 @@ const Index = () => {
                 I'm <strong className="text-tx font-normal">Ibrahim Kholilullah</strong>, a multi-disciplinary creative based in Dhaka. With over 6 years of hands-on experience, I work at the intersection of design, art, and digital marketing — helping brands look better, communicate clearly, and grow faster.
               </p>
               <p className="text-[13.5px] text-txm leading-[1.9] max-w-[520px] mt-4">
-                I work solo but deliver like a team. Whether you need a website, a campaign, acrylic art, or a completely new brand identity — I handle it end to end, with the care and detail that only a passionate individual brings.
+                I work solo but deliver like a team. Whether you need a website, an online store, an ad campaign, or a completely new brand identity — I handle it end to end, with the care and detail that only a passionate individual brings.
               </p>
               <div className="flex flex-wrap gap-2 mt-8">
                 {tags.map((t) => (
                   <span
                     key={t}
-                    className="px-3 py-1.5 border border-border text-[10px] tracking-[1.5px] uppercase text-txm rounded-full hover:border-[hsl(var(--goldm))] hover:text-gold transition-all"
+                    className="px-3 py-1.5 border border-border text-[11.5px] tracking-[1.5px] uppercase text-txm rounded-full hover:border-[hsl(var(--goldm))] hover:text-gold transition-all"
                   >
                     {t}
                   </span>
@@ -404,7 +431,7 @@ const Index = () => {
       <Marquee
         items={[
           "Web Design",
-          "Calligraphy",
+          "E-Commerce",
           "Brand Identity",
           "Meta Ads",
           "Photography",
@@ -422,7 +449,7 @@ const Index = () => {
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-2 h-2 rounded-full bg-gold inline-block animate-pulse" />
-                <p className="text-[10px] tracking-[3px] uppercase text-txf">Selected Work · 2022–2026</p>
+                <p className="text-[11.5px] tracking-[3px] uppercase text-txf">Selected Work · 2022–2026</p>
               </div>
               <h2 className="font-serif-display font-light leading-[1.05]" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)" }}>
                 Crafted for <em className="italic text-gold">real results.</em>
@@ -433,7 +460,7 @@ const Index = () => {
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2.5 px-6 py-3 border border-border text-[10px] tracking-[2.5px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all self-start md:self-end group"
+              className="inline-flex items-center gap-2.5 px-6 py-3 border border-border text-[11.5px] tracking-[2.5px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all self-start md:self-end group"
             >
               <span>View All Projects (6+)</span>
               <span className="text-gold group-hover:translate-x-1 transition-transform">→</span>
@@ -465,7 +492,7 @@ const Index = () => {
 
                   {/* Category Pill Tag */}
                   <div className="absolute top-4 right-4">
-                    <span className="text-[9px] tracking-[2.5px] uppercase font-medium text-gold px-3 py-1 bg-background/80 backdrop-blur-md border border-border/50">
+                    <span className="text-[10.5px] tracking-[2.5px] uppercase font-medium text-gold px-3 py-1 bg-background/80 backdrop-blur-md border border-border/50">
                       {project.category}
                     </span>
                   </div>
@@ -473,7 +500,7 @@ const Index = () => {
                   {/* Title & Actions Row */}
                   <div className="absolute left-0 right-0 bottom-0 p-6 md:p-8 flex items-end justify-between gap-4">
                     <div>
-                      <span className="text-[10px] text-txf tracking-[2px] uppercase mb-1 block">
+                      <span className="text-[11.5px] text-txf tracking-[2px] uppercase mb-1 block">
                         0{idx + 1} &nbsp;·&nbsp; Live Client Site
                       </span>
                       <h3 className="font-serif-display text-2xl md:text-3xl font-light text-tx group-hover:text-gold transition-colors duration-300">
@@ -486,7 +513,7 @@ const Index = () => {
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-background/90 hover:bg-[hsl(var(--gold))] hover:text-background text-tx text-[10px] tracking-[2px] uppercase font-semibold border border-border hover:border-[hsl(var(--gold))] transition-all shrink-0"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-background/90 hover:bg-[hsl(var(--gold))] hover:text-background text-tx text-[11.5px] tracking-[2px] uppercase font-semibold border border-border hover:border-[hsl(var(--gold))] transition-all shrink-0"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <span>Live Site</span>
@@ -511,7 +538,7 @@ const Index = () => {
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[hsl(var(--gold))] text-background text-[10px] tracking-[2.5px] uppercase font-semibold hover:opacity-85 transition-opacity"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[hsl(var(--gold))] text-background text-[11.5px] tracking-[2.5px] uppercase font-semibold hover:opacity-85 transition-opacity"
             >
               <span>Explore Full Portfolio</span>
               <span>→</span>
@@ -524,7 +551,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="services">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Services</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Services</p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
               What I<br />
               <em className="italic text-gold">bring to the table.</em>
@@ -536,9 +563,9 @@ const Index = () => {
                 key={s.n}
                 className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"
               >
-                <p className="font-serif-display text-[10px] tracking-[2px] text-txf mb-4">{s.n}</p>
+                <p className="font-serif-display text-[11.5px] tracking-[2px] text-txf mb-4">{s.n}</p>
                 <h3 className="font-serif-display text-lg font-light text-gold mb-2">{s.name}</h3>
-                <p className="text-xs text-txm leading-[1.8]">{s.desc}</p>
+                <p className="text-[13px] text-txm leading-[1.8]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -549,7 +576,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="process">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Process</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Process</p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
               How I<br />
               <em className="italic text-gold">work with you.</em>
@@ -564,10 +591,79 @@ const Index = () => {
                 <div className="font-serif-display text-4xl font-light text-txf leading-none mb-4">
                   {p.n}
                 </div>
-                <h3 className="text-[10px] tracking-[2px] uppercase text-tx mb-2">{p.t}</h3>
-                <p className="text-xs text-txm leading-[1.9] max-w-[220px]">{p.d}</p>
+                <h3 className="text-[11.5px] tracking-[2px] uppercase text-tx mb-2">{p.t}</h3>
+                <p className="text-[13px] text-txm leading-[1.9] max-w-[220px]">{p.d}</p>
               </div>
             ))}
+          </div>
+        </Fade>
+      </section>
+
+      {/* TESTIMONIALS */}
+      {visibleTestimonials.length > 0 && (
+        <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="testimonials">
+          <Fade>
+            <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
+              <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Testimonials</p>
+              <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+                What clients<br />
+                <em className="italic text-gold">say about the work.</em>
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-px mt-12 border border-border bg-border">
+              {visibleTestimonials.map((t) => (
+                <figure key={t.name} className="relative flex flex-col bg-background p-8 md:p-10">
+                  <span aria-hidden className="font-serif-display text-6xl leading-none text-gold/60 mb-4">“</span>
+                  <blockquote className="font-serif-display text-lg md:text-xl font-light text-tx leading-[1.5] flex-1">
+                    {t.quote}
+                  </blockquote>
+                  <figcaption className="mt-8 pt-6 border-t border-border">
+                    <p className="text-[13px] text-tx">{t.name}</p>
+                    <p className="text-[11.5px] tracking-[2px] uppercase text-txf mt-1">{t.role}</p>
+                  </figcaption>
+                  {t.placeholder && (
+                    <span className="absolute top-3 right-3 text-[10px] tracking-[2px] uppercase px-2 py-0.5 border border-dashed border-gold/60 text-gold">
+                      Demo — dev only
+                    </span>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </Fade>
+        </section>
+      )}
+
+      {/* NEXNISH — AGENCY */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border relative overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute -right-10 top-1/2 -translate-y-1/2 font-serif-display italic text-gold/[0.05] leading-none pointer-events-none select-none"
+          style={{ fontSize: "clamp(8rem, 22vw, 20rem)" }}
+        >
+          NexNish
+        </div>
+        <Fade>
+          <div className="relative grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">My Agency</p>
+            <div className="max-w-2xl">
+              <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+                Need a full team?<br />
+                <em className="italic text-gold">Meet NexNish.</em>
+              </h2>
+              <p className="text-[14px] text-txm leading-[1.9] max-w-[560px]">
+                For bigger projects I run <strong className="text-tx font-normal">NexNish</strong> — an agency for digital
+                products, services and tools. Same standards, more hands on deck.
+              </p>
+              <a
+                href={NEXNISH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 mt-8 px-6 py-3 border border-[hsl(var(--gold))] text-[11.5px] tracking-[2.5px] uppercase font-semibold text-gold hover:bg-[hsl(var(--gold))] hover:text-background transition-all group"
+              >
+                <span>Visit nexnish.com</span>
+                <span aria-hidden className="group-hover:translate-x-1 transition-transform">↗</span>
+              </a>
+            </div>
           </div>
         </Fade>
       </section>
@@ -588,7 +684,7 @@ const Index = () => {
             Design is not just what it looks like.<br />
             Design is how it <em className="text-gold">works for you.</em>
           </p>
-          <p className="text-[10px] tracking-[3px] uppercase text-txf">
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf">
             — Ibrahim Kholilullah &nbsp;·&nbsp; Personal Studio
           </p>
         </Fade>
@@ -599,14 +695,14 @@ const Index = () => {
         <Fade>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="text-[10px] tracking-[3px] uppercase text-txf mb-3">Journal &amp; Insights</p>
+              <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-3">Journal &amp; Insights</p>
               <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
                 Latest <em className="italic text-gold">Articles.</em>
               </h2>
             </div>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 text-[10px] tracking-[2px] uppercase font-semibold text-gold hover:opacity-75 transition-opacity"
+              className="inline-flex items-center gap-2 text-[11.5px] tracking-[2px] uppercase font-semibold text-gold hover:opacity-75 transition-opacity"
             >
               See all articles →
             </Link>
@@ -619,7 +715,7 @@ const Index = () => {
                 to={`/blog/${post.slug}`}
                 className="group flex flex-col p-7 md:p-8 bg-background hover:bg-bgh transition-colors"
               >
-                <p className="text-[9px] tracking-[2.5px] uppercase text-txf mb-3">
+                <p className="text-[10.5px] tracking-[2.5px] uppercase text-txf mb-3">
                   {post.published_at
                     ? new Date(post.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
                     : "Article"}
@@ -630,7 +726,7 @@ const Index = () => {
                 <p className="text-[12px] text-txm leading-[1.8] flex-1 line-clamp-3">
                   {post.excerpt}
                 </p>
-                <span className="mt-6 text-[10px] tracking-[2px] uppercase text-gold font-medium">
+                <span className="mt-6 text-[11.5px] tracking-[2px] uppercase text-gold font-medium">
                   Read Article →
                 </span>
               </Link>
@@ -640,7 +736,7 @@ const Index = () => {
           <div className="mt-10 text-center md:hidden">
             <Link
               to="/blog"
-              className="inline-block px-6 py-3 border border-[hsl(var(--gold))] text-[10px] tracking-[2px] uppercase font-semibold text-gold"
+              className="inline-block px-6 py-3 border border-[hsl(var(--gold))] text-[11.5px] tracking-[2px] uppercase font-semibold text-gold"
             >
               See all articles →
             </Link>
@@ -652,7 +748,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="contact">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Contact</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Contact</p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
               Let's create<br />
               <em className="italic text-gold">something great.</em>
@@ -686,7 +782,7 @@ const Index = () => {
                     }}
                     className="py-5 border-b border-border flex justify-between items-center gap-4 group cursor-pointer"
                   >
-                    <span className="text-[10px] tracking-[2px] uppercase text-txf shrink-0">
+                    <span className="text-[11.5px] tracking-[2px] uppercase text-txf shrink-0">
                       {c.l}
                     </span>
                     <span className="text-[13px] text-txm group-hover:text-gold transition-colors text-right break-all">
@@ -698,7 +794,7 @@ const Index = () => {
                     key={c.l}
                     className="py-5 border-b border-border flex justify-between items-center gap-4"
                   >
-                    <span className="text-[10px] tracking-[2px] uppercase text-txf shrink-0">
+                    <span className="text-[11.5px] tracking-[2px] uppercase text-txf shrink-0">
                       {c.l}
                     </span>
                     <span
@@ -718,11 +814,11 @@ const Index = () => {
                 Ready to work<br />together?
               </p>
               <p className="text-[13px] text-txm leading-[1.9] mb-7">
-                I'm currently accepting new clients for web design, Meta Ads, calligraphy, and creative projects. Tell me what you're building — let's make it look extraordinary.
+                I'm currently accepting new clients for web design, e-commerce, Meta Ads, and branding projects. Tell me what you're building — let's make it look extraordinary.
               </p>
               <MagneticButton
                 onClick={openHireModal}
-                className="px-7 py-3 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-medium hover:opacity-80 cursor-pointer"
+                className="px-7 py-3 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11.5px] tracking-[2.5px] uppercase font-medium hover:opacity-80 cursor-pointer"
               >
                 Start a Project →
               </MagneticButton>
@@ -732,13 +828,79 @@ const Index = () => {
       </section>
 
       {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-7 flex flex-col md:flex-row gap-2 justify-between items-center border-t border-border text-center">
-        <span className="font-serif-display text-base font-light text-txf">
-          Ibrahim Kholilullah &nbsp;·&nbsp; Studio
-        </span>
-        <span className="text-[10px] tracking-[2px] uppercase text-txf">
-          Dhaka &nbsp;·&nbsp; Bangladesh &nbsp;·&nbsp; {new Date().getFullYear()}
-        </span>
+      <footer className="px-6 md:px-12 pt-20 pb-8 border-t border-border relative overflow-hidden">
+        <div className="grid md:grid-cols-[1.4fr_1fr_1fr] gap-12 md:gap-16">
+          <div>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-4">Have a project in mind?</p>
+            <button
+              type="button"
+              onClick={openHireModal}
+              className="text-left font-serif-display font-light leading-[1] text-tx hover:text-gold transition-colors cursor-pointer"
+              style={{ fontSize: "clamp(2.4rem, 5vw, 4.2rem)" }}
+            >
+              Let's talk <em className="italic text-gold">→</em>
+            </button>
+            <a href={`mailto:${EMAIL}`} className="block mt-6 text-[14px] text-txm hover:text-gold transition-colors break-all">
+              {EMAIL}
+            </a>
+          </div>
+          <nav aria-label="Footer">
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-5">Explore</p>
+            <ul className="space-y-3 list-none">
+              {[
+                { l: "About", h: "/about" },
+                { l: "Projects", h: "/projects" },
+                { l: "Blog", h: "/blog" },
+                { l: "NexNish Agency", h: NEXNISH, ext: true },
+              ].map((i) => (
+                <li key={i.l}>
+                  {i.ext ? (
+                    <a href={i.h} target="_blank" rel="noopener noreferrer" className="text-[14px] text-txm hover:text-gold transition-colors">
+                      {i.l} ↗
+                    </a>
+                  ) : (
+                    <Link to={i.h} className="text-[14px] text-txm hover:text-gold transition-colors">
+                      {i.l}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-5">Follow</p>
+            <ul className="space-y-3 list-none">
+              {[
+                { l: "LinkedIn", h: LINKEDIN },
+                { l: "Facebook", h: FACEBOOK },
+                { l: "Instagram", h: INSTAGRAM },
+                { l: "Threads", h: THREADS },
+                { l: "Pinterest", h: PINTEREST },
+              ].map((i) => (
+                <li key={i.l}>
+                  <a href={i.h} target="_blank" rel="noopener noreferrer" className="text-[14px] text-txm hover:text-gold transition-colors">
+                    {i.l} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p
+          aria-hidden
+          className="font-serif-display font-light text-tx/[0.06] leading-none whitespace-nowrap mt-16 select-none text-center"
+          style={{ fontSize: "clamp(3rem, 12.5vw, 13rem)" }}
+        >
+          Kholilullah
+        </p>
+        <div className="mt-6 pt-6 border-t border-border flex flex-col md:flex-row gap-2 justify-between items-center text-center">
+          <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
+            © {new Date().getFullYear()} Ibrahim Kholilullah
+          </span>
+          <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
+            Dhaka &nbsp;·&nbsp; Bangladesh
+          </span>
+        </div>
       </footer>
     </div>
   );

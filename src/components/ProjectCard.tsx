@@ -53,7 +53,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
           <span className="absolute bottom-3 right-3 w-px h-5 bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
           {/* Category micro tag */}
-          <span className="absolute top-4 right-4 text-[9px] tracking-[2.5px] uppercase font-medium text-gold/90 px-2 py-1 bg-background/60 backdrop-blur-sm">
+          <span className="absolute top-4 right-4 text-[10.5px] tracking-[2.5px] uppercase font-medium text-gold/90 px-2 py-1 bg-background/60 backdrop-blur-sm">
             {project.category}
           </span>
 
@@ -74,7 +74,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
                     e.preventDefault();
                     window.open(project.live!, "_blank", "noopener,noreferrer");
                   }}
-                  className="text-[10px] tracking-[2px] uppercase font-medium text-tx hover:text-gold flex items-center gap-1.5 transition-colors"
+                  className="text-[11.5px] tracking-[2px] uppercase font-medium text-tx hover:text-gold flex items-center gap-1.5 transition-colors"
                 >
                   Live Site <span aria-hidden>↗</span>
                 </a>
@@ -82,7 +82,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
               {project.caseStudy && (
                 <a
                   href={project.caseStudy}
-                  className="text-[10px] tracking-[2px] uppercase font-medium text-txm hover:text-gold flex items-center gap-1.5 transition-colors"
+                  className="text-[11.5px] tracking-[2px] uppercase font-medium text-txm hover:text-gold flex items-center gap-1.5 transition-colors"
                 >
                   Case Study <span aria-hidden>→</span>
                 </a>
@@ -98,7 +98,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
 export const ComingSoonCard = () => (
   <div className="mb-6 break-inside-avoid">
     <div className="relative aspect-[4/5] border border-dashed border-border/60 flex flex-col items-center justify-center text-center px-6 bg-[hsl(var(--bgc))]/40">
-      <span className="text-[10px] tracking-[3px] uppercase text-gold/80 mb-3">Next</span>
+      <span className="text-[11.5px] tracking-[3px] uppercase text-gold/80 mb-3">Next</span>
       <p className="font-serif-display italic text-xl text-txm">More projects coming soon</p>
       <span className="mt-4 w-8 h-px bg-border" />
     </div>

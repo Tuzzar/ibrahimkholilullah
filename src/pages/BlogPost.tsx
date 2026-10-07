@@ -52,7 +52,7 @@ const BlogPost = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <p className="text-txf text-[10px] tracking-[3px] uppercase">Loading…</p>
+        <p className="text-txf text-[11.5px] tracking-[3px] uppercase">Loading…</p>
       </div>
     );
   }
@@ -115,7 +115,7 @@ const BlogPost = () => {
               <li key={i.l}>
                 <Link
                   to={i.h}
-                  className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
+                  className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
                 >
                   {i.l}
                 </Link>
@@ -127,7 +127,7 @@ const BlogPost = () => {
             <button
               type="button"
               onClick={openHireModal}
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
+              className="px-5 py-2 border border-border text-[11.5px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
             </button>
@@ -139,11 +139,11 @@ const BlogPost = () => {
       <section className="px-6 md:px-12 pt-40 pb-12 border-b border-border max-w-4xl mx-auto">
         <Link
           to="/blog"
-          className="inline-block text-[9px] tracking-[3px] uppercase text-txf hover:text-gold mb-8 transition-colors"
+          className="inline-block text-[10.5px] tracking-[3px] uppercase text-txf hover:text-gold mb-8 transition-colors"
         >
           ← Back to Blog
         </Link>
-        <p className="text-[9px] tracking-[3px] uppercase text-txf mb-5">
+        <p className="text-[10.5px] tracking-[3px] uppercase text-txf mb-5">
           {fmtDate(post.published_at)} &nbsp;·&nbsp; Ibrahim Kholilullah
         </p>
         <h1
@@ -183,15 +183,15 @@ const BlogPost = () => {
             className="w-12 h-12 object-contain shrink-0"
           />
           <div>
-            <p className="text-[10px] tracking-[2px] uppercase text-txf mb-1">Written by</p>
+            <p className="text-[11.5px] tracking-[2px] uppercase text-txf mb-1">Written by</p>
             <p className="font-serif-display text-lg text-tx mb-1">Ibrahim Kholilullah</p>
             <p className="text-[12px] text-txm leading-[1.8]">
-              Web designer, calligraphy artist, and digital creative based in Dhaka, Bangladesh.
+              Web designer and developer based in Dhaka, Bangladesh.
               Available for web design, Meta Ads, and creative projects.
             </p>
             <a
               href="mailto:ibrahimkholilullah321@gmail.com"
-              className="inline-block mt-3 text-[10px] tracking-[2px] uppercase text-gold hover:opacity-70 transition-opacity"
+              className="inline-block mt-3 text-[11.5px] tracking-[2px] uppercase text-gold hover:opacity-70 transition-opacity"
             >
               Get in touch →
             </a>
@@ -204,7 +204,7 @@ const BlogPost = () => {
         <span className="font-serif-display text-base font-light text-txf">
           Ibrahim Kholilullah &nbsp;·&nbsp; Studio
         </span>
-        <span className="text-[10px] tracking-[2px] uppercase text-txf">
+        <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
           Dhaka &nbsp;·&nbsp; Bangladesh &nbsp;·&nbsp; {new Date().getFullYear()}
         </span>
       </footer>

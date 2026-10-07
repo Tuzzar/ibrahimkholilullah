@@ -116,7 +116,7 @@ const Projects = () => {
               <li key={i.l}>
                 <Link
                   to={i.h}
-                  className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
+                  className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
                 >
                   {i.l}
                 </Link>
@@ -128,7 +128,7 @@ const Projects = () => {
             <button
               type="button"
               onClick={openHireModal}
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
+              className="px-5 py-2 border border-border text-[11.5px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
             </button>
@@ -186,14 +186,14 @@ const Projects = () => {
       {/* HERO */}
       <header className="pt-40 pb-16 px-6 md:px-12 border-b border-border">
         <div ref={heroRef} className="fade-init max-w-6xl mx-auto">
-          <span className="text-[10px] tracking-[3px] uppercase text-gold font-medium">Portfolio · 2019–2026</span>
+          <span className="text-[11.5px] tracking-[3px] uppercase text-gold font-medium">Portfolio · 2019–2026</span>
           <h1 className="font-serif-display text-5xl md:text-7xl lg:text-8xl font-light text-tx leading-[1.05] mt-5">
             Selected <em className="italic text-gold/90">Work</em>
           </h1>
           <p className="mt-6 max-w-xl text-txm leading-relaxed">
             A curated archive of websites, landing pages, and brand systems shipped for clients across the world.
           </p>
-          <div className="mt-8 inline-flex items-center gap-3 px-4 py-2 border border-border text-[10px] tracking-[2px] uppercase text-txm">
+          <div className="mt-8 inline-flex items-center gap-3 px-4 py-2 border border-border text-[11.5px] tracking-[2px] uppercase text-txm">
             <span className="w-1.5 h-1.5 bg-gold rounded-full" />
             {projects.length.toString().padStart(2, "0")} Featured · 22+ Sites Delivered
           </div>
@@ -209,7 +209,7 @@ const Projects = () => {
               <button
                 key={c}
                 onClick={() => handleFilter(c)}
-                className={`relative whitespace-nowrap px-4 py-2 text-[10px] tracking-[2.5px] uppercase font-medium transition-colors ${
+                className={`relative whitespace-nowrap px-4 py-2 text-[11.5px] tracking-[2.5px] uppercase font-medium transition-colors ${
                   active ? "text-gold" : "text-txm hover:text-tx"
                 }`}
               >
@@ -246,7 +246,7 @@ const Projects = () => {
       {/* CTA */}
       <section className="border-t border-border px-6 md:px-12 py-24 md:py-32">
         <div className="max-w-3xl mx-auto text-center">
-          <span className="text-[10px] tracking-[3px] uppercase text-gold font-medium">Let's collaborate</span>
+          <span className="text-[11.5px] tracking-[3px] uppercase text-gold font-medium">Let's collaborate</span>
           <h2 className="font-serif-display text-4xl md:text-6xl font-light text-tx leading-[1.1] mt-5">
             Have a project <em className="italic text-gold/90">in mind?</em>
           </h2>
@@ -264,7 +264,7 @@ const Projects = () => {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-border px-6 md:px-12 py-8 text-center text-[10px] tracking-[2px] uppercase text-txf">
+      <footer className="border-t border-border px-6 md:px-12 py-8 text-center text-[11.5px] tracking-[2px] uppercase text-txf">
         © 2026 Ibrahim Kholilullah — Personal Studio
       </footer>
     </div>

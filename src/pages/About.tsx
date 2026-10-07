@@ -27,11 +27,11 @@ const About = () => {
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
         <title>About — Ibrahim Kholilullah | Web Designer & Creative, Dhaka</title>
-        <meta name="description" content="Learn about Ibrahim Kholilullah, a Dhaka-based web designer, calligraphy artist, and digital creative with 6+ years of experience." />
+        <meta name="description" content="Learn about Ibrahim Kholilullah, a Dhaka-based web designer and developer with 6+ years of experience building websites for growing businesses." />
         <link rel="canonical" href="https://ibrahimkholilullah.com/about" />
         <meta property="og:url" content="https://ibrahimkholilullah.com/about" />
         <meta property="og:title" content="About — Ibrahim Kholilullah | Web Designer & Creative" />
-        <meta property="og:description" content="Dhaka-based web designer, calligraphy artist, and digital creative with 6+ years of experience." />
+        <meta property="og:description" content="Dhaka-based web designer and developer with 6+ years of experience." />
       </Helmet>
       {/* NAV */}
       <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 border-b border-border">
@@ -39,27 +39,27 @@ const About = () => {
           <Logo to="/" />
           <ul className="hidden md:flex gap-10 list-none">
             <li>
-              <Link to="/" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
+              <Link to="/" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
                 Home
               </Link>
             </li>
             <li>
-              <Link to="/about" className="text-[10px] tracking-[2.5px] uppercase font-medium text-gold">
+              <Link to="/about" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-gold">
                 About
               </Link>
             </li>
             <li>
-              <Link to="/projects" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
+              <Link to="/projects" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
                 Projects
               </Link>
             </li>
             <li>
-              <Link to="/blog" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
+              <Link to="/blog" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
                 Blog
               </Link>
             </li>
             <li>
-              <Link to="/#contact" className="text-[10px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
+              <Link to="/#contact" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
                 Contact
               </Link>
             </li>
@@ -69,7 +69,7 @@ const About = () => {
             <button
               type="button"
               onClick={openHireModal}
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
+              className="px-5 py-2 border border-border text-[11.5px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
             </button>
@@ -79,7 +79,7 @@ const About = () => {
 
       {/* HERO */}
       <section className="px-6 md:px-12 pt-40 pb-20 md:pb-24 border-b border-border text-center">
-        <p className="text-[10px] tracking-[4px] uppercase text-txf mb-6">
+        <p className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6">
           Dhaka, Bangladesh &nbsp;·&nbsp; Personal Studio
         </p>
         <h1
@@ -97,7 +97,7 @@ const About = () => {
       {/* INTRO */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
         <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 max-w-5xl mx-auto">
-          <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Introduction</p>
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Introduction</p>
           <div>
             <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
               Helping brands —<br />
@@ -111,7 +111,7 @@ const About = () => {
             <p className="text-[13.5px] text-txm leading-[1.9] max-w-[560px] mt-5">
               My name is written in Bangla as <span lang="bn">ইব্রাহিম খলিলুল্লাহ</span>. In English it is spelled
               Ibrahim Kholilullah, though many people also write it as Ibrahim Khalilullah — either way, you've found the
-              right person: a web designer and calligraphy artist based in Dhaka, Bangladesh.
+              right person: a web designer and developer based in Dhaka, Bangladesh.
             </p>
           </div>
         </div>
@@ -120,7 +120,7 @@ const About = () => {
       {/* SKILLS */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
         <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 max-w-5xl mx-auto">
-          <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Skills</p>
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Skills</p>
           <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
             What I<br />
             <em className="italic text-gold">specialize in.</em>
@@ -129,7 +129,7 @@ const About = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 mt-12 border-t border-l border-brs max-w-5xl mx-auto">
           {skills.map((s, i) => (
             <div key={s} className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors">
-              <p className="font-serif-display text-[10px] tracking-[2px] text-txf mb-3">
+              <p className="font-serif-display text-[11.5px] tracking-[2px] text-txf mb-3">
                 {String(i + 1).padStart(2, "0")}
               </p>
               <p className="font-serif-display text-lg font-light text-gold">{s}</p>
@@ -141,7 +141,7 @@ const About = () => {
       {/* WHY CHOOSE ME */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
         <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 max-w-5xl mx-auto">
-          <p className="text-[10px] tracking-[3px] uppercase text-txf pt-1">Why Me</p>
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Why Me</p>
           <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
             Why choose<br />
             <em className="italic text-gold">to work with me.</em>
@@ -153,8 +153,8 @@ const About = () => {
               <p className="font-serif-display text-3xl font-light text-txf mb-3">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <p className="text-[10px] tracking-[2px] uppercase text-tx mb-2">{r.t}</p>
-              <p className="text-xs text-txm leading-[1.8]">{r.d}</p>
+              <p className="text-[11.5px] tracking-[2px] uppercase text-tx mb-2">{r.t}</p>
+              <p className="text-[13px] text-txm leading-[1.8]">{r.d}</p>
             </div>
           ))}
         </div>
@@ -172,7 +172,7 @@ const About = () => {
         <button
           type="button"
           onClick={openHireModal}
-          className="inline-block px-8 py-3.5 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[10px] tracking-[2.5px] uppercase font-semibold hover:opacity-80 transition-opacity cursor-pointer"
+          className="inline-block px-8 py-3.5 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11.5px] tracking-[2.5px] uppercase font-semibold hover:opacity-80 transition-opacity cursor-pointer"
         >
           Hire Me →
         </button>
@@ -183,7 +183,7 @@ const About = () => {
         <span className="font-serif-display text-base font-light text-txf">
           Ibrahim Kholilullah &nbsp;·&nbsp; Studio
         </span>
-        <span className="text-[10px] tracking-[2px] uppercase text-txf">
+        <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
           Dhaka &nbsp;·&nbsp; Bangladesh &nbsp;·&nbsp; {new Date().getFullYear()}
         </span>
       </footer>

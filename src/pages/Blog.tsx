@@ -46,14 +46,14 @@ const Blog = () => {
         <title>Blog — Ibrahim Kholilullah | Web Design & Creative Tips</title>
         <meta
           name="description"
-          content="Articles by Ibrahim Kholilullah on web design, calligraphy, Meta Ads, and digital creativity from Dhaka, Bangladesh."
+          content="Articles by Ibrahim Kholilullah on web design, development, Meta Ads, and growing a business online — from Dhaka, Bangladesh."
         />
         <link rel="canonical" href="https://ibrahimkholilullah.com/blog" />
         <meta property="og:url" content="https://ibrahimkholilullah.com/blog" />
         <meta property="og:title" content="Blog — Ibrahim Kholilullah" />
         <meta
           property="og:description"
-          content="Articles on web design, calligraphy, Meta Ads, and digital creativity from Dhaka."
+          content="Articles on web design, development, Meta Ads, and growing a business online."
         />
       </Helmet>
 
@@ -71,7 +71,7 @@ const Blog = () => {
               <li key={i.l}>
                 <Link
                   to={i.h}
-                  className={`text-[10px] tracking-[2.5px] uppercase font-medium transition-colors ${
+                  className={`text-[11.5px] tracking-[2.5px] uppercase font-medium transition-colors ${
                     i.h === "/blog" ? "text-gold" : "text-txm hover:text-gold"
                   }`}
                 >
@@ -85,7 +85,7 @@ const Blog = () => {
             <button
               type="button"
               onClick={openHireModal}
-              className="px-5 py-2 border border-border text-[10px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
+              className="px-5 py-2 border border-border text-[11.5px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
             >
               Hire Me
             </button>
@@ -95,7 +95,7 @@ const Blog = () => {
 
       {/* HERO */}
       <section className="px-6 md:px-12 pt-40 pb-16 border-b border-border text-center">
-        <p className="text-[10px] tracking-[4px] uppercase text-txf mb-6">
+        <p className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6">
           Dhaka, Bangladesh &nbsp;·&nbsp; Ibrahim Kholilullah
         </p>
         <h1
@@ -106,7 +106,7 @@ const Blog = () => {
         </h1>
         <div className="w-[60px] h-px bg-border mx-auto mb-7" />
         <p className="text-[13px] md:text-[14px] tracking-wide text-txm leading-[1.9] max-w-[560px] mx-auto">
-          Articles on web design, calligraphy, Meta Ads, and building a creative
+          Articles on web design, development, Meta Ads, and building a creative
           practice in Dhaka — by Ibrahim Kholilullah (also known as Ibrahim Khalilullah).
         </p>
       </section>
@@ -138,7 +138,7 @@ const Blog = () => {
                     />
                   </div>
                 )}
-                <p className="text-[9px] tracking-[2.5px] uppercase text-txf mb-3">
+                <p className="text-[10.5px] tracking-[2.5px] uppercase text-txf mb-3">
                   {fmtDate(post.published_at)}
                 </p>
                 <h2 className="font-serif-display text-xl font-light text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">
@@ -147,7 +147,7 @@ const Blog = () => {
                 <p className="text-[12px] text-txm leading-[1.9] flex-1">
                   {post.excerpt}
                 </p>
-                <span className="mt-5 text-[10px] tracking-[2px] uppercase text-gold">
+                <span className="mt-5 text-[11.5px] tracking-[2px] uppercase text-gold">
                   Read →
                 </span>
               </Link>
@@ -161,7 +161,7 @@ const Blog = () => {
         <span className="font-serif-display text-base font-light text-txf">
           Ibrahim Kholilullah &nbsp;·&nbsp; Studio
         </span>
-        <span className="text-[10px] tracking-[2px] uppercase text-txf">
+        <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
           Dhaka &nbsp;·&nbsp; Bangladesh &nbsp;·&nbsp; {new Date().getFullYear()}
         </span>
       </footer>

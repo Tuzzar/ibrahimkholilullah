@@ -123,20 +123,20 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
           {!submitted ? (
             <>
               <DialogHeader className="space-y-1.5 text-left">
-                <span className="text-[10px] tracking-[3px] uppercase text-gold font-medium">
+                <span className="text-[11.5px] tracking-[3px] uppercase text-gold font-medium">
                   Let's Work Together
                 </span>
                 <DialogTitle className="font-serif-display text-2xl sm:text-3xl font-light text-tx">
                   Hire <em className="italic text-gold">Me</em>
                 </DialogTitle>
-                <DialogDescription className="text-xs text-txm leading-relaxed pt-1">
+                <DialogDescription className="text-[13px] text-txm leading-relaxed pt-1">
                   Fill in your details below and I will get back to you directly on WhatsApp.
                 </DialogDescription>
               </DialogHeader>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] tracking-[2px] uppercase font-medium text-txf">
+                  <label className="block text-[11.5px] tracking-[2px] uppercase font-medium text-txf">
                     Your Name <span className="text-gold">*</span>
                   </label>
                   <input
@@ -151,7 +151,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] tracking-[2px] uppercase font-medium text-txf">
+                  <label className="block text-[11.5px] tracking-[2px] uppercase font-medium text-txf">
                     WhatsApp Number <span className="text-gold">*</span>
                   </label>
                   <input
@@ -166,7 +166,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] tracking-[2px] uppercase font-medium text-txf">
+                  <label className="block text-[11.5px] tracking-[2px] uppercase font-medium text-txf">
                     Project Details / Message <span className="text-gold">*</span>
                   </label>
                   <textarea
@@ -208,13 +208,13 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
               </div>
 
               <div>
-                <span className="text-[10px] tracking-[3px] uppercase text-gold font-medium">
+                <span className="text-[11.5px] tracking-[3px] uppercase text-gold font-medium">
                   Inquiry Received
                 </span>
                 <h3 className="font-serif-display text-2xl font-light text-tx mt-1">
                   Thank You, {name || "Friend"}!
                 </h3>
-                <p className="text-xs text-txm leading-relaxed mt-2 max-w-xs mx-auto">
+                <p className="text-[13px] text-txm leading-relaxed mt-2 max-w-xs mx-auto">
                   Your message has been delivered. I will reach out to your WhatsApp (<span className="text-tx font-mono">{whatsapp}</span>) as soon as possible.
                 </p>
               </div>
@@ -224,7 +224,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                   href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2.5 px-4 border border-[hsl(var(--gold))] bg-[hsl(var(--gold))] text-background hover:bg-transparent hover:text-gold text-[10px] tracking-[2px] uppercase font-semibold transition-all flex items-center justify-center gap-2"
+                  className="py-2.5 px-4 border border-[hsl(var(--gold))] bg-[hsl(var(--gold))] text-background hover:bg-transparent hover:text-gold text-[11.5px] tracking-[2px] uppercase font-semibold transition-all flex items-center justify-center gap-2"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5" />
                   <span>Chat on WhatsApp Now</span>
@@ -232,7 +232,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                 <button
                   type="button"
                   onClick={() => handleOpenChange(false)}
-                  className="py-2.5 px-4 border border-border text-txm hover:text-tx hover:border-txm text-[10px] tracking-[2px] uppercase font-semibold transition-all"
+                  className="py-2.5 px-4 border border-border text-txm hover:text-tx hover:border-txm text-[11.5px] tracking-[2px] uppercase font-semibold transition-all"
                 >
                   Close
                 </button>

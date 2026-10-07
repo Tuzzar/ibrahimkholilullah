@@ -27,13 +27,13 @@ const SITE_URL = "https://ibrahimkholilullah.com";
 const STATIC_PAGES = [
   {
     route: "/",
-    title: "Ibrahim Kholilullah — Web Designer & Calligraphy Artist, Dhaka",
+    title: "Ibrahim Kholilullah — Web Designer & Developer in Dhaka",
     description:
-      "Ibrahim Kholilullah — multi-disciplinary creative in Dhaka. Web design, calligraphy, graphics, photography, Meta Ads & e-commerce support.",
-    ogTitle: "Ibrahim Kholilullah — Web Designer & Calligraphy Artist",
+      "Ibrahim Kholilullah — web designer & developer in Dhaka, Bangladesh. Fast, modern websites, e-commerce stores, branding and Meta Ads for growing businesses.",
+    ogTitle: "Ibrahim Kholilullah — Web Designer & Developer",
     ogDescription:
-      "Multi-disciplinary creative in Dhaka. Web design, calligraphy, Meta Ads, photography, branding & e-commerce.",
-    heading: "Ibrahim Kholilullah — Web Designer & Calligraphy Artist in Dhaka",
+      "Web designer & developer in Dhaka. Modern websites, e-commerce, branding & Meta Ads.",
+    heading: "Ibrahim Kholilullah — Web Designer & Developer in Dhaka",
     freq: "weekly",
     pri: "1.0",
   },
@@ -41,10 +41,10 @@ const STATIC_PAGES = [
     route: "/about",
     title: "About — Ibrahim Kholilullah | Web Designer & Creative, Dhaka",
     description:
-      "Learn about Ibrahim Kholilullah, a Dhaka-based web designer, calligraphy artist, and digital creative with 6+ years of experience.",
+      "Learn about Ibrahim Kholilullah, a Dhaka-based web designer and developer with 6+ years of experience building websites for growing businesses.",
     ogTitle: "About — Ibrahim Kholilullah | Web Designer & Creative",
     ogDescription:
-      "Dhaka-based web designer, calligraphy artist, and digital creative with 6+ years of experience.",
+      "Dhaka-based web designer and developer with 6+ years of experience.",
     heading: "About Ibrahim Kholilullah",
     freq: "monthly",
     pri: "0.8",
@@ -65,10 +65,10 @@ const STATIC_PAGES = [
     route: "/blog",
     title: "Blog — Ibrahim Kholilullah | Web Design & Creative Tips",
     description:
-      "Articles by Ibrahim Kholilullah on web design, calligraphy, Meta Ads, and digital creativity from Dhaka, Bangladesh.",
+      "Articles by Ibrahim Kholilullah on web design, development, Meta Ads, and growing a business online — from Dhaka, Bangladesh.",
     ogTitle: "Blog — Ibrahim Kholilullah",
     ogDescription:
-      "Articles by Ibrahim Kholilullah on web design, calligraphy, Meta Ads, and digital creativity.",
+      "Articles by Ibrahim Kholilullah on web design, development, Meta Ads, and growing a business online.",
     heading: "Blog — Ibrahim Kholilullah",
     freq: "weekly",
     pri: "0.9",
