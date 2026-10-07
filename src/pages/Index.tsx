@@ -38,7 +38,7 @@ const WHATSAPP_LINK = "https://wa.me/8801758891503";
 const FACEBOOK = "https://www.facebook.com/ibrahimkholilullah76";
 const INSTAGRAM = "https://www.instagram.com/ibrahimkholilullah.official";
 const INSTAGRAM_HANDLE = "@ibrahimkholilullah.official";
-const LINKEDIN = "https://www.linkedin.com/in/ibrahim-kholilullah-5a7a32415/";
+const LINKEDIN = "https://www.linkedin.com/in/ibrahimofficail/";
 const THREADS = "https://www.threads.com/@ibrahimkholilullah.official";
 const PINTEREST = "https://www.pinterest.com/ibrahimkholilullahofficial/";
 

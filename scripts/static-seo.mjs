@@ -179,7 +179,7 @@ async function main() {
     ...postPages.map((p) => ({ href: p.route, label: p.heading })),
     { href: "https://www.facebook.com/ibrahimkholilullah76", label: "Facebook" },
     { href: "https://www.instagram.com/ibrahimkholilullah.official", label: "Instagram" },
-    { href: "https://www.linkedin.com/in/ibrahim-kholilullah-5a7a32415/", label: "LinkedIn" },
+    { href: "https://www.linkedin.com/in/ibrahimofficail/", label: "LinkedIn" },
     { href: "https://www.threads.com/@ibrahimkholilullah.official", label: "Threads" },
     { href: "https://www.pinterest.com/ibrahimkholilullahofficial/", label: "Pinterest" },
   ];
