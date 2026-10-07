@@ -1,0 +1,255 @@
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
+import { openHireModal } from "@/components/HireModal";
+import { caseStudies } from "@/data/caseStudies";
+
+const services = [
+  {
+    n: "01",
+    name: "Business Websites",
+    desc: "A fast, modern website that explains what you do, builds trust and turns visitors into enquiries.",
+    includes: ["Custom design for your brand", "Mobile-first, fast loading", "Contact & WhatsApp enquiry flow", "Basic on-page SEO"],
+    ideal: "Service businesses, institutes, studios, personal brands",
+  },
+  {
+    n: "02",
+    name: "E-Commerce Stores",
+    desc: "Online stores that look premium and make ordering effortless — built for customers who shop on their phones.",
+    includes: ["Product catalogue & categories", "Cart and checkout flow", "Order management", "Payment & delivery setup guidance"],
+    ideal: "Product brands, food & lifestyle shops, gift stores",
+  },
+  {
+    n: "03",
+    name: "Landing Pages",
+    desc: "Focused, single-goal pages for campaigns and launches — designed to convert ad traffic into leads or sales.",
+    includes: ["Conversion-focused layout", "Fast build turnaround", "Lead form or order form", "Ready for Meta Ads tracking"],
+    ideal: "Product launches, ad campaigns, events, courses",
+  },
+  {
+    n: "04",
+    name: "Portfolio Websites",
+    desc: "A personal site that presents your work the way you want to be seen — creative, clear and memorable.",
+    includes: ["Work & project galleries", "Video and image showcases", "About and contact pages", "Personal-brand SEO"],
+    ideal: "Creators, freelancers, artists, professionals",
+  },
+  {
+    n: "05",
+    name: "Branding & Graphics",
+    desc: "Logo, colours, typography and social visuals that give your business one consistent, recognisable look.",
+    includes: ["Logo & brand identity", "Social media templates", "Marketing visuals", "Brand guideline basics"],
+    ideal: "New businesses and brands refreshing their look",
+  },
+  {
+    n: "06",
+    name: "Meta Ads & Growth",
+    desc: "Facebook and Instagram campaigns structured to reach the right people and turn your website into a sales channel.",
+    includes: ["Campaign setup & targeting", "Ad creatives", "Pixel & conversion tracking", "Ongoing optimisation"],
+    ideal: "Businesses ready to scale with paid traffic",
+  },
+];
+
+const steps = [
+  { n: "01", t: "Discovery call", d: "We talk about your business, your customers and what the website needs to achieve." },
+  { n: "02", t: "Proposal & plan", d: "You get a clear scope, timeline and quote — no surprises later." },
+  { n: "03", t: "Design", d: "I design the key pages first so you can see and shape the direction early." },
+  { n: "04", t: "Build & review", d: "The site is developed, tested on every screen size and refined with your feedback." },
+  { n: "05", t: "Launch & support", d: "We go live together, and I stay available for updates and growth." },
+];
+
+const faqs = [
+  {
+    q: "How much does a website cost?",
+    a: "It depends on the number of pages, features and whether you need an online store. Tell me what you need and I'll send a clear quote with everything included.",
+  },
+  {
+    q: "How long does it take?",
+    a: "Timelines depend on scope. You'll get a timeline with the proposal before any work starts, and regular updates while I build.",
+  },
+  {
+    q: "Will my website work on mobile?",
+    a: "Yes. Every site is designed mobile-first and tested on phones, tablets and desktops.",
+  },
+  {
+    q: "Do you work with clients outside Bangladesh?",
+    a: "Yes. I work remotely with clients anywhere — communication happens over WhatsApp, email or video calls.",
+  },
+  {
+    q: "Can you help after the website is live?",
+    a: "Yes. I can handle updates, new pages, speed improvements and Meta Ads so the site keeps working for your business.",
+  },
+  {
+    q: "Do I need a bigger team for a large project?",
+    a: "For larger projects I work through my agency, NexNish, so you get more hands on deck with the same standards.",
+  },
+];
+
+const Services = () => {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-tx font-body">
+      <Helmet>
+        <title>Services — Ibrahim Kholilullah | Web Design & Development, Dhaka</title>
+        <meta
+          name="description"
+          content="Websites, e-commerce stores, landing pages, branding and Meta Ads by Ibrahim Kholilullah — web designer & developer in Dhaka, Bangladesh."
+        />
+        <link rel="canonical" href="https://ibrahimkholilullah.com/services" />
+        <meta property="og:url" content="https://ibrahimkholilullah.com/services" />
+        <meta property="og:title" content="Services — Ibrahim Kholilullah" />
+        <meta
+          property="og:description"
+          content="Websites, e-commerce stores, landing pages, branding and Meta Ads for growing businesses."
+        />
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      </Helmet>
+      <SiteNav />
+
+      {/* HERO */}
+      <section className="px-6 md:px-12 pt-40 pb-20 md:pb-24 border-b border-border text-center">
+        <p className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6">Services &nbsp;·&nbsp; Dhaka &amp; Worldwide</p>
+        <h1
+          className="font-serif-display font-light leading-[0.95] tracking-tight mb-6"
+          style={{ fontSize: "clamp(2.8rem, 7vw, 5.5rem)" }}
+        >
+          What I can <em className="italic text-gold">build for you</em>
+        </h1>
+        <div className="w-[60px] h-px bg-border mx-auto mb-7" />
+        <p className="text-[14px] md:text-[15px] text-txm leading-[1.9] max-w-[620px] mx-auto">
+          From your first website to a full online store and the ads that bring customers to it — one person, end to end.
+        </p>
+      </section>
+
+      {/* SERVICES */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border max-w-6xl mx-auto">
+          {services.map((s) => (
+            <article key={s.n} className="bg-background p-8 md:p-10 hover:bg-bgh transition-colors flex flex-col">
+              <p className="font-serif-display text-[13px] tracking-[2px] text-txf mb-4">{s.n}</p>
+              <h2 className="font-serif-display text-3xl font-light text-gold mb-3">{s.name}</h2>
+              <p className="text-[14px] text-txm leading-[1.8] mb-6">{s.desc}</p>
+              <ul className="space-y-2 mb-6 list-none flex-1">
+                {s.includes.map((i) => (
+                  <li key={i} className="flex gap-3 text-[13.5px] text-tx">
+                    <span className="text-gold" aria-hidden>✦</span>
+                    {i}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[11.5px] tracking-[2px] uppercase text-txf pt-5 border-t border-border">
+                Ideal for: <span className="normal-case tracking-normal text-[13px] text-txm">{s.ideal}</span>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
+        <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 max-w-6xl mx-auto">
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Process</p>
+          <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+            From first call<br />
+            <em className="italic text-gold">to launch day.</em>
+          </h2>
+        </div>
+        <ol className="grid grid-cols-1 md:grid-cols-5 mt-12 border-t border-border max-w-6xl mx-auto list-none">
+          {steps.map((p, i) => (
+            <li key={p.n} className={`py-8 md:px-6 ${i < steps.length - 1 ? "border-b md:border-b-0 md:border-r border-border" : ""}`}>
+              <div className="font-serif-display text-4xl font-light text-gold/70 leading-none mb-4">{p.n}</div>
+              <h3 className="text-[12px] tracking-[2px] uppercase text-tx mb-2">{p.t}</h3>
+              <p className="text-[13.5px] text-txm leading-[1.8]">{p.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* CASE STUDIES */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 max-w-6xl mx-auto">
+          <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+            See the work <em className="italic text-gold">in detail.</em>
+          </h2>
+          <Link to="/projects" className="text-[11.5px] tracking-[2px] uppercase font-semibold text-gold hover:opacity-75">
+            All projects →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          {caseStudies.map((c) => (
+            <Link key={c.slug} to={`/projects/${c.slug}`} className="group block border border-border bg-bgc overflow-hidden">
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={c.cover}
+                  alt={`${c.title} — ${c.category} website by Ibrahim Kholilullah`}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-5">
+                <p className="text-[11px] tracking-[2px] uppercase text-txf mb-1">{c.category}</p>
+                <p className="font-serif-display text-xl text-tx group-hover:text-gold transition-colors">{c.title}</p>
+                <p className="text-[11.5px] tracking-[2px] uppercase text-gold mt-3">Read case study →</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
+        <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 max-w-6xl mx-auto">
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">FAQ</p>
+          <div>
+            <h2 className="font-serif-display font-light leading-[1.06] mb-10" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+              Questions, <em className="italic text-gold">answered.</em>
+            </h2>
+            <div className="border-t border-border">
+              {faqs.map((f) => (
+                <details key={f.q} className="group border-b border-border py-6">
+                  <summary className="flex justify-between items-center gap-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <span className="font-serif-display text-xl md:text-2xl font-light text-tx group-open:text-gold transition-colors">
+                      {f.q}
+                    </span>
+                    <span className="text-gold text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden>
+                      +
+                    </span>
+                  </summary>
+                  <p className="text-[14px] text-txm leading-[1.9] mt-4 max-w-[640px]">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-6 md:px-12 py-24 md:py-32 text-center">
+        <h2 className="font-serif-display font-light italic leading-[1.1] mb-8" style={{ fontSize: "clamp(2rem, 5vw, 3.6rem)" }}>
+          Not sure what you need?<br />
+          <span className="text-gold">Let's figure it out together.</span>
+        </h2>
+        <button
+          type="button"
+          onClick={openHireModal}
+          className="inline-block px-8 py-3.5 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11.5px] tracking-[2.5px] uppercase font-semibold hover:opacity-80 transition-opacity cursor-pointer"
+        >
+          Get a free quote →
+        </button>
+      </section>
+
+      <SiteFooter />
+    </div>
+  );
+};
+
+export default Services;

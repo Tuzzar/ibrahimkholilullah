@@ -30,7 +30,10 @@ const PORT = 4174;
 const SITE_URL = "https://ibrahimkholilullah.com";
 
 /** Static routes always pre-rendered. */
-const STATIC_ROUTES = ["/", "/about", "/projects", "/blog"];
+const CASE_STUDY_ROUTES = [
+  ...fs.readFileSync(path.resolve(__dirname, "../src/data/caseStudies.ts"), "utf8").matchAll(/slug: "([^"]+)"/g),
+].map((m) => `/projects/${m[1]}`);
+const STATIC_ROUTES = ["/", "/about", "/services", "/projects", "/blog", ...CASE_STUDY_ROUTES];
 
 /** MIME types for the static file server. */
 const MIME = {
@@ -172,9 +175,12 @@ function writeSitemap(blogPosts) {
   const staticEntries = [
     { loc: "/", lastmod: today, freq: "weekly", pri: "1.0" },
     { loc: "/about", lastmod: today, freq: "monthly", pri: "0.8" },
+    { loc: "/services", lastmod: today, freq: "monthly", pri: "0.9" },
     { loc: "/projects", lastmod: today, freq: "weekly", pri: "0.9" },
     { loc: "/blog", lastmod: today, freq: "weekly", pri: "0.9" },
   ];
+
+  const caseEntries = CASE_STUDY_ROUTES.map((loc) => ({ loc, lastmod: today, freq: "monthly", pri: "0.7" }));
 
   const blogEntries = blogPosts.map((p) => ({
     loc: `/blog/${p.slug}`,
@@ -183,7 +189,7 @@ function writeSitemap(blogPosts) {
     pri: "0.8",
   }));
 
-  const allEntries = [...staticEntries, ...blogEntries];
+  const allEntries = [...staticEntries, ...caseEntries, ...blogEntries];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

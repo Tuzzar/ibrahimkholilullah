@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import type { Project } from "@/data/projects";
+import { caseStudyPathFor } from "@/data/caseStudies";
 
 const aspectClass: Record<Project["aspect"], string> = {
   tall: "aspect-[3/4]",
@@ -9,6 +11,7 @@ const aspectClass: Record<Project["aspect"], string> = {
 
 export const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const caseStudyPath = caseStudyPathFor(project.title);
 
   useEffect(() => {
     const el = ref.current;
@@ -79,13 +82,22 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
                   Live Site <span aria-hidden>↗</span>
                 </a>
               )}
-              {project.caseStudy && (
-                <a
-                  href={project.caseStudy}
-                  className="text-[11.5px] tracking-[2px] uppercase font-medium text-txm hover:text-gold flex items-center gap-1.5 transition-colors"
+              {caseStudyPath ? (
+                <Link
+                  to={caseStudyPath}
+                  className="text-[11.5px] tracking-[2px] uppercase font-medium text-gold hover:opacity-75 flex items-center gap-1.5 transition-colors"
                 >
                   Case Study <span aria-hidden>→</span>
-                </a>
+                </Link>
+              ) : (
+                project.caseStudy && (
+                  <a
+                    href={project.caseStudy}
+                    className="text-[11.5px] tracking-[2px] uppercase font-medium text-txm hover:text-gold flex items-center gap-1.5 transition-colors"
+                  >
+                    Case Study <span aria-hidden>→</span>
+                  </a>
+                )
               )}
             </div>
           </div>

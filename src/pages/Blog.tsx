@@ -65,6 +65,7 @@ const Blog = () => {
             {[
               { l: "Home", h: "/" },
               { l: "About", h: "/about" },
+              { l: "Services", h: "/services" },
               { l: "Projects", h: "/projects" },
               { l: "Blog", h: "/blog" },
             ].map((i) => (

@@ -62,6 +62,17 @@ const STATIC_PAGES = [
     pri: "0.9",
   },
   {
+    route: "/services",
+    title: "Services — Ibrahim Kholilullah | Web Design & Development, Dhaka",
+    description:
+      "Websites, e-commerce stores, landing pages, branding and Meta Ads by Ibrahim Kholilullah — web designer & developer in Dhaka, Bangladesh.",
+    ogTitle: "Services — Ibrahim Kholilullah",
+    ogDescription: "Websites, e-commerce stores, landing pages, branding and Meta Ads for growing businesses.",
+    heading: "Web Design & Development Services by Ibrahim Kholilullah",
+    freq: "monthly",
+    pri: "0.9",
+  },
+  {
     route: "/blog",
     title: "Blog — Ibrahim Kholilullah | Web Design & Creative Tips",
     description:
@@ -160,6 +171,19 @@ async function main() {
   const template = fs.readFileSync(templatePath, "utf8");
   const posts = await fetchBlogPosts();
 
+  const caseSrc = fs.readFileSync(path.resolve(__dirname, "../src/data/caseStudies.ts"), "utf8");
+  const casePages = [...caseSrc.matchAll(/slug: "([^"]+)",\s*title: "([^"]+)",[\s\S]*?tagline: "([^"]+)"/g)].map(
+    ([, slug, title, tagline]) => ({
+      route: `/projects/${slug}`,
+      title: `${title} — Case Study | Ibrahim Kholilullah`,
+      description: `${tagline} How Ibrahim Kholilullah designed and built the ${title} website.`,
+      heading: `${title} — Case Study`,
+      ogType: "article",
+      freq: "monthly",
+      pri: "0.7",
+    })
+  );
+
   const postPages = posts.map((p) => ({
     route: `/blog/${p.slug}`,
     title: `${p.title} — Ibrahim Kholilullah`,
@@ -174,7 +198,9 @@ async function main() {
   const navLinks = [
     { href: "/", label: "Home — Ibrahim Kholilullah" },
     { href: "/about", label: "About Ibrahim Kholilullah" },
+    { href: "/services", label: "Services" },
     { href: "/projects", label: "Projects" },
+    ...casePages.map((p) => ({ href: p.route, label: p.heading })),
     { href: "/blog", label: "Blog" },
     ...postPages.map((p) => ({ href: p.route, label: p.heading })),
     { href: "https://www.facebook.com/ibrahimkholilullah76", label: "Facebook" },
@@ -184,7 +210,7 @@ async function main() {
     { href: "https://www.pinterest.com/ibrahimkholilullahofficial/", label: "Pinterest" },
   ];
 
-  for (const page of [...STATIC_PAGES, ...postPages]) {
+  for (const page of [...STATIC_PAGES, ...casePages, ...postPages]) {
     const outDir = page.route === "/" ? DIST : path.join(DIST, page.route);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, "index.html"), renderPage(template, page, navLinks), "utf8");
@@ -194,7 +220,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...STATIC_PAGES, ...postPages]
+${[...STATIC_PAGES, ...casePages, ...postPages]
   .map(
     (p) => `  <url>
     <loc>${SITE_URL}${p.route}</loc>
@@ -206,7 +232,7 @@ ${[...STATIC_PAGES, ...postPages]
   .join("\n")}
 </urlset>\n`;
   fs.writeFileSync(path.join(DIST, "sitemap.xml"), xml, "utf8");
-  console.log(`  🗺️  sitemap.xml: ${STATIC_PAGES.length + postPages.length} URLs\n`);
+  console.log(`  🗺️  sitemap.xml: ${STATIC_PAGES.length + casePages.length + postPages.length} URLs\n`);
 }
 
 main().catch((err) => {

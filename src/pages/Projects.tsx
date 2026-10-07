@@ -109,6 +109,7 @@ const Projects = () => {
           <ul className="hidden md:flex gap-10 list-none">
             {[
               { l: "About", h: "/about" },
+              { l: "Services", h: "/services" },
               { l: "Projects", h: "/projects" },
               { l: "Blog", h: "/blog" },
               { l: "Contact", h: "/#contact" },
@@ -152,6 +153,7 @@ const Projects = () => {
           <ul className="flex flex-col list-none px-6 py-4">
             {[
               { l: "About", h: "/about" },
+              { l: "Services", h: "/services" },
               { l: "Projects", h: "/projects" },
               { l: "Blog", h: "/blog" },
               { l: "Contact", h: "/#contact" },
