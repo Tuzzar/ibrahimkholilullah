@@ -43,14 +43,6 @@ export const projects: Project[] = [
     live: "https://nexnish.com/",
   },
   {
-    id: "al-miftah",
-    title: "Al Miftah",
-    category: "E-commerce",
-    cover: "/projects/project-5.jpg",
-    aspect: "wide",
-    live: "https://almiftah.ibrahimkholilullah.workers.dev/",
-  },
-  {
     id: "withu-bd",
     title: "WithU BD",
     category: "E-commerce",

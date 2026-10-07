@@ -136,8 +136,9 @@ const AdminProjects = () => {
 
   const remove = async (id: string) => {
     if (!confirm("Delete this project?")) return;
-    const { error } = await supabase.from("projects").delete().eq("id", id);
+    const { data, error } = await supabase.from("projects").delete().eq("id", id).select("id");
     if (error) toast.error(error.message);
+    else if (!data?.length) toast.error("Not deleted — your account may not have permission.");
     else {
       toast.success("Deleted");
       load();

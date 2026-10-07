@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { projects as fallbackProjects, type Project } from "@/data/projects";
+import { usePublishedProjects } from "@/lib/projects";
 import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
@@ -82,32 +82,11 @@ const Index = () => {
   const { hero, about, contact } = content;
   const visibleTestimonials = content.testimonials.filter((t) => t.visible && t.quote.trim());
   const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
-  const [allProjects, setAllProjects] = useState<Project[]>(fallbackProjects);
+  const loadedProjects = usePublishedProjects();
+  const allProjects = loadedProjects ?? [];
   const featuredProjects = allProjects.slice(0, 4);
   const clients = allProjects.filter((p) => p.title.toLowerCase() !== "nexnish" && p.live);
 
-  useEffect(() => {
-    supabase
-      .from("projects")
-      .select("*")
-      .eq("published", true)
-      .order("order_index", { ascending: true })
-      .then(({ data }) => {
-        if (data && data.length > 0) {
-          setAllProjects(
-            data.map((p) => ({
-              id: p.id,
-              title: p.title,
-              category: p.category,
-              cover: p.cover,
-              aspect: p.aspect as Project["aspect"],
-              live: p.live_url ?? undefined,
-              caseStudy: p.case_study_url ?? undefined,
-            }))
-          );
-        }
-      });
-  }, []);
 
   useEffect(() => {
     supabase
@@ -380,6 +359,10 @@ const Index = () => {
 
           {/* Projects Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+            {loadedProjects === null &&
+              Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className="aspect-[16/10] border border-border/70 bg-[hsl(var(--bgc))] animate-pulse" />
+              ))}
             {featuredProjects.map((project, idx) => (
               <div
                 key={project.id}

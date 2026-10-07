@@ -2,8 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ComingSoonCard, ProjectCard } from "@/components/ProjectCard";
-import { categories, projects as fallbackProjects, type Project } from "@/data/projects";
-import { supabase } from "@/integrations/supabase/client";
+import { usePublishedProjects } from "@/lib/projects";
 import { openHireModal } from "@/components/HireModal";
 import SiteNav from "@/components/SiteNav";
 
@@ -34,7 +33,8 @@ const useFadeIn = () => {
 const Projects = () => {
   const [filter, setFilter] = useState<string>("All");
   const [gridKey, setGridKey] = useState(0);
-  const [projects, setProjects] = useState<Project[]>(fallbackProjects);
+  const loaded = usePublishedProjects();
+  const projects = useMemo(() => loaded ?? [], [loaded]);
 
   const availableCategories = useMemo(() => {
     const set = new Set<string>(["All", "E-commerce", "Institute", "Portfolio", "Agency"]);
@@ -44,28 +44,6 @@ const Projects = () => {
     return Array.from(set);
   }, [projects]);
 
-  useEffect(() => {
-    supabase
-      .from("projects")
-      .select("*")
-      .eq("published", true)
-      .order("order_index", { ascending: true })
-      .then(({ data }) => {
-        if (data && data.length) {
-          setProjects(
-            data.map((p: any) => ({
-              id: p.id,
-              title: p.title,
-              category: p.category,
-              cover: p.cover,
-              aspect: p.aspect,
-              live: p.live_url ?? undefined,
-              caseStudy: p.case_study_url ?? undefined,
-            }))
-          );
-        }
-      });
-  }, []);
 
 
   const filtered = useMemo(
@@ -137,14 +115,22 @@ const Projects = () => {
       {/* MASONRY GRID */}
       <section className="px-6 md:px-12 py-16 md:py-24">
         <div className="max-w-6xl mx-auto">
-          <div key={gridKey} className="columns-1 sm:columns-2 lg:columns-3 gap-6">
-            {filtered.map((p, i) => (
-              <ProjectCard key={p.id} project={p} index={i} />
-            ))}
-            {filter === "All" && <ComingSoonCard />}
-          </div>
+          {loaded === null ? (
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-6" aria-busy="true" aria-label="Loading projects">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="mb-6 break-inside-avoid aspect-[5/4] border border-border/60 bg-[hsl(var(--bgc))] animate-pulse" />
+              ))}
+            </div>
+          ) : (
+            <div key={gridKey} className="columns-1 sm:columns-2 lg:columns-3 gap-6">
+              {filtered.map((p, i) => (
+                <ProjectCard key={p.id} project={p} index={i} />
+              ))}
+              {filter === "All" && <ComingSoonCard />}
+            </div>
+          )}
 
-          {filtered.length === 0 && (
+          {loaded !== null && filtered.length === 0 && (
             <p className="text-center text-txm py-20 font-serif-display italic text-xl">
               No projects in this category yet.
             </p>
