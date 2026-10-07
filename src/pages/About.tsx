@@ -90,7 +90,7 @@ const About = () => {
         </h1>
         <div className="w-[60px] h-px bg-border mx-auto mb-7" />
         <p className="text-[13px] md:text-[14px] tracking-wide text-txm leading-[1.9] max-w-[640px] mx-auto">
-          I am a professional web developer with over <span className="text-gold">6+ years</span> of experience.
+          I'm Ibrahim Kholilullah — a professional web developer with over <span className="text-gold">6+ years</span> of experience.
         </p>
       </section>
 
@@ -107,6 +107,11 @@ const About = () => {
               I help businesses grow online by building modern, fast, and user-friendly websites. I have successfully completed{" "}
               <strong className="text-tx font-normal">14+ projects</strong> and developed{" "}
               <strong className="text-tx font-normal">12+ websites</strong> — each crafted with attention to performance, design, and the result they bring.
+            </p>
+            <p className="text-[13.5px] text-txm leading-[1.9] max-w-[560px] mt-5">
+              My name is written in Bangla as <span lang="bn">ইব্রাহিম খলিলুল্লাহ</span>. In English it is spelled
+              Ibrahim Kholilullah, though many people also write it as Ibrahim Khalilullah — either way, you've found the
+              right person: a web designer and calligraphy artist based in Dhaka, Bangladesh.
             </p>
           </div>
         </div>

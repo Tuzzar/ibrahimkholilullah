@@ -38,6 +38,8 @@ const WHATSAPP_LINK = "https://wa.me/8801758891503";
 const FACEBOOK = "https://www.facebook.com/ibrahimkholilullah76";
 const INSTAGRAM = "https://www.instagram.com/ibrahimkholilullah.official";
 const INSTAGRAM_HANDLE = "@ibrahimkholilullah.official";
+const LINKEDIN = "https://www.linkedin.com/in/ibrahim-kholilullah-5a7a32415/";
+const THREADS = "https://www.threads.com/@ibrahimkholilullah.official";
 
 const useFadeIn = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -663,6 +665,8 @@ const Index = () => {
                 { l: "WhatsApp", v: WHATSAPP_NUM, h: WHATSAPP_LINK, ext: true },
                 { l: "Instagram", v: INSTAGRAM_HANDLE, h: INSTAGRAM, ext: true },
                 { l: "Facebook", v: "Facebook Profile", h: FACEBOOK, ext: true },
+                { l: "LinkedIn", v: "Ibrahim Kholilullah", h: LINKEDIN, ext: true },
+                { l: "Threads", v: INSTAGRAM_HANDLE, h: THREADS, ext: true },
                 { l: "Location", v: "Dhaka, Bangladesh" },
                 { l: "Availability", v: "Open for projects", open: true },
               ].map((c) => (
