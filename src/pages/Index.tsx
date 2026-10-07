@@ -40,6 +40,7 @@ const INSTAGRAM = "https://www.instagram.com/ibrahimkholilullah.official";
 const INSTAGRAM_HANDLE = "@ibrahimkholilullah.official";
 const LINKEDIN = "https://www.linkedin.com/in/ibrahim-kholilullah-5a7a32415/";
 const THREADS = "https://www.threads.com/@ibrahimkholilullah.official";
+const PINTEREST = "https://www.pinterest.com/ibrahimkholilullahofficial/";
 
 const useFadeIn = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -667,6 +668,7 @@ const Index = () => {
                 { l: "Facebook", v: "Facebook Profile", h: FACEBOOK, ext: true },
                 { l: "LinkedIn", v: "Ibrahim Kholilullah", h: LINKEDIN, ext: true },
                 { l: "Threads", v: INSTAGRAM_HANDLE, h: THREADS, ext: true },
+                { l: "Pinterest", v: "@ibrahimkholilullahofficial", h: PINTEREST, ext: true },
                 { l: "Location", v: "Dhaka, Bangladesh" },
                 { l: "Availability", v: "Open for projects", open: true },
               ].map((c) => (
