@@ -1,8 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import Logo from "@/components/Logo";
-import { NavSocialButtons } from "@/components/NavSocialButtons";
 import { openHireModal } from "@/components/HireModal";
+import SiteNav from "@/components/SiteNav";
 
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 
@@ -33,54 +32,7 @@ const About = () => {
         <meta property="og:title" content="About — Ibrahim Kholilullah | Web Designer & Creative" />
         <meta property="og:description" content="Dhaka-based web designer and developer with 6+ years of experience." />
       </Helmet>
-      {/* NAV */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 border-b border-border">
-        <div className="flex items-center justify-between px-6 md:px-12 py-5">
-          <Logo to="/" />
-          <ul className="hidden md:flex gap-10 list-none">
-            <li>
-              <Link to="/" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link to="/about" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-gold">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link to="/services" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
-                Services
-              </Link>
-            </li>
-            <li>
-              <Link to="/projects" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link to="/blog" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
-                Blog
-              </Link>
-            </li>
-            <li>
-              <Link to="/#contact" className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors">
-                Contact
-              </Link>
-            </li>
-          </ul>
-          <div className="hidden md:flex items-center gap-3">
-            <NavSocialButtons />
-            <button
-              type="button"
-              onClick={openHireModal}
-              className="px-5 py-2 border border-border text-[11.5px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
-            >
-              Hire Me
-            </button>
-          </div>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* HERO */}
       <section className="px-6 md:px-12 pt-40 pb-20 md:pb-24 border-b border-border text-center">

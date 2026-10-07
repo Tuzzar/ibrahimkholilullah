@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import Logo from "@/components/Logo";
-import { NavSocialButtons } from "@/components/NavSocialButtons";
 import { openHireModal } from "@/components/HireModal";
+import SiteNav from "@/components/SiteNav";
 
 interface BlogPost {
   id: string;
@@ -57,42 +56,7 @@ const Blog = () => {
         />
       </Helmet>
 
-      {/* NAV */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 border-b border-border">
-        <div className="flex items-center justify-between px-6 md:px-12 py-5">
-          <Logo to="/" />
-          <ul className="hidden md:flex gap-10 list-none">
-            {[
-              { l: "Home", h: "/" },
-              { l: "About", h: "/about" },
-              { l: "Services", h: "/services" },
-              { l: "Projects", h: "/projects" },
-              { l: "Blog", h: "/blog" },
-            ].map((i) => (
-              <li key={i.l}>
-                <Link
-                  to={i.h}
-                  className={`text-[11.5px] tracking-[2.5px] uppercase font-medium transition-colors ${
-                    i.h === "/blog" ? "text-gold" : "text-txm hover:text-gold"
-                  }`}
-                >
-                  {i.l}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="hidden md:flex items-center gap-3">
-            <NavSocialButtons />
-            <button
-              type="button"
-              onClick={openHireModal}
-              className="px-5 py-2 border border-border text-[11.5px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
-            >
-              Hire Me
-            </button>
-          </div>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* HERO */}
       <section className="px-6 md:px-12 pt-40 pb-16 border-b border-border text-center">

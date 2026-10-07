@@ -6,13 +6,12 @@ import { projects as fallbackProjects, type Project } from "@/data/projects";
 import portrait from "@/assets/ibrahim-portrait.jpg";
 import MagneticButton from "@/components/MagneticButton";
 import CountUp from "@/components/CountUp";
-import Logo from "@/components/Logo";
 import Marquee from "@/components/Marquee";
-import { NavSocialButtons } from "@/components/NavSocialButtons";
 import { openHireModal } from "@/components/HireModal";
 import { visibleTestimonials } from "@/data/testimonials";
 import SiteFooter from "@/components/SiteFooter";
 import { caseStudyPathFor } from "@/data/caseStudies";
+import SiteNav from "@/components/SiteNav";
 
 const DEFAULT_POSTS = [
   {
@@ -80,8 +79,6 @@ const Fade = ({ children, className = "" }: { children: React.ReactNode; classNa
 };
 
 const Index = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
   const [featuredProjects, setFeaturedProjects] = useState<Project[]>(fallbackProjects.slice(0, 4));
 
@@ -114,11 +111,6 @@ const Index = () => {
       });
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const services = [
     { n: "01", name: "Web Design & Development", desc: "Pixel-perfect, responsive websites built for impact, speed, and conversion." },
@@ -150,98 +142,7 @@ const Index = () => {
       </Helmet>
       {/* Film grain texture overlay */}
       <div className="film-grain" aria-hidden />
-      {/* NAV */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/90 transition-colors ${
-          scrolled ? "border-b border-border" : "border-b border-transparent"
-        }`}
-      >
-        <div className="flex items-center justify-between px-6 md:px-12 py-5">
-          <Logo to="/" />
-          <ul className="hidden md:flex gap-10 list-none">
-            {[
-              { l: "About", h: "#about" },
-              { l: "Services", h: "/services" },
-              { l: "Projects", h: "/projects" },
-              { l: "Blog", h: "/blog" },
-              { l: "Contact", h: "#contact" },
-            ].map((i) => (
-              <li key={i.l}>
-                <a
-                  href={i.h}
-                  className="text-[11.5px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
-                >
-                  {i.l}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="hidden md:flex items-center gap-3">
-            <NavSocialButtons />
-            <MagneticButton
-              onClick={openHireModal}
-              className="px-5 py-2 border border-border text-[11.5px] tracking-[2px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all cursor-pointer"
-            >
-              Hire Me
-            </MagneticButton>
-          </div>
-          {/* Mobile menu toggle */}
-          <button
-            type="button"
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-            className="md:hidden flex flex-col justify-center items-center gap-[5px] w-9 h-9 -mr-2"
-          >
-            <span
-              className={`block w-5 h-px bg-tx transition-transform ${menuOpen ? "translate-y-[3px] rotate-45" : ""}`}
-            />
-            <span
-              className={`block w-5 h-px bg-tx transition-transform ${menuOpen ? "-translate-y-[3px] -rotate-45" : ""}`}
-            />
-          </button>
-        </div>
-        {/* Mobile menu */}
-        <div
-          className={`md:hidden overflow-hidden transition-[max-height] duration-300 border-t border-border ${
-            menuOpen ? "max-h-96" : "max-h-0 border-transparent"
-          }`}
-        >
-          <ul className="flex flex-col list-none px-6 py-4">
-            {[
-              { l: "About", h: "#about" },
-              { l: "Services", h: "/services" },
-              { l: "Projects", h: "/projects" },
-              { l: "Blog", h: "/blog" },
-              { l: "Contact", h: "#contact" },
-            ].map((i) => (
-              <li key={i.l}>
-                <a
-                  href={i.h}
-                  onClick={() => setMenuOpen(false)}
-                  className="block py-3 text-[11px] tracking-[2.5px] uppercase font-medium text-txm hover:text-gold transition-colors"
-                >
-                  {i.l}
-                </a>
-              </li>
-            ))}
-
-            <li className="pt-2 flex items-center justify-between border-t border-border/50">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  openHireModal();
-                }}
-                className="py-3 text-[11px] tracking-[2.5px] uppercase font-semibold text-gold cursor-pointer"
-              >
-                Hire Me →
-              </button>
-              <NavSocialButtons />
-            </li>
-          </ul>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* HERO */}
       <section
