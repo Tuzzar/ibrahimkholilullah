@@ -89,7 +89,7 @@ const About = () => {
               <p className="font-serif-display text-[11.5px] tracking-[2px] text-txf mb-3">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <p className="font-serif-display text-lg font-light text-gold">{s}</p>
+              <p className="font-serif-display text-lg font-medium text-gold">{s}</p>
             </div>
           ))}
         </div>
@@ -137,7 +137,7 @@ const About = () => {
 
       {/* FOOTER */}
       <footer className="px-6 md:px-12 py-7 flex flex-col md:flex-row gap-2 justify-between items-center text-center">
-        <span className="font-serif-display text-base font-light text-txf">
+        <span className="font-serif-display text-base font-medium text-txf">
           Ibrahim Kholilullah &nbsp;·&nbsp; Studio
         </span>
         <span className="text-[11.5px] tracking-[2px] uppercase text-txf">

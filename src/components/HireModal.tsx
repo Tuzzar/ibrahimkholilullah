@@ -211,7 +211,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                 <span className="text-[11.5px] tracking-[3px] uppercase text-gold font-medium">
                   Inquiry Received
                 </span>
-                <h3 className="font-serif-display text-2xl font-light text-tx mt-1">
+                <h3 className="font-serif-display text-2xl font-medium text-tx mt-1">
                   Thank You, {name || "Friend"}!
                 </h3>
                 <p className="text-[13px] text-txm leading-relaxed mt-2 max-w-xs mx-auto">

@@ -290,7 +290,7 @@ const Index = () => {
                     href={c.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-serif-display text-xl md:text-2xl font-light text-txm hover:text-gold transition-colors"
+                    className="font-serif-display text-xl md:text-2xl font-medium text-txm hover:text-gold transition-colors"
                   >
                     {c.title}
                   </a>
@@ -480,7 +480,7 @@ const Index = () => {
                 className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"
               >
                 <p className="font-serif-display text-[11.5px] tracking-[2px] text-txf mb-4">{s.n}</p>
-                <h3 className="font-serif-display text-lg font-light text-gold mb-2">{s.name}</h3>
+                <h3 className="font-serif-display text-lg font-medium text-gold mb-2">{s.name}</h3>
                 <p className="text-[13px] text-txm leading-[1.8]">{s.desc}</p>
               </div>
             ))}
@@ -530,7 +530,7 @@ const Index = () => {
               {visibleTestimonials.map((t) => (
                 <figure key={t.name} className="relative flex flex-col bg-background p-8 md:p-10">
                   <span aria-hidden className="font-serif-display text-6xl leading-none text-gold/60 mb-4">“</span>
-                  <blockquote className="font-serif-display text-lg md:text-xl font-light text-tx leading-[1.5] flex-1">
+                  <blockquote className="font-serif-display text-xl md:text-[1.35rem] font-medium text-tx leading-[1.55] flex-1">
                     {t.quote}
                   </blockquote>
                   <figcaption className="mt-8 pt-6 border-t border-border">
@@ -594,7 +594,7 @@ const Index = () => {
         </div>
         <Fade>
           <p
-            className="font-serif-display font-light italic text-tx leading-[1.45] max-w-[680px] mx-auto mb-6 relative z-10"
+            className="font-serif-display font-medium italic text-tx leading-[1.45] max-w-[680px] mx-auto mb-6 relative z-10"
             style={{ fontSize: "clamp(1.5rem, 3.2vw, 2.4rem)" }}
           >
             Design is not just what it looks like.<br />
@@ -636,7 +636,7 @@ const Index = () => {
                     ? new Date(post.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
                     : "Article"}
                 </p>
-                <h3 className="font-serif-display text-xl font-light text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">
+                <h3 className="font-serif-display text-xl font-medium text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">
                   {post.title}
                 </h3>
                 <p className="text-[12px] text-txm leading-[1.8] flex-1 line-clamp-3">

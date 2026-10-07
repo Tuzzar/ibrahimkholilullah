@@ -103,7 +103,7 @@ const CaseStudy = () => {
         ].map((b) => (
           <div key={b.label} className="grid md:grid-cols-[190px_1fr] gap-4 md:gap-16">
             <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">{b.label}</h2>
-            <p className="font-serif-display font-light text-tx leading-[1.5] max-w-3xl" style={{ fontSize: "clamp(1.25rem, 2.2vw, 1.7rem)" }}>
+            <p className="font-serif-display font-medium text-tx leading-[1.5] max-w-3xl" style={{ fontSize: "clamp(1.25rem, 2.2vw, 1.7rem)" }}>
               {b.body}
             </p>
           </div>

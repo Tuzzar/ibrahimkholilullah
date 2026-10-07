@@ -217,7 +217,7 @@ const Services = () => {
               {faqs.map((f) => (
                 <details key={f.q} className="group border-b border-border py-6">
                   <summary className="flex justify-between items-center gap-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                    <span className="font-serif-display text-xl md:text-2xl font-light text-tx group-open:text-gold transition-colors">
+                    <span className="font-serif-display text-xl md:text-2xl font-medium text-tx group-open:text-gold transition-colors">
                       {f.q}
                     </span>
                     <span className="text-gold text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden>

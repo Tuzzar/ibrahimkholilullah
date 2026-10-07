@@ -62,7 +62,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
 
           {/* Info — always visible at bottom */}
           <div className="absolute left-0 right-0 bottom-0 p-5 md:p-6">
-            <h3 className="font-serif-display text-2xl md:text-[26px] font-light text-tx leading-tight transition-transform duration-500 group-hover:-translate-y-1">
+            <h3 className="font-serif-display text-2xl md:text-[26px] font-medium text-tx leading-tight transition-transform duration-500 group-hover:-translate-y-1">
               {project.title}
             </h3>
 

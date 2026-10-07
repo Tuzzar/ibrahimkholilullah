@@ -106,7 +106,7 @@ const Blog = () => {
                 <p className="text-[10.5px] tracking-[2.5px] uppercase text-txf mb-3">
                   {fmtDate(post.published_at)}
                 </p>
-                <h2 className="font-serif-display text-xl font-light text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">
+                <h2 className="font-serif-display text-xl font-medium text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">
                   {post.title}
                 </h2>
                 <p className="text-[12px] text-txm leading-[1.9] flex-1">
@@ -123,7 +123,7 @@ const Blog = () => {
 
       {/* FOOTER */}
       <footer className="px-6 md:px-12 py-7 flex flex-col md:flex-row gap-2 justify-between items-center border-t border-border text-center">
-        <span className="font-serif-display text-base font-light text-txf">
+        <span className="font-serif-display text-base font-medium text-txf">
           Ibrahim Kholilullah &nbsp;·&nbsp; Studio
         </span>
         <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
