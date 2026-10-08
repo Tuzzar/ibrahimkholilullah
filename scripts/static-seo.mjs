@@ -156,7 +156,7 @@ function renderPage(template, page, navLinks) {
   const links = navLinks
     .map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`)
     .join("");
-  const body = `<main><h1>${esc(page.heading)}</h1><p>${esc(page.description)}</p><nav><ul>${links}</ul></nav></main>`;
+  const body = `<main class="seo-fallback"><h1>${esc(page.heading)}</h1><p>${esc(page.description)}</p><nav><ul>${links}</ul></nav></main>`;
 
   return html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${body}</div>`);
 }

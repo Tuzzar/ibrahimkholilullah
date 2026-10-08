@@ -10,12 +10,12 @@ export type BlogUpdate =
 
 const enAuthorCta = `
 <div class="callout">
-<p><strong>Have a project in mind?</strong> I build custom websites, web apps, admin dashboards and e-commerce systems for businesses in Bangladesh and abroad. <a href="/services">See what I build</a> or <a href="/#contact">get in touch</a>.</p>
+<p><strong>Have a project in mind?</strong> I build custom websites, web apps, admin dashboards and e-commerce systems for businesses in Bangladesh and abroad. <a href="/services">See what I build</a> or <a href="https://wa.me/8801758891503" target="_blank" rel="noopener noreferrer">message me on WhatsApp</a>.</p>
 </div>`;
 
 const bnAuthorCta = `
 <div class="callout">
-<p><strong>নতুন প্রজেক্ট নিয়ে ভাবছেন?</strong> কাস্টম ওয়েবসাইট, ওয়েব অ্যাপ, অ্যাডমিন ড্যাশবোর্ড বা ই-কমার্স সিস্টেম — <a href="/services">আমার সার্ভিসগুলো দেখুন</a> অথবা <a href="/#contact">সরাসরি যোগাযোগ করুন</a>।</p>
+<p><strong>নতুন প্রজেক্ট নিয়ে ভাবছেন?</strong> কাস্টম ওয়েবসাইট, ওয়েব অ্যাপ, অ্যাডমিন ড্যাশবোর্ড বা ই-কমার্স সিস্টেম — <a href="/services">আমার সার্ভিসগুলো দেখুন</a> অথবা <a href="https://wa.me/8801758891503" target="_blank" rel="noopener noreferrer">সরাসরি WhatsApp-এ মেসেজ দিন</a>।</p>
 </div>`;
 
 export const blogUpdates: BlogUpdate[] = [

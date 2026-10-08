@@ -64,14 +64,7 @@ const SiteFooter = () => (
         </ul>
       </div>
     </div>
-    <p
-      aria-hidden
-      className="font-serif-display font-light text-tx/[0.06] leading-none whitespace-nowrap mt-16 select-none text-center"
-      style={{ fontSize: "clamp(3rem, 12.5vw, 13rem)" }}
-    >
-      Kholilullah
-    </p>
-    <div className="mt-6 pt-6 border-t border-border flex flex-col md:flex-row gap-2 justify-between items-center text-center">
+    <div className="mt-16 pt-6 border-t border-border flex flex-col md:flex-row gap-2 justify-between items-center text-center">
       <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
         © {new Date().getFullYear()} Ibrahim Kholilullah
       </span>

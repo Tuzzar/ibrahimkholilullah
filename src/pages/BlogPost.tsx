@@ -158,10 +158,12 @@ const BlogPost = () => {
               web apps, admin dashboards and e-commerce systems with React, Next.js and Node.js.
             </p>
             <a
-              href="mailto:ibrahimkholilullah321@gmail.com"
+              href="https://wa.me/8801758891503?text=Hi%20Ibrahim%2C%20I%20read%20your%20blog%20and%20would%20like%20to%20talk%20about%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block mt-3 text-[11.5px] tracking-[2px] uppercase text-gold hover:opacity-70 transition-opacity"
             >
-              Get in touch →
+              Chat on WhatsApp →
             </a>
           </div>
         </div>
