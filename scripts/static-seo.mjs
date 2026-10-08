@@ -65,9 +65,9 @@ const STATIC_PAGES = [
     route: "/services",
     title: "Services — Ibrahim Kholilullah | Web Design & Development, Dhaka",
     description:
-      "Websites, e-commerce stores, landing pages, branding and Meta Ads by Ibrahim Kholilullah — web designer & developer in Dhaka, Bangladesh.",
+      "Custom websites, web apps, admin dashboards, e-commerce systems and server-side tracking by Ibrahim Kholilullah — web developer & UI/UX designer in Dhaka.",
     ogTitle: "Services — Ibrahim Kholilullah",
-    ogDescription: "Websites, e-commerce stores, landing pages, branding and Meta Ads for growing businesses.",
+    ogDescription: "Custom websites, web apps, admin dashboards and e-commerce systems for growing businesses.",
     heading: "Web Design & Development Services by Ibrahim Kholilullah",
     freq: "monthly",
     pri: "0.9",

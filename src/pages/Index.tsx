@@ -104,12 +104,12 @@ const Index = () => {
 
 
   const services = [
-    { n: "01", name: "Web Design & Development", desc: "Pixel-perfect, responsive websites built for impact, speed, and conversion." },
-    { n: "02", name: "E-Commerce Stores", desc: "Online stores that load fast, look premium, and make checkout effortless for your customers." },
-    { n: "03", name: "Graphics Design", desc: "Brand identity, social media visuals, and storytelling design that speaks before words." },
-    { n: "04", name: "Photography & Video", desc: "Product, portrait, and content photography. Visual storytelling that converts." },
-    { n: "05", name: "Meta Ads & Marketing", desc: "Targeted Facebook & Instagram ad campaigns — structured to convert and scale your business." },
-    { n: "06", name: "New Business Support", desc: "E-commerce setup, brand launch, and full support for businesses starting fresh." },
+    { n: "01", name: "Custom Web Development", desc: "Websites and web apps coded from scratch with React, Next.js, Vite and Node.js — no page builders, no templates." },
+    { n: "02", name: "UI/UX Design", desc: "Interfaces designed around your customers — clear, fast to use and unmistakably your brand." },
+    { n: "03", name: "E-Commerce & Order Systems", desc: "Custom online stores with smart order management, vendor management and checkout built for Bangladesh." },
+    { n: "04", name: "Advanced Admin Dashboards", desc: "Your own control panel to manage products, orders, content, users and reports — without touching code." },
+    { n: "05", name: "Server-side Tracking", desc: "Meta Conversions API and server-side analytics that keep tracking accurate when browsers block pixels." },
+    { n: "06", name: "Meta Ads & Growth", desc: "Facebook and Instagram campaigns powered by clean tracking data — built to convert and scale." },
   ];
 
   const process = [
@@ -119,7 +119,7 @@ const Index = () => {
     { n: "04", t: "Grow", d: "Ongoing support — ads, content, and strategy to keep momentum going." },
   ];
 
-  const tags = ["Web Design", "Web Development", "Meta Ads", "Photography", "E-Commerce", "Branding", "Video Content"];
+  const tags = ["React", "Next.js", "Node.js", "UI/UX Design", "Admin Dashboards", "E-Commerce", "Server-side Tracking", "Meta Ads"];
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
@@ -325,8 +325,8 @@ const Index = () => {
           "Brand Identity",
           "Meta Ads",
           "Photography",
-          "WordPress",
-          "Elementor Pro",
+          "Next.js",
+          "UI/UX Design",
           "Landing Pages",
         ]}
       />
@@ -438,7 +438,7 @@ const Index = () => {
                 Have a unique vision? <span className="italic text-gold">Let's bring it to life.</span>
               </p>
               <p className="text-[11px] tracking-[1.5px] uppercase text-txf mt-1">
-                WordPress · Elementor Pro · E-Commerce · Custom Web Development
+                React · Next.js · Node.js · Custom Dashboards · E-Commerce Systems
               </p>
             </div>
             <Link

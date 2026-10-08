@@ -8,44 +8,44 @@ import { caseStudies } from "@/data/caseStudies";
 const services = [
   {
     n: "01",
-    name: "Business Websites",
-    desc: "A fast, modern website that explains what you do, builds trust and turns visitors into enquiries.",
-    includes: ["Custom design for your brand", "Mobile-first, fast loading", "Contact & WhatsApp enquiry flow", "Basic on-page SEO"],
-    ideal: "Service businesses, institutes, studios, personal brands",
+    name: "Custom Websites & Web Apps",
+    desc: "Coded from scratch with React, Next.js, Vite and Node.js — fast, secure and built exactly around how your business works.",
+    includes: ["No page builders or bloated templates", "Lightning-fast, mobile-first", "Your own database (Postgres / Supabase)", "Technical SEO built in"],
+    ideal: "Businesses that have outgrown templates",
   },
   {
     n: "02",
-    name: "E-Commerce Stores",
-    desc: "Online stores that look premium and make ordering effortless — built for customers who shop on their phones.",
-    includes: ["Product catalogue & categories", "Cart and checkout flow", "Order management", "Payment & delivery setup guidance"],
-    ideal: "Product brands, food & lifestyle shops, gift stores",
+    name: "UI/UX Design",
+    desc: "Interfaces designed around your customers — clear user flows, polished visuals and a design system your product can grow with.",
+    includes: ["User flows & wireframes", "High-fidelity UI design", "Design system & components", "Mobile & desktop layouts"],
+    ideal: "New products, redesigns, brand-led websites",
   },
   {
     n: "03",
-    name: "Landing Pages",
-    desc: "Focused, single-goal pages for campaigns and launches — designed to convert ad traffic into leads or sales.",
-    includes: ["Conversion-focused layout", "Fast build turnaround", "Lead form or order form", "Ready for Meta Ads tracking"],
-    ideal: "Product launches, ad campaigns, events, courses",
+    name: "E-Commerce & Order Systems",
+    desc: "Custom online stores with smart order management and vendor management — built for how customers buy in Bangladesh.",
+    includes: ["Product catalogue & variants", "Smart order management", "Vendor / supplier management", "Checkout, delivery & payment flows"],
+    ideal: "Product brands, multi-vendor shops, growing stores",
   },
   {
     n: "04",
-    name: "Portfolio Websites",
-    desc: "A personal site that presents your work the way you want to be seen — creative, clear and memorable.",
-    includes: ["Work & project galleries", "Video and image showcases", "About and contact pages", "Personal-brand SEO"],
-    ideal: "Creators, freelancers, artists, professionals",
+    name: "Advanced Admin Dashboards",
+    desc: "Your own control panel to run the business — manage products, orders, content, customers, team roles and reports.",
+    includes: ["Role-based team access", "Orders, products & content", "Reports & analytics", "Fully custom to your workflow"],
+    ideal: "Teams that need control without touching code",
   },
   {
     n: "05",
-    name: "Branding & Graphics",
-    desc: "Logo, colours, typography and social visuals that give your business one consistent, recognisable look.",
-    includes: ["Logo & brand identity", "Social media templates", "Marketing visuals", "Brand guideline basics"],
-    ideal: "New businesses and brands refreshing their look",
+    name: "Server-side Tracking",
+    desc: "Meta Conversions API and server-side analytics so your ads keep getting accurate data even when browsers block pixels.",
+    includes: ["Meta Conversions API (CAPI)", "Server-side event tracking", "Purchase & lead events", "Cleaner data for ad optimisation"],
+    ideal: "Stores and brands running paid ads",
   },
   {
     n: "06",
     name: "Meta Ads & Growth",
-    desc: "Facebook and Instagram campaigns structured to reach the right people and turn your website into a sales channel.",
-    includes: ["Campaign setup & targeting", "Ad creatives", "Pixel & conversion tracking", "Ongoing optimisation"],
+    desc: "Facebook and Instagram campaigns built on top of clean tracking data — structured to reach the right people and convert.",
+    includes: ["Campaign setup & targeting", "Ad creatives", "Conversion tracking", "Ongoing optimisation"],
     ideal: "Businesses ready to scale with paid traffic",
   },
 ];
@@ -102,14 +102,14 @@ const Services = () => {
         <title>Services — Ibrahim Kholilullah | Web Design & Development, Dhaka</title>
         <meta
           name="description"
-          content="Websites, e-commerce stores, landing pages, branding and Meta Ads by Ibrahim Kholilullah — web designer & developer in Dhaka, Bangladesh."
+          content="Custom websites, web apps, admin dashboards, e-commerce systems and server-side tracking by Ibrahim Kholilullah — web developer & UI/UX designer in Dhaka."
         />
         <link rel="canonical" href="https://ibrahimkholilullah.com/services" />
         <meta property="og:url" content="https://ibrahimkholilullah.com/services" />
         <meta property="og:title" content="Services — Ibrahim Kholilullah" />
         <meta
           property="og:description"
-          content="Websites, e-commerce stores, landing pages, branding and Meta Ads for growing businesses."
+          content="Custom websites, web apps, admin dashboards and e-commerce systems for growing businesses."
         />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
@@ -126,7 +126,7 @@ const Services = () => {
         </h1>
         <div className="w-[60px] h-px bg-border mx-auto mb-7" />
         <p className="text-[14px] md:text-[15px] text-txm leading-[1.9] max-w-[620px] mx-auto">
-          From your first website to a full online store and the ads that bring customers to it — one person, end to end.
+          Custom-coded websites, web apps, admin dashboards and e-commerce systems — designed, built and tracked end to end by one person.
         </p>
       </section>
 

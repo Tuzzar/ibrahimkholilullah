@@ -84,7 +84,7 @@ const SiteNav = () => {
 
   // Sliding highlight that follows the hovered link and rests on the active one.
   const listRef = useRef<HTMLUListElement>(null);
-  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [pill, setPill] = useState<{ left: number; width: number; visible: boolean }>({ left: 0, width: 0, visible: false });
   const activeIdx = LINKS.findIndex((l) => isActive(l.h));
@@ -141,9 +141,8 @@ const SiteNav = () => {
               style={{ left: pill.left, width: pill.width }}
             />
             {LINKS.map((i, idx) => (
-              <li key={i.l} className="relative">
+              <li key={i.l} ref={(el) => (itemRefs.current[idx] = el)}>
                 <Link
-                  ref={(el) => (itemRefs.current[idx] = el)}
                   to={i.h}
                   onMouseEnter={() => setHoverIdx(idx)}
                   aria-current={isActive(i.h) ? "page" : undefined}

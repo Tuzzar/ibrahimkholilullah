@@ -30,7 +30,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     eyebrow: "Dhaka, Bangladesh · Personal Studio",
     firstName: "Ibrahim",
     lastName: "Kholilullah",
-    roles: "Web Designer  ·  Developer  ·  Photographer\nGraphics Designer  ·  Meta Ads  ·  E-Commerce",
+    roles: "Custom Web Developer  ·  UI/UX Designer\nNext.js  ·  React  ·  Node.js  ·  Meta Ads",
   },
   stats: [
     { value: 14, suffix: "+", label: "Completed Projects" },
@@ -41,8 +41,8 @@ export const DEFAULT_CONTENT: SiteContent = {
   about: {
     heading: "Not an agency —",
     headingAccent: "but works like one.",
-    p1: "I'm Ibrahim Kholilullah, a multi-disciplinary creative based in Dhaka. With over 6 years of hands-on experience, I work at the intersection of design, art, and digital marketing — helping brands look better, communicate clearly, and grow faster.",
-    p2: "I work solo but deliver like a team. Whether you need a website, an online store, an ad campaign, or a completely new brand identity — I handle it end to end, with the care and detail that only a passionate individual brings.",
+    p1: "I'm Ibrahim Kholilullah, a custom web developer and UI/UX designer based in Dhaka. For over 6 years I've been building websites, web apps and e-commerce systems from scratch — with React, Next.js, Vite and Node.js, their own databases, server-side tracking and admin dashboards made for the people who run the business.",
+    p2: "I work solo but deliver like a team — design, code, database, tracking and launch, end to end. No page builders, no bloated templates: just fast, custom software with the care and detail that only a passionate individual brings.",
   },
   contact: {
     items: [

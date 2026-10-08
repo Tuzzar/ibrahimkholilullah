@@ -6,12 +6,12 @@ import SiteNav from "@/components/SiteNav";
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 
 const skills = [
-  "WordPress Development",
-  "Elementor Pro",
-  "Website Design",
-  "Landing Page Design",
-  "SEO Optimization",
-  "Facebook Ads",
+  "React & Next.js Development",
+  "UI/UX Design",
+  "Custom Admin Dashboards",
+  "E-commerce & Order Systems",
+  "Server-side Tracking",
+  "SEO & Meta Ads",
 ];
 
 const reasons = [

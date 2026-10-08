@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { PlusCircle, Pencil, Trash2, Eye, EyeOff, X, Save, Upload } from "lucide-react";
 import { PageHeader, btn } from "@/components/admin/ui";
+import BlogUpdatesPanel from "@/components/admin/BlogUpdatesPanel";
 
 interface Post {
   id: string;
@@ -137,6 +138,8 @@ const AdminBlog = () => {
           </button>
         }
       />
+
+      <BlogUpdatesPanel posts={posts} onApplied={load} />
 
       {/* POST LIST */}
       <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] overflow-hidden divide-y divide-white/[0.06]">

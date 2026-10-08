@@ -4,6 +4,7 @@ import { Link, useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { openHireModal } from "@/components/HireModal";
 import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
 
 interface BlogPost {
   id: string;
@@ -130,14 +131,14 @@ const BlogPost = () => {
           <img
             src={post.cover_image}
             alt={post.title}
-            className="w-full aspect-video object-cover"
+            className="w-full aspect-video object-cover rounded-2xl border border-border"
           />
         </div>
       )}
 
       {/* CONTENT */}
       <article
-        className="px-6 md:px-12 py-10 max-w-4xl mx-auto prose prose-invert prose-headings:font-serif-display prose-headings:font-light prose-headings:text-tx prose-p:text-txm prose-p:leading-[1.9] prose-li:text-txm prose-a:text-gold prose-strong:text-tx prose-strong:font-normal max-w-none"
+        className="article-body px-6 md:px-12 py-12 md:py-16 max-w-[760px] mx-auto"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
 
@@ -153,8 +154,8 @@ const BlogPost = () => {
             <p className="text-[11.5px] tracking-[2px] uppercase text-txf mb-1">Written by</p>
             <p className="font-serif-display text-lg text-tx mb-1">Ibrahim Kholilullah</p>
             <p className="text-[12px] text-txm leading-[1.8]">
-              Web designer and developer based in Dhaka, Bangladesh.
-              Available for web design, Meta Ads, and creative projects.
+              Custom web developer and UI/UX designer in Dhaka, Bangladesh — building fast websites,
+              web apps, admin dashboards and e-commerce systems with React, Next.js and Node.js.
             </p>
             <a
               href="mailto:ibrahimkholilullah321@gmail.com"
@@ -165,16 +166,7 @@ const BlogPost = () => {
           </div>
         </div>
       </section>
-
-      {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-7 flex flex-col md:flex-row gap-2 justify-between items-center border-t border-border text-center">
-        <span className="font-serif-display text-base font-medium text-txf">
-          Ibrahim Kholilullah &nbsp;·&nbsp; Studio
-        </span>
-        <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
-          Dhaka &nbsp;·&nbsp; Bangladesh &nbsp;·&nbsp; {new Date().getFullYear()}
-        </span>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };
