@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { openHireModal } from "@/components/HireModal";
 import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
 
 interface BlogPost {
   id: string;
@@ -121,15 +122,7 @@ const Blog = () => {
         )}
       </section>
 
-      {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-7 flex flex-col md:flex-row gap-2 justify-between items-center border-t border-border text-center">
-        <span className="font-serif-display text-base font-medium text-txf">
-          Ibrahim Kholilullah &nbsp;·&nbsp; Studio
-        </span>
-        <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
-          Dhaka &nbsp;·&nbsp; Bangladesh &nbsp;·&nbsp; {new Date().getFullYear()}
-        </span>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

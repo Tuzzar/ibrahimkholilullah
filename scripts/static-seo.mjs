@@ -39,10 +39,10 @@ const STATIC_PAGES = [
   },
   {
     route: "/about",
-    title: "About — Ibrahim Kholilullah | Web Designer & Creative, Dhaka",
+    title: "About — Ibrahim Kholilullah | Web Developer & UI/UX Designer, Dhaka",
     description:
       "Learn about Ibrahim Kholilullah, a Dhaka-based web designer and developer with 6+ years of experience building websites for growing businesses.",
-    ogTitle: "About — Ibrahim Kholilullah | Web Designer & Creative",
+    ogTitle: "About — Ibrahim Kholilullah | Web Developer & UI/UX Designer",
     ogDescription:
       "Dhaka-based web designer and developer with 6+ years of experience.",
     heading: "About Ibrahim Kholilullah",

@@ -5,6 +5,7 @@ import { ComingSoonCard, ProjectCard } from "@/components/ProjectCard";
 import { usePublishedProjects } from "@/lib/projects";
 import { openHireModal } from "@/components/HireModal";
 import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
 
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 
@@ -158,10 +159,7 @@ const Projects = () => {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-border px-6 md:px-12 py-8 text-center text-[11.5px] tracking-[2px] uppercase text-txf">
-        © 2026 Ibrahim Kholilullah — Personal Studio
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

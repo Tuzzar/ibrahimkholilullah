@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { openHireModal } from "@/components/HireModal";
 import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
 
 const EMAIL = "ibrahimkholilullah321@gmail.com";
 
@@ -25,11 +26,11 @@ const About = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
-        <title>About — Ibrahim Kholilullah | Web Designer & Creative, Dhaka</title>
+        <title>About — Ibrahim Kholilullah | Web Developer & UI/UX Designer, Dhaka</title>
         <meta name="description" content="Learn about Ibrahim Kholilullah, a Dhaka-based web designer and developer with 6+ years of experience building websites for growing businesses." />
         <link rel="canonical" href="https://ibrahimkholilullah.com/about" />
         <meta property="og:url" content="https://ibrahimkholilullah.com/about" />
-        <meta property="og:title" content="About — Ibrahim Kholilullah | Web Designer & Creative" />
+        <meta property="og:title" content="About — Ibrahim Kholilullah | Web Developer & UI/UX Designer" />
         <meta property="og:description" content="Dhaka-based web designer and developer with 6+ years of experience." />
       </Helmet>
       <SiteNav />
@@ -135,15 +136,7 @@ const About = () => {
         </button>
       </section>
 
-      {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-7 flex flex-col md:flex-row gap-2 justify-between items-center text-center">
-        <span className="font-serif-display text-base font-medium text-txf">
-          Ibrahim Kholilullah &nbsp;·&nbsp; Studio
-        </span>
-        <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
-          Dhaka &nbsp;·&nbsp; Bangladesh &nbsp;·&nbsp; {new Date().getFullYear()}
-        </span>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };
