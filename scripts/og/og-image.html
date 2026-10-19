@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; background: #0f0f0f; color: #f5f1ea; font-family: Inter, sans-serif; overflow: hidden; position: relative; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(55% 70% at 85% 10%, rgba(240,197,95,.14), transparent 60%), radial-gradient(40% 50% at 0% 100%, rgba(240,197,95,.06), transparent 60%); }
+  .portrait { position: absolute; left: 0; top: 0; width: 520px; height: 630px; object-fit: cover; object-position: center 30%;
+    filter: grayscale(1) brightness(1.25) contrast(1.08);
+    -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 98%), linear-gradient(to top, transparent 0%, #000 30%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .arabic { position: absolute; right: 60px; top: 40px; font-family: 'Cormorant Garamond', serif; font-size: 190px; line-height: 1; color: rgba(240,197,95,.07); direction: rtl; }
+  .content { position: absolute; left: 470px; right: 70px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 15px; letter-spacing: 5px; text-transform: uppercase; color: #f0c55f; }
+  .eyebrow span { width: 36px; height: 1px; background: #f0c55f; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 104px; line-height: .92; margin-top: 26px; letter-spacing: -1px; }
+  h1 em { color: #f0c55f; font-weight: 500; }
+  .roles { margin-top: 30px; font-size: 21px; color: #d9d3c9; line-height: 1.5; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .tags span { border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 9px 18px; font-size: 15px; color: #e8e2d8; }
+  .footer { position: absolute; left: 470px; right: 70px; bottom: 44px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #a8a196; }
+  .footer b { color: #f5f1ea; font-weight: 500; letter-spacing: 1px; text-transform: none; font-size: 20px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #3fbf7f; margin-right: 10px; vertical-align: middle; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <img class="portrait" src="../../src/assets/ibrahim-portrait.jpg" alt="">
+  <div class="arabic">إبراهيم</div>
+  <div class="content">
+    <p class="eyebrow"><span></span>Dhaka · Bangladesh</p>
+    <h1>Ibrahim<br><em>Kholilullah</em></h1>
+    <p class="roles">Custom Web Developer &amp; UI/UX Designer</p>
+    <div class="tags"><span>Next.js</span><span>React</span><span>Node.js</span><span>Admin Dashboards</span><span>E-commerce</span></div>
+  </div>
+  <div class="footer"><b>ibrahimkholilullah.com</b><span><i class="dot"></i>Open for projects</span></div>
+</body>
+</html>

@@ -26,11 +26,11 @@ const About = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
-        <title>About — Ibrahim Kholilullah | Web Developer & UI/UX Designer, Dhaka</title>
+        <title>About Ibrahim Kholilullah — Web Developer in Dhaka</title>
         <meta name="description" content="Learn about Ibrahim Kholilullah, a Dhaka-based web designer and developer with 6+ years of experience building websites for growing businesses." />
         <link rel="canonical" href="https://ibrahimkholilullah.com/about" />
         <meta property="og:url" content="https://ibrahimkholilullah.com/about" />
-        <meta property="og:title" content="About — Ibrahim Kholilullah | Web Developer & UI/UX Designer" />
+        <meta property="og:title" content="About Ibrahim Kholilullah — Web Developer & UI/UX Designer" />
         <meta property="og:description" content="Dhaka-based web designer and developer with 6+ years of experience." />
       </Helmet>
       <SiteNav />

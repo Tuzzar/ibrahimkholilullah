@@ -43,7 +43,7 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
-        <title>Blog — Ibrahim Kholilullah | Web Design & Creative Tips</title>
+        <title>Blog — Web Development Insights | Ibrahim Kholilullah</title>
         <meta
           name="description"
           content="Articles by Ibrahim Kholilullah on web design, development, Meta Ads, and growing a business online — from Dhaka, Bangladesh."

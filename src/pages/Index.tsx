@@ -15,13 +15,13 @@ import SiteNav from "@/components/SiteNav";
 
 const DEFAULT_POSTS = [
   {
-    title: "Ibrahim Kholilullah: The Web Designer Dhaka Businesses Trust",
+    title: "Ibrahim Kholilullah: Custom Web Developer & UI/UX Designer in Dhaka",
     slug: "ibrahim-kholilullah-web-designer-dhaka",
-    excerpt: "Meet Ibrahim Kholilullah — a multi-disciplinary creative from Dhaka who has built 18+ websites for businesses across Bangladesh and beyond.",
+    excerpt: "Meet Ibrahim Kholilullah — a Dhaka-based developer who designs and codes websites, web apps, admin dashboards and e-commerce systems from scratch.",
     published_at: "2026-09-18T17:00:00.000Z",
   },
   {
-    title: "ইব্রাহিম খলিলুল্লাহ — ঢাকার সেরা ওয়েব ডিজাইনার",
+    title: "ইব্রাহিম খলিলুল্লাহ — ঢাকার কাস্টম ওয়েব ডেভেলপার ও UI/UX ডিজাইনার",
     slug: "ibrahim-kholilullah-dhaka-web-designer-bangla",
     excerpt: "ইব্রাহিম খলিলুল্লাহ একজন পেশাদার ওয়েব ডিজাইনার যিনি ঢাকা থেকে বাংলাদেশের শত শত ব্যবসাপ্রতিষ্ঠানকে অনলাইনে সাফল্য পেতে সাহায্য করছেন।",
     published_at: "2026-09-18T17:00:00.000Z",
@@ -124,12 +124,12 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
-        <title>Ibrahim Kholilullah — Web Designer & Developer in Dhaka</title>
-        <meta name="description" content="Ibrahim Kholilullah — web designer & developer in Dhaka, Bangladesh. Fast, modern websites, e-commerce stores, branding and Meta Ads for growing businesses." />
+        <title>Ibrahim Kholilullah — Web Developer & UI/UX Designer, Dhaka</title>
+        <meta name="description" content="Ibrahim Kholilullah (Khalilullah) — custom web developer & UI/UX designer in Dhaka. Websites, web apps, admin dashboards and e-commerce built with React & Next.js." />
         <link rel="canonical" href="https://ibrahimkholilullah.com/" />
         <meta property="og:url" content="https://ibrahimkholilullah.com/" />
-        <meta property="og:title" content="Ibrahim Kholilullah — Web Designer & Developer" />
-        <meta property="og:description" content="Web designer & developer in Dhaka. Modern websites, e-commerce, branding & Meta Ads." />
+        <meta property="og:title" content="Ibrahim Kholilullah — Custom Web Developer & UI/UX Designer" />
+        <meta property="og:description" content="Custom websites, web apps, admin dashboards and e-commerce systems — built with React, Next.js and Node.js." />
       </Helmet>
       {/* Film grain texture overlay */}
       <div className="film-grain" aria-hidden />

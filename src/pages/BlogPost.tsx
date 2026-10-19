@@ -60,11 +60,13 @@ const BlogPost = () => {
   if (!post) return null;
 
   const canonicalUrl = `https://ibrahimkholilullah.com/blog/${post.slug}`;
+  // Titles that already contain the name don't need it appended again.
+  const seoTitle = /ibrahim|ইব্রাহিম/i.test(post.title) ? post.title : `${post.title} | Ibrahim Kholilullah`;
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
-        <title>{post.title} — Ibrahim Kholilullah</title>
+        <title>{seoTitle}</title>
         <meta name="description" content={post.excerpt} />
         <link rel="canonical" href={canonicalUrl} />
         <meta name="author" content="Ibrahim Kholilullah" />
@@ -72,7 +74,7 @@ const BlogPost = () => {
         {/* Open Graph */}
         <meta property="og:type" content="article" />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:title" content={`${post.title} — Ibrahim Kholilullah`} />
+        <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={post.excerpt} />
         {post.cover_image && (
           <meta property="og:image" content={post.cover_image} />

@@ -62,12 +62,12 @@ const Projects = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
-        <title>Selected Projects — Ibrahim Kholilullah | Web Design Portfolio</title>
-        <meta name="description" content="Browse 22+ websites, landing pages, and brand systems shipped by Ibrahim Kholilullah for clients worldwide." />
+        <title>Projects & Case Studies — Ibrahim Kholilullah</title>
+        <meta name="description" content="Custom websites, e-commerce stores and web apps designed and built by Ibrahim Kholilullah — with case studies for selected projects." />
         <link rel="canonical" href="https://ibrahimkholilullah.com/projects" />
         <meta property="og:url" content="https://ibrahimkholilullah.com/projects" />
-        <meta property="og:title" content="Selected Projects — Ibrahim Kholilullah" />
-        <meta property="og:description" content="Browse 22+ websites, landing pages, and brand systems shipped for clients worldwide." />
+        <meta property="og:title" content="Projects & Case Studies — Ibrahim Kholilullah" />
+        <meta property="og:description" content="Custom websites, e-commerce stores and web apps — with case studies." />
       </Helmet>
       <SiteNav />
 

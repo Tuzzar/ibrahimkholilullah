@@ -27,22 +27,22 @@ const SITE_URL = "https://ibrahimkholilullah.com";
 const STATIC_PAGES = [
   {
     route: "/",
-    title: "Ibrahim Kholilullah — Web Designer & Developer in Dhaka",
+    title: "Ibrahim Kholilullah — Web Developer & UI/UX Designer, Dhaka",
     description:
-      "Ibrahim Kholilullah — web designer & developer in Dhaka, Bangladesh. Fast, modern websites, e-commerce stores, branding and Meta Ads for growing businesses.",
-    ogTitle: "Ibrahim Kholilullah — Web Designer & Developer",
+      "Ibrahim Kholilullah (Khalilullah) — custom web developer & UI/UX designer in Dhaka. Websites, web apps, admin dashboards and e-commerce built with React & Next.js.",
+    ogTitle: "Ibrahim Kholilullah — Custom Web Developer & UI/UX Designer",
     ogDescription:
-      "Web designer & developer in Dhaka. Modern websites, e-commerce, branding & Meta Ads.",
-    heading: "Ibrahim Kholilullah — Web Designer & Developer in Dhaka",
+      "Custom websites, web apps, admin dashboards and e-commerce systems — built with React, Next.js and Node.js.",
+    heading: "Ibrahim Kholilullah — Web Developer & UI/UX Designer, Dhaka",
     freq: "weekly",
     pri: "1.0",
   },
   {
     route: "/about",
-    title: "About — Ibrahim Kholilullah | Web Developer & UI/UX Designer, Dhaka",
+    title: "About Ibrahim Kholilullah — Web Developer in Dhaka",
     description:
       "Learn about Ibrahim Kholilullah, a Dhaka-based web designer and developer with 6+ years of experience building websites for growing businesses.",
-    ogTitle: "About — Ibrahim Kholilullah | Web Developer & UI/UX Designer",
+    ogTitle: "About Ibrahim Kholilullah — Web Developer & UI/UX Designer",
     ogDescription:
       "Dhaka-based web designer and developer with 6+ years of experience.",
     heading: "About Ibrahim Kholilullah",
@@ -51,19 +51,19 @@ const STATIC_PAGES = [
   },
   {
     route: "/projects",
-    title: "Selected Projects — Ibrahim Kholilullah | Web Design Portfolio",
+    title: "Projects & Case Studies — Ibrahim Kholilullah",
     description:
-      "Browse 22+ websites, landing pages, and brand systems shipped by Ibrahim Kholilullah for clients worldwide.",
-    ogTitle: "Selected Projects — Ibrahim Kholilullah",
+      "Custom websites, e-commerce stores and web apps designed and built by Ibrahim Kholilullah — with case studies for selected projects.",
+    ogTitle: "Projects & Case Studies — Ibrahim Kholilullah",
     ogDescription:
-      "Browse 22+ websites, landing pages, and brand systems shipped for clients worldwide.",
+      "Custom websites, e-commerce stores and web apps — with case studies.",
     heading: "Selected Projects by Ibrahim Kholilullah",
     freq: "weekly",
     pri: "0.9",
   },
   {
     route: "/services",
-    title: "Services — Ibrahim Kholilullah | Web Design & Development, Dhaka",
+    title: "Services — Custom Web Development | Ibrahim Kholilullah",
     description:
       "Custom websites, web apps, admin dashboards, e-commerce systems and server-side tracking by Ibrahim Kholilullah — web developer & UI/UX designer in Dhaka.",
     ogTitle: "Services — Ibrahim Kholilullah",
@@ -74,7 +74,7 @@ const STATIC_PAGES = [
   },
   {
     route: "/blog",
-    title: "Blog — Ibrahim Kholilullah | Web Design & Creative Tips",
+    title: "Blog — Web Development Insights | Ibrahim Kholilullah",
     description:
       "Articles by Ibrahim Kholilullah on web design, development, Meta Ads, and growing a business online — from Dhaka, Bangladesh.",
     ogTitle: "Blog — Ibrahim Kholilullah",
@@ -186,7 +186,7 @@ async function main() {
 
   const postPages = posts.map((p) => ({
     route: `/blog/${p.slug}`,
-    title: `${p.title} — Ibrahim Kholilullah`,
+    title: /ibrahim|ইব্রাহিম/i.test(p.title) ? p.title : `${p.title} | Ibrahim Kholilullah`,
     description: p.excerpt || `${p.title} — an article by Ibrahim Kholilullah.`,
     heading: p.title,
     ogType: "article",

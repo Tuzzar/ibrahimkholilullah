@@ -99,7 +99,7 @@ const Services = () => {
   return (
     <div className="min-h-screen bg-background text-tx font-body">
       <Helmet>
-        <title>Services — Ibrahim Kholilullah | Web Design & Development, Dhaka</title>
+        <title>Services — Custom Web Development | Ibrahim Kholilullah</title>
         <meta
           name="description"
           content="Custom websites, web apps, admin dashboards, e-commerce systems and server-side tracking by Ibrahim Kholilullah — web developer & UI/UX designer in Dhaka."
