@@ -125,7 +125,7 @@ const CaseStudy = () => {
           <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">What was built</h2>
           <div className="grid sm:grid-cols-2 gap-px bg-border border border-border max-w-3xl">
             {cs.features.map((f) => (
-              <div key={f.t} className="bg-background p-6">
+              <div key={f.t} data-spotlight className="bg-background p-6">
                 <h3 className="font-serif-display text-xl text-gold mb-2">{f.t}</h3>
                 <p className="text-[13.5px] text-txm leading-[1.8]">{f.d}</p>
               </div>

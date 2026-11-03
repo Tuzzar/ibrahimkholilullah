@@ -11,41 +11,41 @@
 @layer base {
   :root {
     /* Surfaces */
-    --background: 0 0% 6%;            /* near-black */
-    --foreground: 40 18% 88%;         /* soft warm white */
-    --bgc: 0 0% 8%;                   /* card surface */
-    --bgh: 0 0% 10%;                  /* hover surface */
+    --background: 30 4% 8%;           /* matte charcoal black */
+    --foreground: 38 16% 86%;         /* soft warm white */
+    --bgc: 30 4% 10.5%;               /* card surface — slightly raised */
+    --bgh: 30 4% 12.5%;               /* hover surface */
 
     /* Text scale (lightened a bit per user request) */
-    --tx:  40 20% 96%;                /* primary text — bright */
-    --txm: 40 12% 85%;                /* muted text */
-    --txf: 40 10% 72%;                /* faint labels */
+    --tx:  38 22% 93%;                /* primary text — warm off-white */
+    --txm: 36 10% 78%;                /* muted text */
+    --txf: 34 7% 62%;                 /* faint labels */
 
     /* Gold accent */
-    --gold:  42 85% 65%;
-    --goldm: 42 75% 55%;
+    --gold:  40 52% 62%;              /* brushed brass */
+    --goldm: 38 44% 52%;
 
     /* Borders */
-    --border: 40 8% 18%;
-    --brs:    40 8% 16%;
+    --border: 32 6% 17%;
+    --brs:    32 6% 15%;
 
     /* shadcn defaults mapped to theme */
-    --card: 0 0% 8%;
+    --card: 30 4% 10.5%;
     --card-foreground: 40 18% 92%;
-    --popover: 0 0% 8%;
+    --popover: 30 4% 10.5%;
     --popover-foreground: 40 18% 92%;
-    --primary: 38 55% 62%;
+    --primary: 40 52% 62%;
     --primary-foreground: 0 0% 6%;
-    --secondary: 0 0% 12%;
+    --secondary: 30 4% 13%;
     --secondary-foreground: 40 18% 92%;
-    --muted: 0 0% 12%;
+    --muted: 30 4% 13%;
     --muted-foreground: 40 10% 70%;
-    --accent: 0 0% 12%;
+    --accent: 30 4% 13%;
     --accent-foreground: 40 18% 92%;
     --destructive: 0 62% 45%;
     --destructive-foreground: 40 18% 92%;
-    --input: 40 8% 18%;
-    --ring: 38 55% 62%;
+    --input: 32 6% 17%;
+    --ring: 40 52% 62%;
 
     --radius: 0.25rem;
 
@@ -195,10 +195,9 @@
   height: 400%;
   pointer-events: none;
   z-index: 9998;
-  opacity: 0.03;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  animation: grain-shift 8s steps(10) infinite;
+  opacity: 0.045;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
 /* Marquee */
@@ -273,3 +272,17 @@ html.lenis, html.lenis body { height: auto; }
   background: hsl(var(--gold) / .06); border: 1px solid hsl(var(--gold) / .25);
 }
 .article-body :lang(bn), .article-body:lang(bn) { line-height: 2; }
+
+/* ── Cursor spotlight (fed by <Spotlight />) ───────────────────────────── */
+[data-spotlight] { position: relative; }
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .35s ease;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--gold) / 0.09), transparent 65%);
+}
+[data-spotlight]:hover::after { opacity: 1; }

@@ -37,7 +37,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
       className="fade-init mb-6 break-inside-avoid group relative"
       style={{ transitionDelay: `${(index % 6) * 80}ms` }}
     >
-      <div className="relative overflow-hidden border border-border/60 bg-[hsl(var(--bgc))]">
+      <div data-spotlight className="relative overflow-hidden border border-border/60 bg-[hsl(var(--bgc))]">
         {/* Image */}
         <div className={`relative overflow-hidden ${aspectClass[project.aspect]}`}>
           <img

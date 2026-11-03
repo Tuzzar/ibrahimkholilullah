@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import Logo from "@/components/Logo";
 import { NavSocialButtons } from "@/components/NavSocialButtons";
 import { openHireModal } from "@/components/HireModal";
+import { openCommandPalette } from "@/components/fx/CommandPalette";
 import { EMAIL, FACEBOOK, INSTAGRAM, LINKEDIN } from "@/lib/links";
 
 const LINKS = [
@@ -159,6 +160,16 @@ const SiteNav = () => {
 
           {/* Desktop actions */}
           <div className="hidden md:flex items-center gap-3">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label="Quick navigation"
+              title="Quick navigation (⌘K)"
+              className="hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-border text-[11px] text-txf hover:text-gold hover:border-[hsl(var(--gold))] transition-colors cursor-pointer"
+            >
+              <kbd className="font-body">⌘</kbd>
+              <kbd className="font-body">K</kbd>
+            </button>
             <NavSocialButtons />
             <button
               type="button"

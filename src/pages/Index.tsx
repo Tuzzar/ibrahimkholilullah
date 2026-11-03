@@ -12,6 +12,7 @@ import { useSiteContent } from "@/lib/siteContent";
 import SiteFooter from "@/components/SiteFooter";
 import { caseStudyPathFor } from "@/data/caseStudies";
 import SiteNav from "@/components/SiteNav";
+import Scramble from "@/components/fx/Scramble";
 
 const DEFAULT_POSTS = [
   {
@@ -203,7 +204,7 @@ const Index = () => {
             className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
             style={{ animationDelay: "0.2s" }}
           >
-            {hero.eyebrow}
+            <Scramble text={hero.eyebrow} duration={1100} />
           </p>
           <h1
             className="font-serif-display font-light leading-[0.9] tracking-tight mb-9"
@@ -267,7 +268,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-10 border-b border-border">
         <Fade>
           <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf shrink-0">Trusted by</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf shrink-0"><Scramble text="Trusted by" /></p>
             <ul className="flex flex-wrap items-center gap-x-10 gap-y-4 list-none">
               {clients.map((c) => (
                 <li key={c.id}>
@@ -290,7 +291,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="about">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">About</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="About" /></p>
             <div>
               <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
                 {about.heading}<br />
@@ -339,7 +340,7 @@ const Index = () => {
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-2 h-2 rounded-full bg-gold inline-block animate-pulse" />
-                <p className="text-[11.5px] tracking-[3px] uppercase text-txf">Selected Work · 2022–2026</p>
+                <p className="text-[11.5px] tracking-[3px] uppercase text-txf"><Scramble text="Selected Work · 2022–2026" /></p>
               </div>
               <h2 className="font-serif-display font-light leading-[1.05]" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)" }}>
                 Crafted for <em className="italic text-gold">real results.</em>
@@ -366,7 +367,7 @@ const Index = () => {
             {featuredProjects.map((project, idx) => (
               <div
                 key={project.id}
-                className="group relative border border-border/70 bg-[hsl(var(--bgc))] overflow-hidden transition-all duration-500 hover:border-gold/40"
+                data-spotlight className="group relative border border-border/70 bg-[hsl(var(--bgc))] overflow-hidden transition-all duration-500 hover:border-gold/40"
               >
                 {/* Image Container */}
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -456,7 +457,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="services">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Services</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Services" /></p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
               What I<br />
               <em className="italic text-gold">bring to the table.</em>
@@ -466,7 +467,7 @@ const Index = () => {
             {services.map((s) => (
               <div
                 key={s.n}
-                className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"
+                data-spotlight className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"
               >
                 <p className="font-serif-display text-[11.5px] tracking-[2px] text-txf mb-4">{s.n}</p>
                 <h3 className="font-serif-display text-lg font-medium text-gold mb-2">{s.name}</h3>
@@ -481,7 +482,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="process">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Process</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Process" /></p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
               How I<br />
               <em className="italic text-gold">work with you.</em>
@@ -509,7 +510,7 @@ const Index = () => {
         <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="testimonials">
           <Fade>
             <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-              <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Testimonials</p>
+              <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Testimonials" /></p>
               <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
                 What clients<br />
                 <em className="italic text-gold">say about the work.</em>
@@ -517,7 +518,7 @@ const Index = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px mt-12 border border-border bg-border">
               {visibleTestimonials.map((t) => (
-                <figure key={t.name + t.quote.slice(0, 12)} className="relative flex flex-col bg-background p-8 md:p-10">
+                <figure key={t.name + t.quote.slice(0, 12)} data-spotlight className="relative flex flex-col bg-background p-8 md:p-10">
                   <span aria-hidden className="font-serif-display text-6xl leading-none text-gold/60 mb-4">“</span>
                   <blockquote className="font-serif-display text-xl md:text-[1.35rem] font-medium text-tx leading-[1.55] flex-1">
                     {t.quote}
@@ -544,7 +545,7 @@ const Index = () => {
         </div>
         <Fade>
           <div className="relative grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">My Agency</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="My Agency" /></p>
             <div className="max-w-2xl">
               <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
                 Need a full team?<br />
@@ -584,9 +585,9 @@ const Index = () => {
             Design is not just what it looks like.<br />
             Design is how it <em className="text-gold">works for you.</em>
           </p>
-          <p className="text-[11.5px] tracking-[3px] uppercase text-txf">
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf"><Scramble text="
             — Ibrahim Kholilullah &nbsp;·&nbsp; Personal Studio
-          </p>
+          " /></p>
         </Fade>
       </section>
 
@@ -595,7 +596,7 @@ const Index = () => {
         <Fade>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-3">Journal &amp; Insights</p>
+              <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-3"><Scramble text="Journal & Insights" /></p>
               <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
                 Latest <em className="italic text-gold">Articles.</em>
               </h2>
@@ -613,7 +614,7 @@ const Index = () => {
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="group flex flex-col p-7 md:p-8 bg-background hover:bg-bgh transition-colors"
+                data-spotlight className="group flex flex-col p-7 md:p-8 bg-background hover:bg-bgh transition-colors"
               >
                 <p className="text-[10.5px] tracking-[2.5px] uppercase text-txf mb-3">
                   {post.published_at
@@ -648,7 +649,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="contact">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Contact</p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Contact" /></p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
               Let's create<br />
               <em className="italic text-gold">something great.</em>

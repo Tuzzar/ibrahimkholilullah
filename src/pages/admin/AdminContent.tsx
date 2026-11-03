@@ -6,6 +6,7 @@ import { Card, CardHeader, Field, PageHeader, btn } from "@/components/admin/ui"
 import { DEFAULT_CONTENT, fetchSiteContent, saveSection, type SectionKey, type SiteContent } from "@/lib/siteContent";
 
 const SECTIONS: { id: SectionKey; label: string }[] = [
+  { id: "status", label: "Status" },
   { id: "hero", label: "Hero" },
   { id: "stats", label: "Stats" },
   { id: "about", label: "About" },
@@ -46,7 +47,7 @@ const AdminContent = () => {
     </div>
   );
 
-  const { hero, stats, about, testimonials } = content;
+  const { hero, stats, about, testimonials, status } = content;
 
   return (
     <div>
@@ -72,6 +73,26 @@ const AdminContent = () => {
       </div>
 
       <div className="space-y-6">
+        {/* STATUS */}
+        <Card>
+          <div id="status" className="scroll-mt-32" />
+          <CardHeader title="Now building" hint="A small live status in the corner of the site (desktop). Example: “Inventory dashboard for an e-commerce brand”." />
+          <div className="grid sm:grid-cols-[1fr_auto] gap-4 items-end p-5 md:p-6">
+            <Field label="What are you working on?">
+              <input className="input" value={status.text} maxLength={60} onChange={(e) => set("status", { ...status, text: e.target.value })} />
+            </Field>
+            <button
+              onClick={() => set("status", { ...status, visible: !status.visible })}
+              className={`inline-flex items-center gap-2 h-11 px-4 rounded-full text-[11px] tracking-[1.5px] uppercase cursor-pointer ${
+                status.visible ? "bg-emerald-500/15 text-emerald-400" : "bg-white/[0.05] text-txf"
+              }`}
+            >
+              {status.visible ? <Eye size={13} /> : <EyeOff size={13} />} {status.visible ? "Shown" : "Hidden"}
+            </button>
+          </div>
+          <SaveBar k="status" />
+        </Card>
+
         {/* HERO */}
         <Card>
           <div id="hero" className="scroll-mt-32" />

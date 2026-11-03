@@ -4,6 +4,7 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { openHireModal } from "@/components/HireModal";
 import { caseStudies } from "@/data/caseStudies";
+import Scramble from "@/components/fx/Scramble";
 
 const services = [
   {
@@ -134,7 +135,7 @@ const Services = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border max-w-6xl mx-auto">
           {services.map((s) => (
-            <article key={s.n} className="bg-background p-8 md:p-10 hover:bg-bgh transition-colors flex flex-col">
+            <article key={s.n} data-spotlight className="bg-background p-8 md:p-10 hover:bg-bgh transition-colors flex flex-col">
               <p className="font-serif-display text-[13px] tracking-[2px] text-txf mb-4">{s.n}</p>
               <h2 className="font-serif-display text-3xl font-light text-gold mb-3">{s.name}</h2>
               <p className="text-[14px] text-txm leading-[1.8] mb-6">{s.desc}</p>
@@ -157,7 +158,7 @@ const Services = () => {
       {/* PROCESS */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
         <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 max-w-6xl mx-auto">
-          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">Process</p>
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Process" /></p>
           <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
             From first call<br />
             <em className="italic text-gold">to launch day.</em>
@@ -186,7 +187,7 @@ const Services = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           {caseStudies.map((c) => (
-            <Link key={c.slug} to={`/projects/${c.slug}`} className="group block border border-border bg-bgc overflow-hidden">
+            <Link key={c.slug} to={`/projects/${c.slug}`} data-spotlight className="group block border border-border bg-bgc overflow-hidden">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src={c.cover}
@@ -208,7 +209,7 @@ const Services = () => {
       {/* FAQ */}
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border">
         <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 max-w-6xl mx-auto">
-          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1">FAQ</p>
+          <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="FAQ" /></p>
           <div>
             <h2 className="font-serif-display font-light leading-[1.06] mb-10" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
               Questions, <em className="italic text-gold">answered.</em>

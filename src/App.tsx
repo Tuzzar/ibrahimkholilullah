@@ -29,6 +29,8 @@ import LoadingScreen from "./components/LoadingScreen";
 import LiveTimePill from "./components/LiveTimePill";
 import SmoothScroll from "./components/SmoothScroll";
 import PageTransition from "./components/PageTransition";
+import Spotlight from "./components/fx/Spotlight";
+import CommandPalette from "./components/fx/CommandPalette";
 
 const queryClient = new QueryClient();
 
@@ -51,6 +53,8 @@ const App = () => (
           <HireModalProvider>
             <SmoothScroll />
             <PageTransition />
+            <Spotlight />
+            <CommandPalette />
             <Suspense fallback={<RouteFallback />}>
             <Routes>
             <Route path="/" element={<Index />} />

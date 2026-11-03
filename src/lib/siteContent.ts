@@ -23,9 +23,11 @@ export type SiteContent = {
     buttonLabel: string;
   };
   testimonials: Testimonial[];
+  status: { visible: boolean; text: string };
 };
 
 export const DEFAULT_CONTENT: SiteContent = {
+  status: { visible: false, text: "" },
   hero: {
     eyebrow: "Dhaka, Bangladesh · Personal Studio",
     firstName: "Ibrahim",

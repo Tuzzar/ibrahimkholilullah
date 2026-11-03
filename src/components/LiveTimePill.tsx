@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
+import { useSiteContent } from "@/lib/siteContent";
 
 const LiveTimePill = () => {
   const [now, setNow] = useState(new Date());
+  const { status } = useSiteContent();
+  const building = status.visible && status.text.trim();
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -22,7 +25,14 @@ const LiveTimePill = () => {
         <span className="absolute inline-flex h-full w-full rounded-full bg-[hsl(120_60%_55%)] opacity-75 animate-ping" />
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[hsl(120_60%_55%)]" />
       </span>
-      <span className="text-[9px] tracking-[2.5px] uppercase text-txf">Dhaka</span>
+      {building && (
+        <>
+          <span className="text-[10.5px] tracking-[2px] uppercase text-txf">Now building</span>
+          <span className="text-[12px] text-tx max-w-[220px] truncate">{status.text}</span>
+          <span className="w-px h-3 bg-border" />
+        </>
+      )}
+      <span className="text-[10.5px] tracking-[2.5px] uppercase text-txf">Dhaka</span>
       <span className="w-px h-3 bg-border" />
       <span className="font-serif-display text-[12px] text-gold tabular-nums">{time}</span>
     </div>

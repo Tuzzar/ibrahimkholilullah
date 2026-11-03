@@ -86,7 +86,7 @@ const About = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 mt-12 border-t border-l border-brs max-w-5xl mx-auto">
           {skills.map((s, i) => (
-            <div key={s} className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors">
+            <div key={s} data-spotlight className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors">
               <p className="font-serif-display text-[11.5px] tracking-[2px] text-txf mb-3">
                 {String(i + 1).padStart(2, "0")}
               </p>
@@ -107,7 +107,7 @@ const About = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 mt-12 border-t border-l border-brs max-w-5xl mx-auto">
           {reasons.map((r, i) => (
-            <div key={r.t} className="p-8 border-b border-r border-brs hover:bg-bgh transition-colors">
+            <div key={r.t} data-spotlight className="p-8 border-b border-r border-brs hover:bg-bgh transition-colors">
               <p className="font-serif-display text-3xl font-light text-txf mb-3">
                 {String(i + 1).padStart(2, "0")}
               </p>
