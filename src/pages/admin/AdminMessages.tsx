@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Trash2, Mail, MailOpen } from "lucide-react";
 import { PageHeader, btn } from "@/components/admin/ui";
+import { ESTIMATOR_TAG } from "@/lib/leads";
 
 type Msg = {
   id: string;
@@ -64,7 +65,12 @@ const AdminMessages = () => {
           >
             {m.read ? <MailOpen size={14} className="text-txm" /> : <Mail size={14} className="text-gold" />}
             <div className="flex-1 min-w-0">
-              <p className={`truncate ${m.read ? "text-txm" : "text-tx"}`}>{m.name}</p>
+              <p className={`truncate flex items-center gap-2 ${m.read ? "text-txm" : "text-tx"}`}>
+                {m.name}
+                {m.message.startsWith(ESTIMATOR_TAG) && (
+                  <span className="text-[10px] tracking-[1.5px] uppercase px-2 py-0.5 rounded-full bg-[hsl(var(--gold)/0.15)] text-gold">Estimator</span>
+                )}
+              </p>
               <p className="text-[11px] tracking-[2px] uppercase text-txf truncate">{m.email}</p>
             </div>
             <p className="text-[11px] tracking-[2px] uppercase text-txf">
@@ -101,7 +107,7 @@ const AdminMessages = () => {
                 >
                   Reply Email
                 </a>
-              ) : (
+              ) : open.email.replace(/[^0-9]/g, "").length >= 6 ? (
                 <a
                   href={`https://wa.me/${open.email.replace(/[^0-9]/g, "").replace(/^0/, "880")}`}
                   target="_blank"
@@ -110,6 +116,8 @@ const AdminMessages = () => {
                 >
                   Reply on WhatsApp
                 </a>
+              ) : (
+                <p className="flex-1 text-[13px] text-txf self-center">Sent on WhatsApp — check your WhatsApp chats to reply.</p>
               )}
               <button
                 onClick={() => remove(open.id)}

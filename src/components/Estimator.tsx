@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Check, MessageCircle } from "lucide-react";
-import { openHireModal } from "@/components/HireModal";
+import { openHireModalWith } from "@/components/HireModal";
+import { saveEstimatorLead } from "@/lib/leads";
 
 /**
  * Project estimator: pick a project type and features, get a rough timeline,
@@ -43,7 +44,7 @@ const Estimator = () => {
   const [picked, setPicked] = useState<string[]>([]);
 
   const current = TYPES.find((t) => t.id === type)!;
-  const included = current.includes ?? [];
+  const included = useMemo(() => current.includes ?? [], [current]);
 
   const range = useMemo<Range>(() => {
     let [a, b] = current.days;
@@ -173,6 +174,7 @@ const Estimator = () => {
           <a
             href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`}
             data-track={`estimator_whatsapp:${type}`}
+            onClick={() => saveEstimatorLead(message)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 h-12 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[12px] tracking-[2px] uppercase font-semibold hover:opacity-90 transition-opacity"
@@ -181,7 +183,7 @@ const Estimator = () => {
           </a>
           <button
             type="button"
-            onClick={openHireModal}
+            onClick={() => openHireModalWith({ message: message.replace(/^Hi Ibrahim! I'd like to discuss a project\.\n\n/, "") })}
             data-track="estimator_form"
             className="w-full h-12 rounded-full border border-border text-[12px] tracking-[2px] uppercase text-txm hover:text-gold hover:border-[hsl(var(--gold))] transition-colors cursor-pointer"
           >

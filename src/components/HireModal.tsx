@@ -26,10 +26,13 @@ const HireModalContext = createContext<HireModalContextType>({
 
 export const useHireModal = () => useContext(HireModalContext);
 
-export const openHireModal = () => {
+export const openHireModal = () => openHireModalWith();
+
+/** Open the Hire Me form with fields pre-filled (e.g. a brief from the estimator). */
+export const openHireModalWith = (prefill?: { message?: string }) => {
   if (typeof window !== "undefined") {
     trackCta("hire_open");
-    window.dispatchEvent(new CustomEvent("open-hire-modal"));
+    window.dispatchEvent(new CustomEvent("open-hire-modal", { detail: prefill }));
   }
 };
 
@@ -42,7 +45,11 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    const handleOpen = () => setIsOpen(true);
+    const handleOpen = (e: Event) => {
+      const prefill = (e as CustomEvent<{ message?: string } | undefined>).detail;
+      if (prefill?.message) setMessage(prefill.message);
+      setIsOpen(true);
+    };
     window.addEventListener("open-hire-modal", handleOpen);
     return () => window.removeEventListener("open-hire-modal", handleOpen);
   }, []);
