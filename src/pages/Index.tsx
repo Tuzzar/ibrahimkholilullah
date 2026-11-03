@@ -15,6 +15,8 @@ import SiteNav from "@/components/SiteNav";
 import Scramble from "@/components/fx/Scramble";
 import HeroBuild from "@/components/fx/HeroBuild";
 import Estimator from "@/components/Estimator";
+import Showcase from "@/components/Showcase";
+import Stack from "@/components/Stack";
 
 const DEFAULT_POSTS = [
   {
@@ -94,7 +96,6 @@ const Index = () => {
   const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
   const loadedProjects = usePublishedProjects();
   const allProjects = loadedProjects ?? [];
-  const featuredProjects = allProjects.slice(0, 4);
   const clients = allProjects.filter((p) => p.title.toLowerCase() !== "nexnish" && p.live);
 
 
@@ -332,124 +333,34 @@ const Index = () => {
       />
 
       {/* FEATURED PROJECTS SHOWCASE */}
-      <section className="px-6 md:px-12 py-20 md:py-28 border-b border-border" id="projects">
-        <Fade>
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 rounded-full bg-gold inline-block animate-pulse" />
-                <p className="text-[11.5px] tracking-[3px] uppercase text-txf"><Scramble text="Selected Work · 2022–2026" /></p>
-              </div>
-              <h2 className="font-serif-display font-light leading-[1.05]" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)" }}>
-                Crafted for <em className="italic text-gold">real results.</em>
-              </h2>
-              <p className="text-[13px] text-txm leading-[1.8] mt-4 max-w-lg">
-                Explore a curated selection of live client projects — from high-converting e-commerce stores to brand portfolios built with speed, beauty, and precision.
-              </p>
-            </div>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2.5 px-6 py-3 border border-border text-[11.5px] tracking-[2.5px] uppercase font-semibold text-txm hover:border-[hsl(var(--gold))] hover:text-gold transition-all self-start md:self-end group"
-            >
-              <span>View All Projects (6+)</span>
-              <span className="text-gold group-hover:translate-x-1 transition-transform">→</span>
-            </Link>
-          </div>
-
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
-            {loadedProjects === null &&
-              Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="aspect-[16/10] border border-border/70 bg-[hsl(var(--bgc))] animate-pulse" />
-              ))}
-            {featuredProjects.map((project, idx) => (
-              <div
-                key={project.id}
-                data-spotlight className="group relative border border-border/70 bg-[hsl(var(--bgc))] overflow-hidden transition-all duration-500 hover:border-gold/40"
-              >
-                {/* Image Container */}
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <img
-                    src={project.cover}
-                    alt={`${project.title} — ${project.category} project by Ibrahim Kholilullah`}
-                    className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                  />
-                  {/* Subtle Dark Vignette Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  {/* Corner Accent Revealing on Hover */}
-                  <span className="absolute top-4 left-4 w-5 h-px bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <span className="absolute top-4 left-4 w-px h-5 bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <span className="absolute bottom-4 right-4 w-5 h-px bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <span className="absolute bottom-4 right-4 w-px h-5 bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  {/* Category Pill Tag */}
-                  <div className="absolute top-4 right-4">
-                    <span className="text-[10.5px] tracking-[2.5px] uppercase font-medium text-gold px-3 py-1 bg-background/80 backdrop-blur-md border border-border/50">
-                      {project.category}
-                    </span>
-                  </div>
-
-                  {/* Title & Actions Row */}
-                  <div className="absolute left-0 right-0 bottom-0 p-6 md:p-8 flex flex-col items-start xl:flex-row xl:items-end justify-between gap-4">
-                    <div>
-                      <span className="text-[11.5px] text-txf tracking-[2px] uppercase mb-1 block">
-                        0{idx + 1} &nbsp;·&nbsp; Live Client Site
-                      </span>
-                      <h3 className="font-serif-display text-2xl md:text-3xl font-light text-tx group-hover:text-gold transition-colors duration-300">
-                        {project.title}
-                      </h3>
-                    </div>
-
-                    <div className="flex flex-row flex-wrap gap-2 shrink-0">
-                    {caseStudyPathFor(project.title) && (
-                      <Link
-                        to={caseStudyPathFor(project.title)!}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-[hsl(var(--gold))] text-background text-[11.5px] tracking-[2px] uppercase font-semibold border border-[hsl(var(--gold))] hover:opacity-85 transition-all"
-                      >
-                        <span>Case Study</span>
-                        <span aria-hidden>→</span>
-                      </Link>
-                    )}
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-background/90 hover:bg-[hsl(var(--gold))] hover:text-background text-tx text-[11.5px] tracking-[2px] uppercase font-semibold border border-border hover:border-[hsl(var(--gold))] transition-all shrink-0"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <span>Live Site</span>
-                        <span aria-hidden>↗</span>
-                      </a>
-                    )}
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <section className="py-20 md:py-0 border-b border-border" id="projects">
+        {loadedProjects === null ? (
+          <div className="px-6 md:px-12 py-20 grid md:grid-cols-2 gap-8">
+            {Array.from({ length: 2 }).map((_, i) => (
+              <div key={i} className="aspect-[16/10] rounded-2xl border border-border/70 bg-[hsl(var(--bgc))] animate-pulse" />
             ))}
           </div>
-
-          {/* Bottom Banner */}
-          <div className="mt-14 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-            <div>
-              <p className="font-serif-display text-lg text-tx">
-                Have a unique vision? <span className="italic text-gold">Let's bring it to life.</span>
-              </p>
-              <p className="text-[11px] tracking-[1.5px] uppercase text-txf mt-1">
-                React · Next.js · Node.js · Custom Dashboards · E-Commerce Systems
-              </p>
-            </div>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[hsl(var(--gold))] text-background text-[11.5px] tracking-[2.5px] uppercase font-semibold hover:opacity-85 transition-opacity"
-            >
-              <span>Explore Full Portfolio</span>
-              <span>→</span>
-            </Link>
-          </div>
-        </Fade>
+        ) : (
+          <Showcase
+            projects={allProjects}
+            header={
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div className="max-w-2xl">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="w-2 h-2 rounded-full bg-gold inline-block animate-pulse" />
+                    <p className="text-[11.5px] tracking-[3px] uppercase text-txf"><Scramble text="Selected Work · 2022–2026" /></p>
+                  </div>
+                  <h2 className="font-serif-display font-light leading-[1.05]" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)" }}>
+                    Crafted for <em className="italic text-gold">real results.</em>
+                  </h2>
+                </div>
+                <p className="text-[13.5px] text-txm leading-[1.8] max-w-sm md:text-right">
+                  Live client projects — coded from scratch.<span className="hidden md:inline"> Scroll to browse, hover a screen to see the full page.</span><span className="md:hidden"> Swipe to browse.</span>
+                </p>
+              </div>
+            }
+          />
+        )}
       </section>
 
       {/* SERVICES */}
@@ -474,6 +385,20 @@ const Index = () => {
               </div>
             ))}
           </div>
+        </Fade>
+      </section>
+
+      {/* STACK */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="stack">
+        <Fade>
+          <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 mb-12">
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Stack" /></p>
+            <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+              The tools behind<br />
+              <em className="italic text-gold">every build.</em>
+            </h2>
+          </div>
+          <Stack />
         </Fade>
       </section>
 
@@ -584,28 +509,6 @@ const Index = () => {
               </a>
             </div>
           </div>
-        </Fade>
-      </section>
-
-      {/* QUOTE */}
-      <section className="px-6 md:px-12 py-20 md:py-24 text-center border-b border-border relative overflow-hidden">
-        <div
-          className="font-serif-display absolute top-2 left-1/2 -translate-x-1/2 text-txf opacity-20 pointer-events-none select-none leading-none"
-          style={{ fontSize: "10rem" }}
-        >
-          “
-        </div>
-        <Fade>
-          <p
-            className="font-serif-display font-medium italic text-tx leading-[1.45] max-w-[680px] mx-auto mb-6 relative z-10"
-            style={{ fontSize: "clamp(1.5rem, 3.2vw, 2.4rem)" }}
-          >
-            Design is not just what it looks like.<br />
-            Design is how it <em className="text-gold">works for you.</em>
-          </p>
-          <p className="text-[11.5px] tracking-[3px] uppercase text-txf"><Scramble text="
-            — Ibrahim Kholilullah &nbsp;·&nbsp; Personal Studio
-          " /></p>
         </Fade>
       </section>
 
