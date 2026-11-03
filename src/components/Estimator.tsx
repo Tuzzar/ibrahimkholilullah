@@ -172,6 +172,7 @@ const Estimator = () => {
         <div className="mt-8 space-y-2.5">
           <a
             href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`}
+            data-track={`estimator_whatsapp:${type}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 h-12 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[12px] tracking-[2px] uppercase font-semibold hover:opacity-90 transition-opacity"
@@ -181,6 +182,7 @@ const Estimator = () => {
           <button
             type="button"
             onClick={openHireModal}
+            data-track="estimator_form"
             className="w-full h-12 rounded-full border border-border text-[12px] tracking-[2px] uppercase text-txm hover:text-gold hover:border-[hsl(var(--gold))] transition-colors cursor-pointer"
           >
             Or use the contact form

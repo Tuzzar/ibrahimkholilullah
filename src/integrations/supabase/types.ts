@@ -152,6 +152,39 @@ export type Database = {
         }
         Relationships: []
       }
+      site_events: {
+        Row: {
+          created_at: string
+          device: string | null
+          id: number
+          name: string | null
+          path: string
+          referrer: string | null
+          type: string
+          visitor: string | null
+        }
+        Insert: {
+          created_at?: string
+          device?: string | null
+          id?: never
+          name?: string | null
+          path: string
+          referrer?: string | null
+          type: string
+          visitor?: string | null
+        }
+        Update: {
+          created_at?: string
+          device?: string | null
+          id?: never
+          name?: string | null
+          path?: string
+          referrer?: string | null
+          type?: string
+          visitor?: string | null
+        }
+        Relationships: []
+      }
       site_content: {
         Row: {
           key: string

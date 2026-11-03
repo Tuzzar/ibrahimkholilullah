@@ -22,6 +22,7 @@ const AdminContact = lazy(() => import("./pages/admin/AdminContact.tsx"));
 const AdminContent = lazy(() => import("./pages/admin/AdminContent.tsx"));
 const AdminUsers = lazy(() => import("./pages/admin/AdminUsers.tsx"));
 const AdminBlog = lazy(() => import("./pages/admin/AdminBlog.tsx"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics.tsx"));
 import { AuthProvider } from "./contexts/AuthContext";
 import { HireModalProvider } from "./components/HireModal";
 import CustomCursor from "./components/CustomCursor";
@@ -31,6 +32,7 @@ import SmoothScroll from "./components/SmoothScroll";
 import PageTransition from "./components/PageTransition";
 import Spotlight from "./components/fx/Spotlight";
 import CommandPalette from "./components/fx/CommandPalette";
+import Analytics from "./components/Analytics";
 
 const queryClient = new QueryClient();
 
@@ -55,6 +57,7 @@ const App = () => (
             <PageTransition />
             <Spotlight />
             <CommandPalette />
+            <Analytics />
             <Suspense fallback={<RouteFallback />}>
             <Routes>
             <Route path="/" element={<Index />} />
@@ -67,6 +70,7 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<Dashboard />} />
+              <Route path="analytics" element={<AdminAnalytics />} />
               <Route path="projects" element={<AdminProjects />} />
               <Route path="messages" element={<AdminMessages />} />
               <Route path="contact" element={<AdminContact />} />

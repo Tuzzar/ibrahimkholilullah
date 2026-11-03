@@ -13,13 +13,17 @@ import {
   BookOpen,
   Menu,
   X,
+  BarChart3,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 const groups = [
   {
     title: "Overview",
-    items: [{ to: "/admin", end: true, label: "Dashboard", icon: LayoutDashboard }],
+    items: [
+      { to: "/admin", end: true, label: "Dashboard", icon: LayoutDashboard },
+      { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+    ],
   },
   {
     title: "Content",

@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { trackCta } from "@/lib/analytics";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { WhatsAppIcon, WHATSAPP_LINK } from "@/components/NavSocialButtons";
 
@@ -27,6 +28,7 @@ export const useHireModal = () => useContext(HireModalContext);
 
 export const openHireModal = () => {
   if (typeof window !== "undefined") {
+    trackCta("hire_open");
     window.dispatchEvent(new CustomEvent("open-hire-modal"));
   }
 };
@@ -92,6 +94,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
       }
 
       setSubmitted(true);
+      trackCta("hire_submit");
       toast.success("Message sent successfully!");
     } catch (err: unknown) {
       const error = err as Error;
