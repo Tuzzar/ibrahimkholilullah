@@ -215,6 +215,26 @@ ${allEntries
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Browser — Puppeteer's own Chrome locally; on Linux build servers that lack
+// Chrome's system libraries (e.g. Cloudflare builds) fall back to the
+// self-contained @sparticuz/chromium binary.
+// ─────────────────────────────────────────────────────────────────────────────
+async function launchBrowser() {
+  try {
+    return await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
+  } catch (err) {
+    if (process.platform !== "linux") throw err;
+    console.warn(`  ⚠️  Default Chrome failed (${err.message.split("\n")[0]}). Trying @sparticuz/chromium…`);
+    const { default: chromium } = await import("@sparticuz/chromium");
+    return puppeteer.launch({
+      headless: true,
+      args: chromium.args,
+      executablePath: await chromium.executablePath(),
+    });
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Main
 // ─────────────────────────────────────────────────────────────────────────────
 async function main() {
@@ -237,10 +257,7 @@ async function main() {
   const server = await startServer();
 
   // 3. Launch browser
-  const browser = await puppeteer.launch({
-    headless: true,
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
-  });
+  const browser = await launchBrowser();
 
   try {
     for (const route of allRoutes) {

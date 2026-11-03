@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/static-seo.mjs && (node scripts/prerender.mjs || true)",
+    "build": "vite build && node scripts/static-seo.mjs && (node scripts/prerender.mjs || echo '⚠️  prerender skipped — static SEO fallback in use')",
     "prerender": "node scripts/prerender.mjs",
     "build:seo": "vite build && node scripts/static-seo.mjs && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
@@ -71,6 +71,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@sparticuz/chromium": "^153.0.0",
     "@tailwindcss/typography": "^0.5.16",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
