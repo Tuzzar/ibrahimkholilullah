@@ -14,6 +14,7 @@ import { caseStudyPathFor } from "@/data/caseStudies";
 import SiteNav from "@/components/SiteNav";
 import Scramble from "@/components/fx/Scramble";
 import HeroBuild from "@/components/fx/HeroBuild";
+import Estimator from "@/components/Estimator";
 
 const DEFAULT_POSTS = [
   {
@@ -81,6 +82,13 @@ const Fade = ({ children, className = "" }: { children: React.ReactNode; classNa
 
 const Index = () => {
   const content = useSiteContent();
+
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 400);
+    return () => window.clearTimeout(t);
+  }, []);
   const { hero, about, contact } = content;
   const visibleTestimonials = content.testimonials.filter((t) => t.visible && t.quote.trim());
   const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
@@ -466,6 +474,25 @@ const Index = () => {
               </div>
             ))}
           </div>
+        </Fade>
+      </section>
+
+      {/* ESTIMATOR */}
+      <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border scroll-mt-20" id="estimate">
+        <Fade>
+          <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 mb-12">
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Estimate" /></p>
+            <div>
+              <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
+                Plan your project<br />
+                <em className="italic text-gold">in thirty seconds.</em>
+              </h2>
+              <p className="text-[14px] text-txm leading-[1.8] mt-4 max-w-lg">
+                Pick what you need and see a rough timeline instantly — then send the brief straight to my WhatsApp.
+              </p>
+            </div>
+          </div>
+          <Estimator />
         </Fade>
       </section>
 

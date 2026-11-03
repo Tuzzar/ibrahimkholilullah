@@ -68,6 +68,9 @@ const CommandPalette = () => {
           ))}
         </CommandGroup>
         <CommandGroup heading="Get in touch">
+          <CommandItem className={item} onSelect={() => run(() => (window.location.href = "/#estimate"))}>
+            <Layers className="text-gold" /> Estimate my project
+          </CommandItem>
           <CommandItem className={item} onSelect={() => run(openHireModal)}>
             <Sparkles className="text-gold" /> Start a project
           </CommandItem>

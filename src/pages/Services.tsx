@@ -246,6 +246,12 @@ const Services = () => {
         >
           Get a free quote →
         </button>
+        <a
+          href="/#estimate"
+          className="inline-block ml-3 mt-3 px-8 py-3.5 border border-border text-[11.5px] tracking-[2.5px] uppercase font-semibold text-txm hover:text-gold hover:border-[hsl(var(--gold))] transition-colors"
+        >
+          Estimate timeline
+        </a>
       </section>
 
       <SiteFooter />
