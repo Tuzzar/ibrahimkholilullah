@@ -13,6 +13,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { caseStudyPathFor } from "@/data/caseStudies";
 import SiteNav from "@/components/SiteNav";
 import Scramble from "@/components/fx/Scramble";
+import HeroBuild from "@/components/fx/HeroBuild";
 
 const DEFAULT_POSTS = [
   {
@@ -139,7 +140,7 @@ const Index = () => {
       {/* HERO */}
       <section
         id="hero"
-        className="min-h-screen flex flex-col justify-end px-6 md:px-12 pb-20 md:pb-24 relative overflow-hidden"
+        className="min-h-screen flex flex-col justify-end px-6 md:px-12 pt-28 pb-20 md:pb-24 relative overflow-hidden"
       >
         {/* Portrait — top left, blended into dark, no border/circle */}
         <div className="absolute top-0 left-0 h-[60vh] md:h-[100vh] w-[90vw] md:w-[58vw] lg:w-[52vw] pointer-events-none overflow-hidden">
@@ -177,19 +178,6 @@ const Index = () => {
         </div>
 
         <div className="absolute inset-0 hero-noise opacity-[0.025] pointer-events-none" />
-        {/* Arabic calligraphy background accent */}
-        <div
-          aria-hidden
-          className="absolute right-4 md:right-10 top-[18%] pointer-events-none select-none text-gold opacity-[0.06] leading-none"
-          style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "clamp(7rem, 18vw, 16rem)",
-            direction: "rtl",
-            writingMode: "horizontal-tb",
-          }}
-        >
-          إبراهيم
-        </div>
         <div
           className="hidden md:block absolute right-12 top-0 bottom-0 w-px pointer-events-none"
           style={{
@@ -199,7 +187,10 @@ const Index = () => {
         />
 
         {/* Content moved to RIGHT side so it doesn't overlap the portrait on the left */}
-        <div className="relative w-full md:w-[55%] lg:w-[50%] md:ml-auto md:text-right">
+        <div className="relative w-full md:w-[55%] lg:w-[50%] md:ml-auto md:text-right flex flex-col mt-[48vh] md:mt-0">
+          <div className="order-last md:order-first mt-12 md:mt-0 md:mb-12 flex md:justify-end animate-fade-up" style={{ animationDelay: "0.5s" }}>
+            <HeroBuild />
+          </div>
           <p
             className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
             style={{ animationDelay: "0.2s" }}
@@ -207,8 +198,8 @@ const Index = () => {
             <Scramble text={hero.eyebrow} duration={1100} />
           </p>
           <h1
-            className="font-serif-display font-light leading-[0.9] tracking-tight mb-9"
-            style={{ fontSize: "clamp(3.5rem, 9vw, 7.5rem)" }}
+            className="font-serif-display font-light leading-[0.9] tracking-tight mb-7"
+            style={{ fontSize: "clamp(3.25rem, 7.5vw, 6.5rem)" }}
           >
             <span className="reveal-mask">
               <span style={{ animationDelay: "0.35s" }}>{hero.firstName}</span>
