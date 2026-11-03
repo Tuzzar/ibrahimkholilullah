@@ -131,6 +131,91 @@ export const caseStudies: CaseStudy[] = [
     role: ["UI/UX Design", "Web Development"],
     results: [],
   },
+  {
+    slug: "ibn-mobarak-art-gallery",
+    title: "Ibn Mobarak Art Gallery",
+    projectTitle: "Ibn Mobarak Art Gallery",
+    category: "E-commerce",
+    year: "2026",
+    live: "https://ibn-mobarak.ibrahimkholilullah.workers.dev/",
+    cover:
+      "https://hprelnlqhmegifeqkmmf.supabase.co/storage/v1/object/public/project-covers/1791010682859-hlb2zb1w1h.png",
+    tagline: "A Bangla-first art supply store with hundreds of products.",
+    overview:
+      "Ibn Mobarak Art Gallery sells original art and calligraphy supplies — paints, brushes, canvases, paper, calligraphy pens and craft kits — to artists and hobbyists across Bangladesh.",
+    challenge:
+      "A large, fast-changing catalogue across more than ten categories, premium imported products next to low-priced craft items, and customers who prefer to read and shop in Bangla — often on mobile data.",
+    approach: [
+      "Designed a Bangla-first storefront where every category, label and promise reads naturally for local shoppers.",
+      "Organised the catalogue into clear collections — colours and paints, brushes, canvas, paper, drawing, calligraphy, clay craft and gift sets.",
+      "Added flash deals with a live countdown and combo sets to move stock and lift order value.",
+      "Put the trust signals Bangladeshi buyers look for up front: cash on delivery, delivery time, original products and WhatsApp support.",
+    ],
+    features: [
+      { t: "Large catalogue", d: "Ten-plus curated categories with item counts, so shoppers know where to look." },
+      { t: "Flash deals", d: "Limited-time discounts with a live countdown timer." },
+      { t: "Combos & gift sets", d: "Bundles that make it easy to buy a full kit in one order." },
+      { t: "Fast checkout", d: "Add to cart or order instantly, with cash on delivery across the country." },
+    ],
+    role: ["UI/UX Design", "Web Development", "E-commerce Setup"],
+    results: [],
+  },
+  {
+    slug: "withu-bd",
+    title: "WithU BD",
+    projectTitle: "WithU BD",
+    category: "E-commerce",
+    year: "2026",
+    live: "https://withubd.com/",
+    cover: "/projects/project-6.jpg",
+    tagline: "A warm, gift-first store for handcrafted pieces.",
+    overview:
+      "WithU sells handcrafted gifts — gift boxes, jewellery, home décor, mugs, candles and keepsakes — made in small batches and wrapped with care, delivered across Bangladesh.",
+    challenge:
+      "Gifts are bought for an occasion, not a product type. The store had to help people find the right piece for a birthday, wedding or thank-you, and make every order feel personal before it even arrives.",
+    approach: [
+      "Built browsing around occasions — “What are you celebrating?” — alongside regular categories.",
+      "Gave hero products their own spotlight with the story of how each piece is made.",
+      "Explained the four-step promise — designed, crafted, wrapped, delivered — to justify handmade pricing.",
+      "Added a custom admin so the team can feature products and manage the catalogue themselves.",
+    ],
+    features: [
+      { t: "Shop by occasion", d: "Gift boxes, cards, décor, weddings, candles and keepsakes in one tap." },
+      { t: "Product spotlight", d: "A featured piece with its craft story, front and centre." },
+      { t: "Customer stories", d: "Real photos shared by customers from across the country." },
+      { t: "Admin dashboard", d: "Featured products, categories and catalogue managed without code." },
+    ],
+    role: ["UI/UX Design", "Web Development", "Admin Dashboard", "E-commerce Setup"],
+    results: [],
+  },
+  {
+    slug: "nexnish",
+    title: "NexNish",
+    projectTitle: "NexNish",
+    category: "Agency",
+    year: "2026",
+    live: "https://nexnish.com/",
+    cover: "/projects/project-4.jpg",
+    tagline: "My own agency — digital products, services and free tools.",
+    overview:
+      "NexNish is the agency I founded for projects that need more hands. It brings together web development services, premium digital products such as templates and scripts, and a set of free online tools.",
+    challenge:
+      "Three very different offers — services, products to buy and free tools — had to live on one site without confusing visitors, while proving the technical quality the agency sells.",
+    approach: [
+      "Structured the site around three clear paths: build, sell and grow.",
+      "Used the site itself as the proof — a modern edge stack with near-perfect performance scores.",
+      "Built free tools that bring in search traffic and introduce new visitors to the paid services.",
+      "Integrated local and international checkout for digital products.",
+    ],
+    features: [
+      { t: "Services", d: "Web development, e-commerce, SEO, landing pages and maintenance." },
+      { t: "Digital products", d: "Templates, prompts and scripts with instant delivery." },
+      { t: "Free tools", d: "Everyday utilities that run right in the browser." },
+      { t: "Modern stack", d: "React, TanStack Start, Supabase and Cloudflare edge hosting." },
+    ],
+    role: ["Founder", "UI/UX Design", "Full-stack Development"],
+    results: [],
+  },
 ];
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
