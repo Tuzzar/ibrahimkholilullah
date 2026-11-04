@@ -50,6 +50,49 @@ const send = (type: "pageview" | "cta", name: string | null, path = window.locat
 export const trackPageview = (path: string) => send("pageview", null, path);
 export const trackCta = (name: string) => send("cta", name);
 
+/**
+ * Sent with a plain keepalive request so it still goes through while the page
+ * is closing, when a normal request would be cancelled.
+ */
+const sendTime = (path: string, seconds: number) => {
+  if (!enabled() || path.startsWith("/admin") || path.startsWith("/auth")) return;
+  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+  void fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/site_events`, {
+    method: "POST",
+    keepalive: true,
+    headers: {
+      apikey: key,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+      ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }),
+    },
+    body: JSON.stringify({ type: "time", path: path.slice(0, 300), seconds, visitor: visitorId() }),
+  }).catch(() => undefined);
+};
+
+/** Counts the time a page is actually on screen. Returns a function that stops and records it. */
+export const trackTimeOnPage = (path: string) => {
+  let since = document.visibilityState === "visible" ? Date.now() : null;
+  const flush = () => {
+    if (since === null) return;
+    // A tab left open isn't reading time: cap each stretch at 30 minutes.
+    const seconds = Math.min(Math.round((Date.now() - since) / 1000), 1800);
+    since = null;
+    if (seconds >= 1) sendTime(path, seconds);
+  };
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") flush();
+    else since = Date.now();
+  };
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", flush);
+  return () => {
+    flush();
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", flush);
+  };
+};
+
 /** Records clicks on WhatsApp/email/phone links and anything with `data-track`. */
 export const installClickTracking = () => {
   const onClick = (e: MouseEvent) => {

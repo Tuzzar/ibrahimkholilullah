@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Eye, MessageCircle, MousePointerClick, Users } from "lucide-react";
+import { Clock, Eye, MessageCircle, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardHeader, PageHeader } from "@/components/admin/ui";
 
-type Ev = { created_at: string; type: string; name: string | null; path: string; referrer: string | null; visitor: string | null; device: string | null };
+type Ev = { created_at: string; type: string; name: string | null; path: string; referrer: string | null; visitor: string | null; device: string | null; seconds?: number | null };
 
 const RANGES = [
   { d: 7, label: "7 days" },
@@ -21,6 +21,13 @@ const CTA_LABEL: Record<string, string> = {
 };
 const ctaLabel = (n: string) =>
   n.startsWith("estimator_whatsapp") ? `Estimator → WhatsApp${n.includes(":") ? ` (${n.split(":")[1]})` : ""}` : CTA_LABEL[n] ?? n;
+
+const formatTime = (s: number) => {
+  const total = Math.round(s);
+  if (total < 60) return `${total}s`;
+  const m = Math.floor(total / 60);
+  return total % 60 ? `${m}m ${total % 60}s` : `${m}m`;
+};
 
 const dayKey = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -52,13 +59,14 @@ const AdminAnalytics = () => {
   const [days, setDays] = useState(30);
   const [events, setEvents] = useState<Ev[] | null>(null);
   const [missing, setMissing] = useState(false);
+  const [needsTimeSetup, setNeedsTimeSetup] = useState(false);
 
   useEffect(() => {
     setEvents(null);
     const since = new Date(Date.now() - days * 86400000).toISOString();
     supabase
       .from("site_events")
-      .select("created_at, type, name, path, referrer, visitor, device")
+      .select("*")
       .gte("created_at", since)
       .order("created_at", { ascending: false })
       .limit(20000)
@@ -66,7 +74,10 @@ const AdminAnalytics = () => {
         if (error) {
           setMissing(/site_events|relation|schema cache/i.test(error.message));
           setEvents([]);
-        } else setEvents(data ?? []);
+        } else {
+          setEvents(data ?? []);
+          setNeedsTimeSetup(!!data?.length && !("seconds" in data[0]));
+        }
       });
   }, [days]);
 
@@ -84,13 +95,33 @@ const AdminAnalytics = () => {
       if (byDay.has(k)) byDay.set(k, (byDay.get(k) ?? 0) + 1);
     }
     const mobile = views.filter((v) => v.device === "mobile").length;
+
+    // Per page: views, unique visitors and average time per view.
+    const times = ev.filter((e) => e.type === "time");
+    const totalSeconds = times.reduce((n, t) => n + (t.seconds ?? 0), 0);
+    const byPage = new Map<string, { views: number; visitors: Set<string>; seconds: number }>();
+    const row = (path: string) => {
+      if (!byPage.has(path)) byPage.set(path, { views: 0, visitors: new Set(), seconds: 0 });
+      return byPage.get(path)!;
+    };
+    for (const v of views) {
+      const r = row(v.path);
+      r.views++;
+      if (v.visitor) r.visitors.add(v.visitor);
+    }
+    for (const t of times) row(t.path).seconds += t.seconds ?? 0;
+    const pageRows = [...byPage.entries()]
+      .filter(([, r]) => r.views > 0)
+      .map(([path, r]) => ({ path, views: r.views, visitors: r.visitors.size, avg: r.seconds / r.views }))
+      .sort((a, b) => b.views - a.views);
     return {
       views: views.length,
       visitors,
       ctas: ctas.length,
       leads,
       days: [...byDay.entries()],
-      pages: top(views.map((v) => v.path)),
+      pageRows,
+      avgVisit: visitors ? totalSeconds / visitors : 0,
       refs: top(views.map((v) => v.referrer ?? "Direct / unknown")),
       actions: top(ctas.map((c) => (c.name ? ctaLabel(c.name) : null)), 8),
       mobilePct: views.length ? Math.round((mobile / views.length) * 100) : 0,
@@ -130,12 +161,20 @@ const AdminAnalytics = () => {
         </div>
       )}
 
+      {needsTimeSetup && (
+        <div className="mb-6 rounded-2xl border border-[hsl(var(--gold)/0.35)] bg-[hsl(var(--gold)/0.07)] p-5 text-[14px] text-txm leading-relaxed">
+          <p className="text-tx font-medium mb-1">One-time setup for time on page</p>
+          Open Supabase → SQL Editor, paste the contents of{" "}
+          <code className="text-gold">supabase/migrations/20261105120000_site_events_time.sql</code> and press Run.
+        </div>
+      )}
+
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 mb-6">
         {[
           { label: "Visitors", value: s.visitors, icon: Users, sub: `${s.mobilePct}% on mobile` },
           { label: "Page views", value: s.views, icon: Eye, sub: s.visitors ? `${(s.views / s.visitors).toFixed(1)} per visitor` : "—" },
-          { label: "Contact clicks", value: s.leads, icon: MessageCircle, sub: "WhatsApp, email, form", accent: true },
-          { label: "All CTA clicks", value: s.ctas, icon: MousePointerClick, sub: s.visitors ? `${((s.ctas / s.visitors) * 100).toFixed(1)}% of visitors` : "—" },
+          { label: "Avg. time per visitor", value: formatTime(s.avgVisit), icon: Clock, sub: "Time the site was on screen" },
+          { label: "Contact clicks", value: s.leads, icon: MessageCircle, sub: s.visitors ? `${((s.leads / s.visitors) * 100).toFixed(1)}% of visitors` : "WhatsApp, email, form", accent: true },
         ].map((c) => (
           <div
             key={c.label}
@@ -170,13 +209,37 @@ const AdminAnalytics = () => {
         </div>
       </Card>
 
-      <div className="grid lg:grid-cols-3 gap-4 md:gap-6">
-        <Card>
-          <CardHeader title="Top pages" />
-          <div className="p-5 md:p-6">
-            <BarList rows={s.pages} empty="No visits yet." />
-          </div>
-        </Card>
+      <Card className="mb-6">
+        <CardHeader title="Pages" hint="Visitors, views and average time per view on each page." />
+        <div className="p-5 md:p-6">
+          {s.pageRows.length === 0 ? (
+            <p className="text-[13px] text-txf py-6 text-center">No visits yet.</p>
+          ) : (
+            <table className="w-full text-[13px]">
+              <thead>
+                <tr className="text-left text-[11px] tracking-[1.5px] uppercase text-txf">
+                  <th className="font-normal pb-3">Page</th>
+                  <th className="font-normal pb-3 text-right pl-3">Visitors</th>
+                  <th className="font-normal pb-3 text-right pl-3">Views</th>
+                  <th className="font-normal pb-3 text-right pl-3 whitespace-nowrap">Avg. time</th>
+                </tr>
+              </thead>
+              <tbody>
+                {s.pageRows.map((r) => (
+                  <tr key={r.path} className="border-t border-white/[0.06]">
+                    <td className="py-2.5 text-tx break-all">{r.path}</td>
+                    <td className="py-2.5 text-right pl-3 text-txm tabular-nums">{r.visitors}</td>
+                    <td className="py-2.5 text-right pl-3 text-txm tabular-nums">{r.views}</td>
+                    <td className="py-2.5 text-right pl-3 text-gold tabular-nums whitespace-nowrap">{r.avg ? formatTime(r.avg) : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </Card>
+
+      <div className="grid lg:grid-cols-2 gap-4 md:gap-6">
         <Card>
           <CardHeader title="Where visitors come from" />
           <div className="p-5 md:p-6">

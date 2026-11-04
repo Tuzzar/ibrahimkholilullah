@@ -160,6 +160,7 @@ export type Database = {
           name: string | null
           path: string
           referrer: string | null
+          seconds: number | null
           type: string
           visitor: string | null
         }
@@ -170,6 +171,7 @@ export type Database = {
           name?: string | null
           path: string
           referrer?: string | null
+          seconds?: number | null
           type: string
           visitor?: string | null
         }
@@ -180,6 +182,7 @@ export type Database = {
           name?: string | null
           path?: string
           referrer?: string | null
+          seconds?: number | null
           type?: string
           visitor?: string | null
         }
