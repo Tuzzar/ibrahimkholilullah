@@ -35,6 +35,7 @@ import PageTransition from "./components/PageTransition";
 import Spotlight from "./components/fx/Spotlight";
 import CommandPalette from "./components/fx/CommandPalette";
 import Analytics from "./components/Analytics";
+import WhatsAppFab from "./components/WhatsAppFab";
 
 const queryClient = new QueryClient();
 
@@ -63,6 +64,7 @@ const App = () => {
             <CommandPalette />
             <Analytics />
             <LiveTimePill />
+            <WhatsAppFab />
             <Suspense fallback={<RouteFallback />}>
             <Routes>
             {["", "/bn"].flatMap((prefix) => [

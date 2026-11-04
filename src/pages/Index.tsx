@@ -66,7 +66,7 @@ const useFadeIn = () => {
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.02 }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -97,7 +97,7 @@ const Index = () => {
   }, []);
   const { hero, about, contact } = content;
   const visibleTestimonials = content.testimonials.filter((t) => t.visible && t.quote.trim());
-  const [recentPosts, setRecentPosts] = useState(DEFAULT_POSTS);
+  const [recentPosts, setRecentPosts] = useState<{ title: string; slug: string; excerpt: string; published_at: string | null; created_at?: string }[]>(DEFAULT_POSTS);
   const loadedProjects = usePublishedProjects();
   const allProjects = loadedProjects ?? [];
   const clients = allProjects.filter((p) => p.title.toLowerCase() !== "nexnish" && p.live);
@@ -106,7 +106,7 @@ const Index = () => {
   useEffect(() => {
     supabase
       .from("blog_posts")
-      .select("title, slug, excerpt, published_at")
+      .select("title, slug, excerpt, published_at, created_at")
       .eq("published", true)
       .order("published_at", { ascending: false })
       .limit(3)
@@ -131,7 +131,7 @@ const Index = () => {
         className="min-h-screen flex flex-col justify-end px-6 md:px-12 pt-28 pb-20 md:pb-24 relative overflow-hidden"
       >
         {/* Portrait — top left, blended into dark, no border/circle */}
-        <div className="absolute top-0 left-0 h-[60vh] md:h-[100vh] w-[90vw] md:w-[58vw] lg:w-[52vw] pointer-events-none overflow-hidden">
+        <div className="absolute top-0 left-0 h-[60vh] lg:h-[100vh] w-full sm:w-[90vw] lg:w-[52vw] pointer-events-none overflow-hidden">
           <img
             src={portrait}
             alt="Ibrahim Kholilullah"
@@ -140,7 +140,10 @@ const Index = () => {
             className="w-full h-full object-cover object-center animate-fade-up"
             style={{
               animationDelay: "0.1s",
-              filter: "brightness(1.35) contrast(1.1)",
+              // The photo's background is pure black; "screen" turns that black into the matte page
+              // colour while keeping hair and beard detail, so there is no darker patch around it.
+              mixBlendMode: "screen",
+              filter: "brightness(1.3) contrast(1.08)",
               maskImage:
                 "radial-gradient(ellipse 90% 95% at 28% 42%, #000 55%, rgba(0,0,0,0.7) 75%, transparent 95%)",
               WebkitMaskImage:
@@ -167,7 +170,7 @@ const Index = () => {
 
         <div className="absolute inset-0 hero-noise opacity-[0.025] pointer-events-none" />
         <div
-          className="hidden md:block absolute right-12 top-0 bottom-0 w-px pointer-events-none"
+          className="hidden lg:block absolute right-12 top-0 bottom-0 w-px pointer-events-none"
           style={{
             background:
               "linear-gradient(to bottom, transparent 20%, hsl(var(--border)) 50%, transparent 90%)",
@@ -175,12 +178,12 @@ const Index = () => {
         />
 
         {/* Content moved to RIGHT side so it doesn't overlap the portrait on the left */}
-        <div className="relative w-full md:w-[55%] lg:w-[50%] md:ml-auto md:text-right flex flex-col mt-[48vh] md:mt-0">
-          <div className="order-last md:order-first mt-12 md:mt-0 md:mb-12 flex md:justify-end animate-fade-up" style={{ animationDelay: "0.5s" }}>
+        <div className="relative w-full lg:w-[50%] lg:ml-auto lg:text-right flex flex-col mt-[36vh] lg:mt-0">
+          <div className="order-last lg:order-first mt-12 lg:mt-0 lg:mb-10 flex lg:justify-end animate-fade-up" style={{ animationDelay: "0.5s" }}>
             <HeroBuild />
           </div>
           <p
-            className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6 animate-fade-up"
+            className="text-[11px] sm:text-[11.5px] tracking-[2px] sm:tracking-[4px] uppercase text-txf mb-5 lg:mb-6 animate-fade-up"
             style={{ animationDelay: "0.2s" }}
           >
             <Scramble text={hero.eyebrow} duration={1100} />
@@ -200,18 +203,34 @@ const Index = () => {
             </span>
           </h1>
           <div
-            className="w-[60px] h-px bg-border mb-8 animate-fade-up md:ml-auto"
+            className="w-[60px] h-px bg-border mb-6 lg:mb-8 animate-fade-up lg:ml-auto"
             style={{ animationDelay: "0.6s" }}
           />
           <p
-            className="whitespace-pre-line text-[11px] tracking-[2.5px] uppercase text-txm leading-[2.5] animate-fade-up"
+            className="whitespace-pre-line text-[10.5px] sm:text-[11px] tracking-[1.2px] sm:tracking-[2.5px] uppercase text-txm leading-[2.2] lg:leading-[2.5] animate-fade-up"
             style={{ animationDelay: "0.75s" }}
           >
             {hero.roles}
           </p>
+          {/* Phones and tablets: the main actions, right under the name */}
+          <div className="lg:hidden flex flex-wrap gap-2.5 mt-7 animate-fade-up" style={{ animationDelay: "0.9s" }}>
+            <button
+              type="button"
+              onClick={openHireModal}
+              className="h-12 px-6 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11.5px] tracking-[1.5px] uppercase font-semibold cursor-pointer"
+            >
+              {t.nav.startProject}
+            </button>
+            <a
+              href="#projects"
+              className="inline-flex items-center h-12 px-6 rounded-full border border-border text-[11.5px] tracking-[1.5px] uppercase font-medium text-tx"
+            >
+              {h.seeWork}
+            </a>
+          </div>
         </div>
 
-        <div className="hidden md:flex absolute left-11 bottom-12 flex-col items-center gap-2">
+        <div className="hidden lg:flex absolute left-11 bottom-12 flex-col items-center gap-2">
           <span className="text-[10.5px] tracking-[3px] uppercase text-txf [writing-mode:vertical-rl]">
             {t.common.scroll}
           </span>
@@ -228,14 +247,14 @@ const Index = () => {
           {content.stats.map((s, i) => (
             <div
               key={s.label}
-              className={`py-9 px-6 text-center border-border ${
+              className={`py-8 sm:py-9 px-3 sm:px-6 text-center border-border ${
                 i < 3 ? "md:border-r" : ""
-              } ${i === 0 ? "border-r" : ""} ${i === 2 ? "border-r" : ""}`}
+              } ${i % 2 === 0 ? "border-r" : ""} ${i < 2 ? "border-b md:border-b-0" : ""}`}
             >
               <CountUp
                 end={s.value}
                 suffix={s.suffix}
-                className="font-serif-display text-5xl font-light text-gold leading-none inline-block"
+                className="font-serif-display text-4xl sm:text-5xl font-light text-gold leading-none inline-block whitespace-nowrap"
               />
               <div className="text-[10.5px] tracking-[2.5px] uppercase text-txf mt-2">{s.label}</div>
             </div>
@@ -405,13 +424,13 @@ const Index = () => {
             {h.process.map((p, i) => (
               <div
                 key={p.n}
-                className={`py-8 px-7 sm:px-8 lg:px-12 ${i < h.process.length - 1 ? "md:border-r border-border" : ""} ${i % 2 === 0 ? "sm:border-r md:border-r" : ""}`}
+                className={`py-7 sm:py-8 sm:px-8 lg:px-12 border-border ${i < h.process.length - 1 ? "border-b sm:border-b-0 md:border-r" : ""} ${i % 2 === 0 ? "sm:border-r" : ""}`}
               >
                 <div className="font-serif-display text-4xl font-light text-txf leading-none mb-4">
                   {p.n}
                 </div>
                 <h3 className="text-[11.5px] tracking-[2px] uppercase text-tx mb-2">{p.t}</h3>
-                <p className="text-[13px] text-txm leading-[1.9] max-w-[220px]">{p.d}</p>
+                <p className="text-[13px] text-txm leading-[1.9] sm:max-w-[220px]">{p.d}</p>
               </div>
             ))}
           </div>
@@ -507,8 +526,8 @@ const Index = () => {
                 data-spotlight className="group flex flex-col p-7 md:p-8 bg-background hover:bg-bgh transition-colors"
               >
                 <p className="text-[10.5px] tracking-[2.5px] uppercase text-txf mb-3">
-                  {post.published_at
-                    ? new Date(post.published_at).toLocaleDateString(dateLocale, { day: "numeric", month: "short", year: "numeric" })
+                  {post.published_at || post.created_at
+                    ? new Date(post.published_at || post.created_at!).toLocaleDateString(dateLocale, { day: "numeric", month: "short", year: "numeric" })
                     : h.article}
                 </p>
                 <h3 className="font-serif-display text-xl font-medium text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">

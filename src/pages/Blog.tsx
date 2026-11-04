@@ -12,6 +12,7 @@ interface BlogPost {
   excerpt: string;
   cover_image: string | null;
   published_at: string | null;
+  created_at: string;
 }
 
 const Blog = () => {
@@ -23,7 +24,7 @@ const Blog = () => {
   useEffect(() => {
     supabase
       .from("blog_posts")
-      .select("id, title, slug, excerpt, cover_image, published_at")
+      .select("id, title, slug, excerpt, cover_image, published_at, created_at")
       .eq("published", true)
       .order("published_at", { ascending: false })
       .then(({ data }) => {
@@ -92,7 +93,7 @@ const Blog = () => {
                   </div>
                 )}
                 <p className="text-[10.5px] tracking-[2.5px] uppercase text-txf mb-3">
-                  {fmtDate(post.published_at)}
+                  {fmtDate(post.published_at || post.created_at)}
                 </p>
                 <h2 className="font-serif-display text-xl font-medium text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">
                   {post.title}

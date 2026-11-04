@@ -116,6 +116,7 @@ const SiteNav = () => {
     <>
       <header
         onFocusCapture={() => setHidden(false)}
+        style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           show ? "translate-y-0" : "-translate-y-[130%]"
         }`}
@@ -135,7 +136,7 @@ const SiteNav = () => {
           <ul
             ref={listRef}
             onMouseLeave={() => setHoverIdx(null)}
-            className="hidden md:flex relative items-center gap-1 list-none"
+            className="hidden lg:flex relative items-center gap-1 list-none"
           >
             <span
               aria-hidden
@@ -162,7 +163,7 @@ const SiteNav = () => {
           </ul>
 
           {/* Desktop actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <Link
               to={switchTo}
               title={t.nav.switchLabel}
@@ -176,7 +177,7 @@ const SiteNav = () => {
               onClick={openCommandPalette}
               aria-label="Quick navigation"
               title="Quick navigation (⌘K)"
-              className="hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-border text-[11px] text-txf hover:text-gold hover:border-[hsl(var(--gold))] transition-colors cursor-pointer"
+              className="hidden xl:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-border text-[11px] text-txf hover:text-gold hover:border-[hsl(var(--gold))] transition-colors cursor-pointer"
             >
               <kbd className="font-body">⌘</kbd>
               <kbd className="font-body">K</kbd>
@@ -204,7 +205,7 @@ const SiteNav = () => {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((o) => !o)}
-            className={`md:hidden relative z-[60] flex flex-col justify-center items-center gap-[6px] w-11 h-11 rounded-full transition-colors ${
+            className={`lg:hidden relative z-[60] flex flex-col justify-center items-center gap-[6px] w-11 h-11 rounded-full transition-colors ${
               atTop && !menuOpen ? "" : "bg-white/[0.06]"
             }`}
           >
@@ -227,7 +228,7 @@ const SiteNav = () => {
       <div
         id="mobile-menu"
         aria-hidden={!menuOpen}
-        className={`md:hidden fixed inset-0 z-40 bg-[hsl(var(--background)/0.97)] backdrop-blur-xl transition-opacity duration-500 ${
+        className={`lg:hidden fixed inset-0 z-40 bg-[hsl(var(--background)/0.97)] backdrop-blur-xl transition-opacity duration-500 ${
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >

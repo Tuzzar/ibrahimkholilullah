@@ -129,8 +129,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
       {children}
 
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-        <DialogContent className="max-w-[460px] p-6 sm:p-8 bg-[#0e0e0e] border border-border/80 text-tx shadow-2xl rounded-none sm:rounded-none">
-          <div className="film-grain" aria-hidden />
+        <DialogContent data-lenis-prevent className="w-[calc(100vw-2rem)] max-h-[90dvh] overflow-y-auto max-w-[460px] p-6 sm:p-8 bg-[#141312] border border-border/80 text-tx shadow-2xl rounded-none sm:rounded-none">
 
           {!submitted ? (
             <>
@@ -158,7 +157,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                     onChange={(e) => setName(e.target.value)}
                     placeholder={h.namePh}
                     disabled={loading}
-                    className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-xs text-tx placeholder:text-txf/50 outline-none transition-colors"
+                    className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-base sm:text-xs text-tx placeholder:text-txf/50 outline-none transition-colors"
                   />
                 </div>
 
@@ -173,7 +172,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                     onChange={(e) => setWhatsapp(e.target.value)}
                     placeholder={h.whatsappPh}
                     disabled={loading}
-                    className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-xs text-tx placeholder:text-txf/50 outline-none transition-colors"
+                    className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-base sm:text-xs text-tx placeholder:text-txf/50 outline-none transition-colors"
                   />
                 </div>
 
@@ -188,7 +187,7 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={h.messagePh}
                     disabled={loading}
-                    className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-xs text-tx placeholder:text-txf/50 outline-none transition-colors resize-none leading-relaxed"
+                    className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-base sm:text-xs text-tx placeholder:text-txf/50 outline-none transition-colors resize-none leading-relaxed"
                   />
                 </div>
 

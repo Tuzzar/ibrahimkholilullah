@@ -13,6 +13,7 @@ interface BlogPost {
   content: string;
   cover_image: string | null;
   published_at: string | null;
+  created_at: string;
 }
 
 const BlogPost = () => {
@@ -87,7 +88,7 @@ const BlogPost = () => {
             "name": "Ibrahim Kholilullah",
             "url": "https://ibrahimkholilullah.com"
           },
-          "datePublished": post.published_at,
+          "datePublished": post.published_at || post.created_at,
           "url": canonicalUrl
         })}</script>
       </Seo>
@@ -103,7 +104,7 @@ const BlogPost = () => {
           {b.back}
         </Link>
         <p className="text-[10.5px] tracking-[3px] uppercase text-txf mb-5">
-          {fmtDate(post.published_at)} &nbsp;·&nbsp; Ibrahim Kholilullah
+          {fmtDate(post.published_at || post.created_at)} &nbsp;·&nbsp; Ibrahim Kholilullah
         </p>
         <h1
           className="font-serif-display font-light leading-[1.05] tracking-tight mb-6"

@@ -49,7 +49,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
             className="w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
           />
           {/* Dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/30 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
 
           {/* Gold corner accents — reveal on hover */}
           <span className="absolute top-3 left-3 w-5 h-px bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
