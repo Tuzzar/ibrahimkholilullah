@@ -14,6 +14,8 @@ import {
   Menu,
   X,
   BarChart3,
+  Layers,
+  ScrollText,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -29,7 +31,9 @@ const groups = [
     title: "Content",
     items: [
       { to: "/admin/content", label: "Homepage", icon: FileText },
+      { to: "/admin/services", label: "Services", icon: Layers },
       { to: "/admin/projects", label: "Projects", icon: FolderKanban },
+      { to: "/admin/case-studies", label: "Case Studies", icon: ScrollText },
       { to: "/admin/blog", label: "Blog", icon: BookOpen },
       { to: "/admin/contact", label: "Contact", icon: Phone },
     ],

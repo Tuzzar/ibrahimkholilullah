@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { openHireModal } from "@/components/HireModal";
 import { caseStudies, caseStudyBySlug, localizedCaseStudy } from "@/data/caseStudies";
 import { Seo, localize, useI18n } from "@/i18n";
+import { useOverrides } from "@/lib/overrides";
 
 const SITE = "https://ibrahimkholilullah.com";
 
@@ -11,9 +12,17 @@ const CaseStudy = () => {
   const { slug } = useParams();
   const { t, to, lang } = useI18n();
   const l = t.caseStudy;
+  const overrides = useOverrides().cases[lang];
   const found = caseStudyBySlug(slug);
   if (!found) return <Navigate to={to("/projects")} replace />;
-  const cs = localizedCaseStudy(found, lang);
+  const merged = { ...localizedCaseStudy(found, lang), ...overrides[found.slug] };
+  // Multi-line admin fields can leave blank lines behind.
+  const cs = {
+    ...merged,
+    approach: merged.approach.filter((x) => x.trim()),
+    role: merged.role.filter((x) => x.trim()),
+    results: merged.results.filter((x) => x.trim()),
+  };
   const category = t.categories[cs.category] ?? cs.category;
 
   const idx = caseStudies.findIndex((c) => c.slug === cs.slug);

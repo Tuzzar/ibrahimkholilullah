@@ -48,6 +48,24 @@ export const Field = ({ label, hint, children, className = "" }: { label: string
   </label>
 );
 
+/** English / বাংলা switch for pages that edit both languages. */
+export const LangTabs = ({ lang, onChange }: { lang: "en" | "bn"; onChange: (l: "en" | "bn") => void }) => (
+  <div className="inline-flex rounded-full border border-white/10 p-1">
+    {(["en", "bn"] as const).map((l) => (
+      <button
+        key={l}
+        type="button"
+        onClick={() => onChange(l)}
+        className={`h-8 px-4 rounded-full text-[12px] cursor-pointer transition-colors ${
+          lang === l ? "bg-[hsl(var(--gold))] text-[hsl(var(--background))]" : "text-txm hover:text-tx"
+        }`}
+      >
+        {l === "en" ? "English" : "বাংলা"}
+      </button>
+    ))}
+  </div>
+);
+
 export const btn = {
   primary:
     "inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11px] tracking-[2px] uppercase font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer",

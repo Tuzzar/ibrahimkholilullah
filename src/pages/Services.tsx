@@ -5,10 +5,12 @@ import { openHireModal } from "@/components/HireModal";
 import { caseStudies, localizedCaseStudy } from "@/data/caseStudies";
 import Scramble from "@/components/fx/Scramble";
 import { Seo, useI18n } from "@/i18n";
+import { useOverrides } from "@/lib/overrides";
 
 const Services = () => {
   const { t, to, lang } = useI18n();
-  const c = t.services;
+  const saved = useOverrides().services[lang];
+  const c = { ...t.services, items: saved.items ?? t.services.items, faqs: saved.faqs ?? t.services.faqs };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -50,7 +52,7 @@ const Services = () => {
               <h2 className="font-serif-display text-3xl font-light text-gold mb-3">{s.name}</h2>
               <p className="text-[14px] text-txm leading-[1.8] mb-6">{s.desc}</p>
               <ul className="space-y-2 mb-6 list-none flex-1">
-                {s.includes.map((i) => (
+                {s.includes.filter((i) => i.trim()).map((i) => (
                   <li key={i} className="flex gap-3 text-[13.5px] text-tx">
                     <span className="text-gold" aria-hidden>✦</span>
                     {i}

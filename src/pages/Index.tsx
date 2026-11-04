@@ -9,6 +9,7 @@ import Marquee from "@/components/Marquee";
 import { openHireModal } from "@/components/HireModal";
 import { useSiteContent } from "@/lib/siteContent";
 import { Seo, useI18n } from "@/i18n";
+import { useOverrides } from "@/lib/overrides";
 import SiteFooter from "@/components/SiteFooter";
 import { caseStudyPathFor } from "@/data/caseStudies";
 import SiteNav from "@/components/SiteNav";
@@ -84,8 +85,9 @@ const Fade = ({ children, className = "" }: { children: React.ReactNode; classNa
 
 const Index = () => {
   const content = useSiteContent();
-  const { t, to, dateLocale } = useI18n();
+  const { t, to, lang, dateLocale } = useI18n();
   const h = t.home;
+  const homeServices = useOverrides().services[lang].home ?? h.services;
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -342,7 +344,7 @@ const Index = () => {
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 mt-12 border-t border-l border-brs">
-            {h.services.map((s) => (
+            {homeServices.map((s) => (
               <div
                 key={s.n}
                 data-spotlight className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"

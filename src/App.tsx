@@ -23,6 +23,8 @@ const AdminContent = lazy(() => import("./pages/admin/AdminContent.tsx"));
 const AdminUsers = lazy(() => import("./pages/admin/AdminUsers.tsx"));
 const AdminBlog = lazy(() => import("./pages/admin/AdminBlog.tsx"));
 const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics.tsx"));
+const AdminServices = lazy(() => import("./pages/admin/AdminServices.tsx"));
+const AdminCaseStudies = lazy(() => import("./pages/admin/AdminCaseStudies.tsx"));
 import { AuthProvider } from "./contexts/AuthContext";
 import { HireModalProvider } from "./components/HireModal";
 import CustomCursor from "./components/CustomCursor";
@@ -73,6 +75,8 @@ const App = () => (
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<Dashboard />} />
               <Route path="analytics" element={<AdminAnalytics />} />
+              <Route path="services" element={<AdminServices />} />
+              <Route path="case-studies" element={<AdminCaseStudies />} />
               <Route path="projects" element={<AdminProjects />} />
               <Route path="messages" element={<AdminMessages />} />
               <Route path="contact" element={<AdminContact />} />
