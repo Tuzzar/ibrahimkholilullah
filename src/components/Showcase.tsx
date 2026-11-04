@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Project } from "@/data/projects";
 import { caseStudyPathFor } from "@/data/caseStudies";
+import { useI18n } from "@/i18n";
 
 /** Full-page screenshots in /public/projects/full (see scripts/capture-projects.mjs). */
 const FULL = new Set([
@@ -18,6 +19,7 @@ const imageFor = (p: Project) => (FULL.has(slugOf(p.title)) ? `/projects/full/${
 const hostOf = (url?: string) => (url ? url.replace(/^https?:\/\//, "").replace(/\/.*$/, "") : "");
 
 const Card = ({ p, i, total }: { p: Project; i: number; total: number }) => {
+  const { t, to } = useI18n();
   const caseStudy = caseStudyPathFor(p.title);
   const full = FULL.has(slugOf(p.title));
   return (
@@ -52,7 +54,7 @@ const Card = ({ p, i, total }: { p: Project; i: number; total: number }) => {
           )}
           {full && (
             <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-background/80 backdrop-blur text-[10px] tracking-[2px] uppercase text-txf opacity-100 group-hover:opacity-0 transition-opacity hidden md:inline">
-              Hover to scroll
+              {t.common.hoverScroll}
             </span>
           )}
         </div>
@@ -62,17 +64,17 @@ const Card = ({ p, i, total }: { p: Project; i: number; total: number }) => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-5">
         <div>
           <p className="text-[11px] tracking-[2.5px] uppercase text-txf">
-            {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} &nbsp;·&nbsp; <span className="text-gold">{p.category}</span>
+            {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} &nbsp;·&nbsp; <span className="text-gold">{t.categories[p.category] ?? p.category}</span>
           </p>
           <h3 className="font-serif-display text-3xl md:text-4xl font-light text-tx mt-1.5">{p.title}</h3>
         </div>
         <div className="flex gap-2 shrink-0">
           {caseStudy && (
             <Link
-              to={caseStudy}
+              to={to(caseStudy)}
               className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11px] tracking-[2px] uppercase font-semibold hover:opacity-90"
             >
-              Case study →
+              {t.common.caseStudy}
             </Link>
           )}
           {p.live && (
@@ -82,7 +84,7 @@ const Card = ({ p, i, total }: { p: Project; i: number; total: number }) => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-border text-[11px] tracking-[2px] uppercase text-txm hover:text-gold hover:border-[hsl(var(--gold))]"
             >
-              Live ↗
+              {t.common.live}
             </a>
           )}
         </div>
@@ -96,6 +98,7 @@ const Card = ({ p, i, total }: { p: Project; i: number; total: number }) => {
  * Mobile / touch: a regular swipeable carousel.
  */
 const Showcase = ({ projects, header }: { projects: Project[]; header: React.ReactNode }) => {
+  const { t, to } = useI18n();
   const outer = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(false);
@@ -160,11 +163,11 @@ const Showcase = ({ projects, header }: { projects: Project[]; header: React.Rea
             <Card key={p.id} p={p} i={i} total={projects.length} />
           ))}
           <Link
-            to="/projects"
+            to={to("/projects")}
             className="shrink-0 w-[60vw] sm:w-[40vw] md:w-[28vw] snap-center rounded-2xl border border-dashed border-border flex flex-col items-center justify-center text-center p-8 hover:border-[hsl(var(--gold))] transition-colors group"
           >
-            <span className="font-serif-display text-3xl md:text-4xl text-tx group-hover:text-gold transition-colors">All projects</span>
-            <span className="mt-3 text-[11px] tracking-[2.5px] uppercase text-gold">Explore →</span>
+            <span className="font-serif-display text-3xl md:text-4xl text-tx group-hover:text-gold transition-colors">{t.common.allProjects}</span>
+            <span className="mt-3 text-[11px] tracking-[2.5px] uppercase text-gold">{t.common.explore}</span>
           </Link>
         </div>
       </div>

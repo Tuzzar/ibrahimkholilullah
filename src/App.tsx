@@ -49,7 +49,6 @@ const App = () => (
       <Sonner />
       <LoadingScreen />
       <CustomCursor />
-      <LiveTimePill />
       <BrowserRouter>
         <AuthProvider>
           <HireModalProvider>
@@ -58,15 +57,18 @@ const App = () => (
             <Spotlight />
             <CommandPalette />
             <Analytics />
+            <LiveTimePill />
             <Suspense fallback={<RouteFallback />}>
             <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/:slug" element={<CaseStudy />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
+            {["", "/bn"].flatMap((prefix) => [
+              <Route key={`${prefix}/`} path={prefix || "/"} element={<Index />} />,
+              <Route key={`${prefix}/about`} path={`${prefix}/about`} element={<About />} />,
+              <Route key={`${prefix}/projects`} path={`${prefix}/projects`} element={<Projects />} />,
+              <Route key={`${prefix}/case`} path={`${prefix}/projects/:slug`} element={<CaseStudy />} />,
+              <Route key={`${prefix}/services`} path={`${prefix}/services`} element={<Services />} />,
+              <Route key={`${prefix}/blog`} path={`${prefix}/blog`} element={<Blog />} />,
+              <Route key={`${prefix}/post`} path={`${prefix}/blog/:slug`} element={<BlogPost />} />,
+            ])}
             <Route path="/auth" element={<Auth />} />
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<Dashboard />} />

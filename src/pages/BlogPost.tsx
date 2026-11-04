@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { openHireModal } from "@/components/HireModal";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import { Seo, useI18n } from "@/i18n";
 
 interface BlogPost {
   id: string;
@@ -19,6 +18,8 @@ interface BlogPost {
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const { t, to, dateLocale } = useI18n();
+  const b = t.blog;
   const [post, setPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -32,17 +33,17 @@ const BlogPost = () => {
       .maybeSingle()
       .then(({ data }) => {
         if (!data) {
-          navigate("/blog", { replace: true });
+          navigate(to("/blog"), { replace: true });
         } else {
           setPost(data);
         }
         setLoading(false);
       });
-  }, [slug, navigate]);
+  }, [slug, navigate, to]);
 
   const fmtDate = (iso: string | null) => {
     if (!iso) return "";
-    return new Date(iso).toLocaleDateString("en-GB", {
+    return new Date(iso).toLocaleDateString(dateLocale, {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -52,7 +53,7 @@ const BlogPost = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <p className="text-txf text-[11.5px] tracking-[3px] uppercase">Loading…</p>
+        <p className="text-txf text-[11.5px] tracking-[3px] uppercase">{t.common.loading}</p>
       </div>
     );
   }
@@ -65,20 +66,10 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
-      <Helmet>
-        <title>{seoTitle}</title>
-        <meta name="description" content={post.excerpt} />
-        <link rel="canonical" href={canonicalUrl} />
+      <Seo title={seoTitle} description={post.excerpt} path={`/blog/${post.slug}`} single>
         <meta name="author" content="Ibrahim Kholilullah" />
-
-        {/* Open Graph */}
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:title" content={seoTitle} />
-        <meta property="og:description" content={post.excerpt} />
-        {post.cover_image && (
-          <meta property="og:image" content={post.cover_image} />
-        )}
+        {post.cover_image && <meta property="og:image" content={post.cover_image} />}
 
         {/* Article schema — helps Google Feature Snippets */}
         <script type="application/ld+json">{JSON.stringify({
@@ -101,17 +92,17 @@ const BlogPost = () => {
           "datePublished": post.published_at,
           "url": canonicalUrl
         })}</script>
-      </Helmet>
+      </Seo>
 
       <SiteNav />
 
       {/* HERO */}
       <section className="px-6 md:px-12 pt-40 pb-12 border-b border-border max-w-4xl mx-auto">
         <Link
-          to="/blog"
+          to={to("/blog")}
           className="inline-block text-[10.5px] tracking-[3px] uppercase text-txf hover:text-gold mb-8 transition-colors"
         >
-          ← Back to Blog
+          {b.back}
         </Link>
         <p className="text-[10.5px] tracking-[3px] uppercase text-txf mb-5">
           {fmtDate(post.published_at)} &nbsp;·&nbsp; Ibrahim Kholilullah
@@ -153,11 +144,10 @@ const BlogPost = () => {
             className="w-12 h-12 object-contain shrink-0"
           />
           <div>
-            <p className="text-[11.5px] tracking-[2px] uppercase text-txf mb-1">Written by</p>
+            <p className="text-[11.5px] tracking-[2px] uppercase text-txf mb-1">{b.writtenBy}</p>
             <p className="font-serif-display text-lg text-tx mb-1">Ibrahim Kholilullah</p>
             <p className="text-[12px] text-txm leading-[1.8]">
-              Custom web developer and UI/UX designer in Dhaka, Bangladesh — building fast websites,
-              web apps, admin dashboards and e-commerce systems with React, Next.js and Node.js.
+              {b.bio}
             </p>
             <a
               href="https://wa.me/8801758891503?text=Hi%20Ibrahim%2C%20I%20read%20your%20blog%20and%20would%20like%20to%20talk%20about%20a%20project."
@@ -165,7 +155,7 @@ const BlogPost = () => {
               rel="noopener noreferrer"
               className="inline-block mt-3 text-[11.5px] tracking-[2px] uppercase text-gold hover:opacity-70 transition-opacity"
             >
-              Chat on WhatsApp →
+              {b.whatsapp}
             </a>
           </div>
         </div>

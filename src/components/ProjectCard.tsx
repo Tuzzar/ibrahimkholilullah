@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import type { Project } from "@/data/projects";
 import { caseStudyPathFor } from "@/data/caseStudies";
+import { useI18n } from "@/i18n";
 
 const aspectClass: Record<Project["aspect"], string> = {
   tall: "aspect-[3/4]",
@@ -11,6 +12,7 @@ const aspectClass: Record<Project["aspect"], string> = {
 
 export const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const { t, to } = useI18n();
   const caseStudyPath = caseStudyPathFor(project.title);
 
   useEffect(() => {
@@ -57,7 +59,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
 
           {/* Category micro tag */}
           <span className="absolute top-4 right-4 text-[10.5px] tracking-[2.5px] uppercase font-medium text-gold/90 px-2 py-1 bg-background/60 backdrop-blur-sm">
-            {project.category}
+            {t.categories[project.category] ?? project.category}
           </span>
 
           {/* Info — always visible at bottom */}
@@ -79,15 +81,15 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
                   }}
                   className="text-[11.5px] tracking-[2px] uppercase font-medium text-tx hover:text-gold flex items-center gap-1.5 transition-colors"
                 >
-                  Live Site <span aria-hidden>↗</span>
+                  {t.common.liveSite} <span aria-hidden>↗</span>
                 </a>
               )}
               {caseStudyPath ? (
                 <Link
-                  to={caseStudyPath}
+                  to={to(caseStudyPath)}
                   className="text-[11.5px] tracking-[2px] uppercase font-medium text-gold hover:opacity-75 flex items-center gap-1.5 transition-colors"
                 >
-                  Case Study <span aria-hidden>→</span>
+                  {t.common.caseStudyShort} <span aria-hidden>→</span>
                 </Link>
               ) : (
                 project.caseStudy && (
@@ -95,7 +97,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
                     href={project.caseStudy}
                     className="text-[11.5px] tracking-[2px] uppercase font-medium text-txm hover:text-gold flex items-center gap-1.5 transition-colors"
                   >
-                    Case Study <span aria-hidden>→</span>
+                    {t.common.caseStudyShort} <span aria-hidden>→</span>
                   </a>
                 )
               )}
@@ -107,12 +109,15 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
   );
 };
 
-export const ComingSoonCard = () => (
+export const ComingSoonCard = () => {
+  const { t } = useI18n();
+  return (
   <div className="mb-6 break-inside-avoid">
     <div className="relative aspect-[4/5] border border-dashed border-border/60 flex flex-col items-center justify-center text-center px-6 bg-[hsl(var(--bgc))]/40">
-      <span className="text-[11.5px] tracking-[3px] uppercase text-gold/80 mb-3">Next</span>
-      <p className="font-serif-display italic text-xl text-txm">More projects coming soon</p>
+      <span className="text-[11.5px] tracking-[3px] uppercase text-gold/80 mb-3">{t.common.next}</span>
+      <p className="font-serif-display italic text-xl text-txm">{t.common.comingSoon}</p>
       <span className="mt-4 w-8 h-px bg-border" />
     </div>
   </div>
 );
+};

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -105,15 +105,15 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Hind Siliguri', system-ui, sans-serif;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
 }
 
 @layer utilities {
-  .font-serif-display { font-family: 'Cormorant Garamond', Georgia, serif; }
-  .font-body { font-family: 'Inter', system-ui, sans-serif; }
+  .font-serif-display { font-family: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif; }
+  .font-body { font-family: 'Inter', 'Hind Siliguri', system-ui, sans-serif; }
 
   .input {
     @apply w-full bg-transparent border border-border px-3 py-2 text-tx outline-none focus:border-[hsl(var(--gold))] text-sm;
@@ -223,7 +223,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .article-body > * + * { margin-top: 1.25em; }
 .article-body h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif;
   font-weight: 500;
   font-size: clamp(1.7rem, 3.2vw, 2.3rem);
   line-height: 1.15;
@@ -234,7 +234,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .article-body > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .article-body h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif;
   font-weight: 600;
   font-size: 1.45rem;
   color: hsl(var(--gold));
@@ -253,12 +253,12 @@ html.lenis, html.lenis body { height: auto; }
 .article-body ol > li { counter-increment: item; }
 .article-body ol > li::before {
   content: counter(item, decimal-leading-zero); position: absolute; left: 0; top: .05em;
-  color: hsl(var(--gold)); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.05em;
+  color: hsl(var(--gold)); font-family: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif; font-size: 1.05em;
 }
 .article-body blockquote {
   border-left: 2px solid hsl(var(--gold));
   padding: .4em 0 .4em 1.2em;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif;
   font-size: 1.35em; font-style: italic; line-height: 1.5;
   color: hsl(var(--tx));
 }
@@ -292,3 +292,18 @@ html.lenis, html.lenis body { height: auto; }
 
 @keyframes stack-progress { from { width: 0%; } to { width: 100%; } }
 .animate-stack-progress { animation: stack-progress 3.8s linear forwards; }
+
+/* ── Bangla pages ──────────────────────────────────────────────────────── */
+/* Wide letter-spacing breaks Bangla conjuncts; synthetic italics look wrong. */
+html[lang="bn"] body * { letter-spacing: normal !important; }
+html[lang="bn"] em, html[lang="bn"] .italic { font-style: normal; }
+html[lang="bn"] h1, html[lang="bn"] h2 { line-height: 1.25 !important; }
+html[lang="bn"] .reveal-mask { line-height: 1.3; padding-bottom: 0.2em; }
+html[lang="bn"] .font-serif-display { font-weight: 500; }
+/* Bangla script reads smaller than Latin at the same size. */
+html[lang="bn"] [class*="text-[10"], html[lang="bn"] [class*="text-[9"] { font-size: 12.5px; }
+html[lang="bn"] [class*="text-[11"] { font-size: 13.5px; }
+html[lang="bn"] [class*="text-[12"] { font-size: 14px; }
+html[lang="bn"] [class*="text-[13"] { font-size: 15px; line-height: 1.85; }
+html[lang="bn"] [class*="text-[14"] { font-size: 16px; }
+html[lang="bn"] #hero h1 { font-size: clamp(2.75rem, 5.6vw, 4.9rem) !important; line-height: 1.02 !important; }

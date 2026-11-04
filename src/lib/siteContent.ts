@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { langOf } from "@/i18n";
 
 /**
  * Editable site copy, stored in the `site_content` table (one row per section,
@@ -11,10 +13,13 @@ export type Stat = { value: number; suffix: string; label: string };
 export type ContactItem = { label: string; value: string; href: string };
 export type Testimonial = { quote: string; name: string; role: string; visible: boolean };
 
+type SiteHero = { eyebrow: string; firstName: string; lastName: string; roles: string };
+type SiteAbout = { heading: string; headingAccent: string; p1: string; p2: string };
+
 export type SiteContent = {
-  hero: { eyebrow: string; firstName: string; lastName: string; roles: string };
+  hero: SiteHero;
   stats: Stat[];
-  about: { heading: string; headingAccent: string; p1: string; p2: string };
+  about: SiteAbout;
   contact: {
     items: ContactItem[];
     availability: string;
@@ -24,10 +29,38 @@ export type SiteContent = {
   };
   testimonials: Testimonial[];
   status: { visible: boolean; text: string };
+  /** Bangla copy for /bn pages. Numbers, links and testimonials are shared with English. */
+  bn: {
+    hero: SiteHero;
+    about: SiteAbout;
+    statLabels: string[];
+    contact: { availability: string; cardTitle: string; cardText: string; buttonLabel: string };
+  };
 };
 
 export const DEFAULT_CONTENT: SiteContent = {
   status: { visible: false, text: "" },
+  bn: {
+    hero: {
+      eyebrow: "ঢাকা, বাংলাদেশ · পার্সোনাল স্টুডিও",
+      firstName: "ইব্রাহিম",
+      lastName: "খলিলুল্লাহ",
+      roles: "কাস্টম ওয়েব ডেভেলপার  ·  UI/UX ডিজাইনার\nNext.js  ·  React  ·  Node.js  ·  Meta Ads",
+    },
+    about: {
+      heading: "এজেন্সি নই —",
+      headingAccent: "কিন্তু কাজ করি এজেন্সির মতোই।",
+      p1: "আমি ইব্রাহিম খলিলুল্লাহ, ঢাকার একজন কাস্টম ওয়েব ডেভেলপার ও UI/UX ডিজাইনার। ৬ বছরের বেশি সময় ধরে React, Next.js, Vite ও Node.js দিয়ে শুরু থেকে ওয়েবসাইট, ওয়েব অ্যাপ আর ই-কমার্স সিস্টেম বানাচ্ছি — নিজস্ব ডাটাবেস, সার্ভার-সাইড ট্র্যাকিং আর যারা ব্যবসা চালান তাদের জন্য বানানো অ্যাডমিন ড্যাশবোর্ডসহ।",
+      p2: "একা কাজ করি, কিন্তু ডেলিভারি দিই পুরো টিমের মতো — ডিজাইন, কোড, ডাটাবেস, ট্র্যাকিং আর লঞ্চ, শুরু থেকে শেষ পর্যন্ত। কোনো পেজ বিল্ডার বা ভারী টেমপ্লেট নয়, শুধু দ্রুত ও কাস্টম সফটওয়্যার।",
+    },
+    statLabels: ["সম্পন্ন প্রজেক্ট", "চলমান প্রজেক্ট", "তৈরি করা ওয়েবসাইট", "পেশাদার অভিজ্ঞতা"],
+    contact: {
+      availability: "নতুন প্রজেক্টের জন্য প্রস্তুত",
+      cardTitle: "একসাথে কাজ করতে চান?",
+      cardText: "ওয়েব ডেভেলপমেন্ট, ই-কমার্স, Meta Ads ও ব্র্যান্ডিংয়ের জন্য এখন নতুন ক্লায়েন্ট নিচ্ছি। কী বানাতে চান জানান — চলুন অসাধারণ কিছু করি।",
+      buttonLabel: "প্রজেক্ট শুরু করুন →",
+    },
+  },
   hero: {
     eyebrow: "Dhaka, Bangladesh · Personal Studio",
     firstName: "Ibrahim",
@@ -110,8 +143,28 @@ export const fetchSiteContent = async (): Promise<SiteContent> => {
 
 let cache: Promise<SiteContent> | null = null;
 
-/** Site copy for public pages. Renders defaults first, then the saved content. */
+const BN_CONTACT_LABELS: Record<string, string> = { Email: "ইমেইল", Location: "ঠিকানা" };
+
+/** Applies the Bangla copy over the shared content. */
+const toBangla = (c: SiteContent): SiteContent => ({
+  ...c,
+  hero: c.bn.hero,
+  about: c.bn.about,
+  stats: c.stats.map((s, i) => ({
+    ...s,
+    label: c.bn.statLabels[i] || s.label,
+    suffix: s.suffix.replace(/years?/i, "বছর"),
+  })),
+  contact: {
+    ...c.contact,
+    ...c.bn.contact,
+    items: c.contact.items.map((it) => ({ ...it, label: BN_CONTACT_LABELS[it.label] ?? it.label })),
+  },
+});
+
+/** Site copy for public pages, in the page's language. Renders defaults first, then the saved content. */
 export const useSiteContent = () => {
+  const bn = langOf(useLocation().pathname) === "bn";
   const [content, setContent] = useState<SiteContent>(DEFAULT_CONTENT);
   useEffect(() => {
     let alive = true;
@@ -121,7 +174,7 @@ export const useSiteContent = () => {
       alive = false;
     };
   }, []);
-  return content;
+  return bn ? toBangla(content) : content;
 };
 
 export const saveSection = async <K extends SectionKey>(key: K, value: SiteContent[K]) => {

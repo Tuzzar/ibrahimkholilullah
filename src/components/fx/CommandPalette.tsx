@@ -5,6 +5,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { openHireModal } from "@/components/HireModal";
 import { caseStudies } from "@/data/caseStudies";
 import { EMAIL, LINKEDIN } from "@/lib/links";
+import { useI18n } from "@/i18n";
 
 const OPEN_EVENT = "open-command-palette";
 export const openCommandPalette = () => window.dispatchEvent(new Event(OPEN_EVENT));
@@ -12,17 +13,19 @@ export const openCommandPalette = () => window.dispatchEvent(new Event(OPEN_EVEN
 const WHATSAPP = "https://wa.me/8801758891503";
 
 const pages = [
-  { label: "Home", to: "/", icon: Home },
-  { label: "About", to: "/about", icon: User },
-  { label: "Services", to: "/services", icon: Layers },
-  { label: "Projects", to: "/projects", icon: Briefcase },
-  { label: "Blog", to: "/blog", icon: BookOpen },
-];
+  { key: "home", to: "/", icon: Home },
+  { key: "about", to: "/about", icon: User },
+  { key: "services", to: "/services", icon: Layers },
+  { key: "projects", to: "/projects", icon: Briefcase },
+  { key: "blog", to: "/blog", icon: BookOpen },
+] as const;
 
 /** ⌘K / Ctrl+K quick navigation — a small nod to the editors developers live in. */
 const CommandPalette = () => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const { t, to } = useI18n();
+  const l = t.palette;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -49,36 +52,36 @@ const CommandPalette = () => {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Where do you want to go?" />
+      <CommandInput placeholder={l.placeholder} />
       <CommandList data-lenis-prevent className="max-h-[380px]">
-        <CommandEmpty>Nothing found.</CommandEmpty>
-        <CommandGroup heading="Pages">
+        <CommandEmpty>{l.empty}</CommandEmpty>
+        <CommandGroup heading={l.pages}>
           {pages.map((p) => (
-            <CommandItem key={p.to} className={item} onSelect={() => run(() => navigate(p.to))}>
-              <p.icon className="text-txf" /> {p.label}
+            <CommandItem key={p.to} className={item} onSelect={() => run(() => navigate(to(p.to)))}>
+              <p.icon className="text-txf" /> {t.nav[p.key]}
             </CommandItem>
           ))}
         </CommandGroup>
-        <CommandGroup heading="Case studies">
+        <CommandGroup heading={l.cases}>
           {caseStudies.map((c) => (
-            <CommandItem key={c.slug} value={`case study ${c.title} ${c.category}`} className={item} onSelect={() => run(() => navigate(`/projects/${c.slug}`))}>
+            <CommandItem key={c.slug} value={`case study ${c.title} ${c.category}`} className={item} onSelect={() => run(() => navigate(to(`/projects/${c.slug}`)))}>
               <FileText className="text-txf" /> {c.title}
-              <CommandShortcut>{c.category}</CommandShortcut>
+              <CommandShortcut>{t.categories[c.category] ?? c.category}</CommandShortcut>
             </CommandItem>
           ))}
         </CommandGroup>
-        <CommandGroup heading="Get in touch">
-          <CommandItem className={item} onSelect={() => run(() => (window.location.href = "/#estimate"))}>
-            <Layers className="text-gold" /> Estimate my project
+        <CommandGroup heading={l.touch}>
+          <CommandItem className={item} onSelect={() => run(() => (window.location.href = to("/#estimate")))}>
+            <Layers className="text-gold" /> {l.estimate}
           </CommandItem>
           <CommandItem className={item} onSelect={() => run(openHireModal)}>
-            <Sparkles className="text-gold" /> Start a project
+            <Sparkles className="text-gold" /> {l.start}
           </CommandItem>
           <CommandItem className={item} onSelect={() => run(() => window.open(WHATSAPP, "_blank", "noopener"))}>
-            <MessageCircle className="text-txf" /> Chat on WhatsApp <ArrowUpRight className="ml-auto !w-4 !h-4 text-txf" />
+            <MessageCircle className="text-txf" /> {l.whatsapp} <ArrowUpRight className="ml-auto !w-4 !h-4 text-txf" />
           </CommandItem>
           <CommandItem className={item} onSelect={() => run(() => (window.location.href = `mailto:${EMAIL}`))}>
-            <Mail className="text-txf" /> Send an email
+            <Mail className="text-txf" /> {l.email}
           </CommandItem>
           <CommandItem className={item} onSelect={() => run(() => window.open(LINKEDIN, "_blank", "noopener"))}>
             <User className="text-txf" /> LinkedIn <ArrowUpRight className="ml-auto !w-4 !h-4 text-txf" />

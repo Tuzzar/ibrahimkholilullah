@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { usePublishedProjects } from "@/lib/projects";
@@ -9,6 +8,7 @@ import CountUp from "@/components/CountUp";
 import Marquee from "@/components/Marquee";
 import { openHireModal } from "@/components/HireModal";
 import { useSiteContent } from "@/lib/siteContent";
+import { Seo, useI18n } from "@/i18n";
 import SiteFooter from "@/components/SiteFooter";
 import { caseStudyPathFor } from "@/data/caseStudies";
 import SiteNav from "@/components/SiteNav";
@@ -84,6 +84,8 @@ const Fade = ({ children, className = "" }: { children: React.ReactNode; classNa
 
 const Index = () => {
   const content = useSiteContent();
+  const { t, to, dateLocale } = useI18n();
+  const h = t.home;
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -114,34 +116,9 @@ const Index = () => {
   }, []);
 
 
-  const services = [
-    { n: "01", name: "Custom Web Development", desc: "Websites and web apps coded from scratch with React, Next.js, Vite and Node.js — no page builders, no templates." },
-    { n: "02", name: "UI/UX Design", desc: "Interfaces designed around your customers — clear, fast to use and unmistakably your brand." },
-    { n: "03", name: "E-Commerce & Order Systems", desc: "Custom online stores with smart order management, vendor management and checkout built for Bangladesh." },
-    { n: "04", name: "Advanced Admin Dashboards", desc: "Your own control panel to manage products, orders, content, users and reports — without touching code." },
-    { n: "05", name: "Server-side Tracking", desc: "Meta Conversions API and server-side analytics that keep tracking accurate when browsers block pixels." },
-    { n: "06", name: "Meta Ads & Growth", desc: "Facebook and Instagram campaigns powered by clean tracking data — built to convert and scale." },
-  ];
-
-  const process = [
-    { n: "01", t: "Discover", d: "Understanding your brand, goals, and audience before a single pixel is placed." },
-    { n: "02", t: "Design", d: "Crafting a visual direction that feels intentional, premium, and uniquely yours." },
-    { n: "03", t: "Deliver", d: "Clean handoff — live, tested, and ready to represent you online." },
-    { n: "04", t: "Grow", d: "Ongoing support — ads, content, and strategy to keep momentum going." },
-  ];
-
-  const tags = ["React", "Next.js", "Node.js", "UI/UX Design", "Admin Dashboards", "E-Commerce", "Server-side Tracking", "Meta Ads"];
-
   return (
     <div className="min-h-screen bg-background text-tx font-body">
-      <Helmet>
-        <title>Ibrahim Kholilullah — Web Developer & UI/UX Designer, Dhaka</title>
-        <meta name="description" content="Ibrahim Kholilullah (Khalilullah) — custom web developer & UI/UX designer in Dhaka. Websites, web apps, admin dashboards and e-commerce built with React & Next.js." />
-        <link rel="canonical" href="https://ibrahimkholilullah.com/" />
-        <meta property="og:url" content="https://ibrahimkholilullah.com/" />
-        <meta property="og:title" content="Ibrahim Kholilullah — Custom Web Developer & UI/UX Designer" />
-        <meta property="og:description" content="Custom websites, web apps, admin dashboards and e-commerce systems — built with React, Next.js and Node.js." />
-      </Helmet>
+      <Seo title={h.title} description={h.description} path="/" ogTitle={h.ogTitle} ogDescription={h.ogDescription} />
       {/* Film grain texture overlay */}
       <div className="film-grain" aria-hidden />
       <SiteNav />
@@ -234,7 +211,7 @@ const Index = () => {
 
         <div className="hidden md:flex absolute left-11 bottom-12 flex-col items-center gap-2">
           <span className="text-[10.5px] tracking-[3px] uppercase text-txf [writing-mode:vertical-rl]">
-            Scroll
+            {t.common.scroll}
           </span>
           <div
             className="w-px h-[60px] animate-scroll-line"
@@ -268,7 +245,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-10 border-b border-border">
         <Fade>
           <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf shrink-0"><Scramble text="Trusted by" /></p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf shrink-0"><Scramble text={h.trustedBy} /></p>
             <ul className="flex flex-wrap items-center gap-x-10 gap-y-4 list-none">
               {clients.map((c) => (
                 <li key={c.id}>
@@ -291,7 +268,7 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="about">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="About" /></p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text={h.about} /></p>
             <div>
               <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
                 {about.heading}<br />
@@ -304,12 +281,12 @@ const Index = () => {
                 {about.p2}
               </p>
               <div className="flex flex-wrap gap-2 mt-8">
-                {tags.map((t) => (
+                {h.tags.map((tag) => (
                   <span
-                    key={t}
+                    key={tag}
                     className="px-3 py-1.5 border border-border text-[11.5px] tracking-[1.5px] uppercase text-txm rounded-full hover:border-[hsl(var(--goldm))] hover:text-gold transition-all"
                   >
-                    {t}
+                    {tag}
                   </span>
                 ))}
               </div>
@@ -320,16 +297,7 @@ const Index = () => {
 
       {/* MARQUEE STRIP */}
       <Marquee
-        items={[
-          "Web Design",
-          "E-Commerce",
-          "Brand Identity",
-          "Meta Ads",
-          "Photography",
-          "Next.js",
-          "UI/UX Design",
-          "Landing Pages",
-        ]}
+        items={h.marquee}
       />
 
       {/* FEATURED PROJECTS SHOWCASE */}
@@ -348,14 +316,14 @@ const Index = () => {
                 <div className="max-w-2xl">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="w-2 h-2 rounded-full bg-gold inline-block animate-pulse" />
-                    <p className="text-[11.5px] tracking-[3px] uppercase text-txf"><Scramble text="Selected Work · 2022–2026" /></p>
+                    <p className="text-[11.5px] tracking-[3px] uppercase text-txf"><Scramble text={h.work} /></p>
                   </div>
                   <h2 className="font-serif-display font-light leading-[1.05]" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)" }}>
-                    Crafted for <em className="italic text-gold">real results.</em>
+                    {h.workTitle} <em className="italic text-gold">{h.workAccent}</em>
                   </h2>
                 </div>
                 <p className="text-[13.5px] text-txm leading-[1.8] max-w-sm md:text-right">
-                  Live client projects — coded from scratch.<span className="hidden md:inline"> Scroll to browse, hover a screen to see the full page.</span><span className="md:hidden"> Swipe to browse.</span>
+                  {h.workIntro}<span className="hidden md:inline">{h.workHintDesktop}</span><span className="md:hidden">{h.workHintMobile}</span>
                 </p>
               </div>
             }
@@ -367,14 +335,14 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="services">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Services" /></p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text={h.servicesLabel} /></p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-              What I<br />
-              <em className="italic text-gold">bring to the table.</em>
+              {h.servicesTitle}<br />
+              <em className="italic text-gold">{h.servicesAccent}</em>
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 mt-12 border-t border-l border-brs">
-            {services.map((s) => (
+            {h.services.map((s) => (
               <div
                 key={s.n}
                 data-spotlight className="p-7 border-b border-r border-brs hover:bg-bgh transition-colors"
@@ -392,10 +360,10 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="stack">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 mb-12">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Stack" /></p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text={h.stackLabel} /></p>
             <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-              The tools behind<br />
-              <em className="italic text-gold">every build.</em>
+              {h.stackTitle}<br />
+              <em className="italic text-gold">{h.stackAccent}</em>
             </h2>
           </div>
           <Stack />
@@ -406,14 +374,14 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border scroll-mt-20" id="estimate">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16 mb-12">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Estimate" /></p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text={h.estimateLabel} /></p>
             <div>
               <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-                Plan your project<br />
-                <em className="italic text-gold">in thirty seconds.</em>
+                {h.estimateTitle}<br />
+                <em className="italic text-gold">{h.estimateAccent}</em>
               </h2>
               <p className="text-[14px] text-txm leading-[1.8] mt-4 max-w-lg">
-                Pick what you need and see a rough timeline instantly — then send the brief straight to my WhatsApp.
+                {h.estimateIntro}
               </p>
             </div>
           </div>
@@ -425,17 +393,17 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="process">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Process" /></p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text={h.processLabel} /></p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-              How I<br />
-              <em className="italic text-gold">work with you.</em>
+              {h.processTitle}<br />
+              <em className="italic text-gold">{h.processAccent}</em>
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 mt-10 border-t border-border">
-            {process.map((p, i) => (
+            {h.process.map((p, i) => (
               <div
                 key={p.n}
-                className={`py-8 px-7 sm:px-8 lg:px-12 ${i < process.length - 1 ? "md:border-r border-border" : ""} ${i % 2 === 0 ? "sm:border-r md:border-r" : ""}`}
+                className={`py-8 px-7 sm:px-8 lg:px-12 ${i < h.process.length - 1 ? "md:border-r border-border" : ""} ${i % 2 === 0 ? "sm:border-r md:border-r" : ""}`}
               >
                 <div className="font-serif-display text-4xl font-light text-txf leading-none mb-4">
                   {p.n}
@@ -453,22 +421,22 @@ const Index = () => {
         <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="testimonials">
           <Fade>
             <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-              <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Testimonials" /></p>
+              <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text={h.testimonialsLabel} /></p>
               <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-                What clients<br />
-                <em className="italic text-gold">say about the work.</em>
+                {h.testimonialsTitle}<br />
+                <em className="italic text-gold">{h.testimonialsAccent}</em>
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px mt-12 border border-border bg-border">
-              {visibleTestimonials.map((t) => (
-                <figure key={t.name + t.quote.slice(0, 12)} data-spotlight className="relative flex flex-col bg-background p-8 md:p-10">
+              {visibleTestimonials.map((r) => (
+                <figure key={r.name + r.quote.slice(0, 12)} data-spotlight className="relative flex flex-col bg-background p-8 md:p-10">
                   <span aria-hidden className="font-serif-display text-6xl leading-none text-gold/60 mb-4">“</span>
                   <blockquote className="font-serif-display text-xl md:text-[1.35rem] font-medium text-tx leading-[1.55] flex-1">
-                    {t.quote}
+                    {r.quote}
                   </blockquote>
                   <figcaption className="mt-8 pt-6 border-t border-border">
-                    <p className="text-[13px] text-tx">{t.name}</p>
-                    <p className="text-[11.5px] tracking-[2px] uppercase text-txf mt-1">{t.role}</p>
+                    <p className="text-[13px] text-tx">{r.name}</p>
+                    <p className="text-[11.5px] tracking-[2px] uppercase text-txf mt-1">{r.role}</p>
                   </figcaption>
                 </figure>
               ))}
@@ -488,15 +456,14 @@ const Index = () => {
         </div>
         <Fade>
           <div className="relative grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="My Agency" /></p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text={h.agencyLabel} /></p>
             <div className="max-w-2xl">
               <h2 className="font-serif-display font-light leading-[1.06] mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-                Need a full team?<br />
-                <em className="italic text-gold">Meet NexNish.</em>
+                {h.agencyTitle}<br />
+                <em className="italic text-gold">{h.agencyAccent}</em>
               </h2>
               <p className="text-[14px] text-txm leading-[1.9] max-w-[560px]">
-                For bigger projects I run <strong className="text-tx font-normal">NexNish</strong> — an agency for digital
-                products, services and tools. Same standards, more hands on deck.
+                {h.agencyBefore}<strong className="text-tx font-normal">NexNish</strong>{h.agencyAfter}
               </p>
               <a
                 href={NEXNISH}
@@ -504,7 +471,7 @@ const Index = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 mt-8 px-6 py-3 border border-[hsl(var(--gold))] text-[11.5px] tracking-[2.5px] uppercase font-semibold text-gold hover:bg-[hsl(var(--gold))] hover:text-background transition-all group"
               >
-                <span>Visit nexnish.com</span>
+                <span>{h.agencyCta}</span>
                 <span aria-hidden className="group-hover:translate-x-1 transition-transform">↗</span>
               </a>
             </div>
@@ -517,16 +484,16 @@ const Index = () => {
         <Fade>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-3"><Scramble text="Journal & Insights" /></p>
+              <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-3"><Scramble text={h.blogLabel} /></p>
               <h2 className="font-serif-display font-light leading-[1.06]" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-                Latest <em className="italic text-gold">Articles.</em>
+                {h.blogTitle} <em className="italic text-gold">{h.blogAccent}</em>
               </h2>
             </div>
             <Link
-              to="/blog"
+              to={to("/blog")}
               className="inline-flex items-center gap-2 text-[11.5px] tracking-[2px] uppercase font-semibold text-gold hover:opacity-75 transition-opacity"
             >
-              See all articles →
+              {h.blogAll}
             </Link>
           </div>
 
@@ -534,13 +501,13 @@ const Index = () => {
             {recentPosts.map((post) => (
               <Link
                 key={post.slug}
-                to={`/blog/${post.slug}`}
+                to={to(`/blog/${post.slug}`)}
                 data-spotlight className="group flex flex-col p-7 md:p-8 bg-background hover:bg-bgh transition-colors"
               >
                 <p className="text-[10.5px] tracking-[2.5px] uppercase text-txf mb-3">
                   {post.published_at
-                    ? new Date(post.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
-                    : "Article"}
+                    ? new Date(post.published_at).toLocaleDateString(dateLocale, { day: "numeric", month: "short", year: "numeric" })
+                    : h.article}
                 </p>
                 <h3 className="font-serif-display text-xl font-medium text-tx leading-[1.3] mb-3 group-hover:text-gold transition-colors">
                   {post.title}
@@ -549,7 +516,7 @@ const Index = () => {
                   {post.excerpt}
                 </p>
                 <span className="mt-6 text-[11.5px] tracking-[2px] uppercase text-gold font-medium">
-                  Read Article →
+                  {h.readArticle}
                 </span>
               </Link>
             ))}
@@ -557,10 +524,10 @@ const Index = () => {
 
           <div className="mt-10 text-center md:hidden">
             <Link
-              to="/blog"
+              to={to("/blog")}
               className="inline-block px-6 py-3 border border-[hsl(var(--gold))] text-[11.5px] tracking-[2px] uppercase font-semibold text-gold"
             >
-              See all articles →
+              {h.blogAll}
             </Link>
           </div>
         </Fade>
@@ -570,10 +537,10 @@ const Index = () => {
       <section className="px-6 md:px-12 py-20 md:py-24 border-b border-border" id="contact">
         <Fade>
           <div className="grid md:grid-cols-[190px_1fr] gap-6 md:gap-16">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text="Contact" /></p>
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf pt-1"><Scramble text={h.contactLabel} /></p>
             <h2 className="font-serif-display font-light leading-[1.06] mb-2" style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}>
-              Let's create<br />
-              <em className="italic text-gold">something great.</em>
+              {h.contactTitle}<br />
+              <em className="italic text-gold">{h.contactAccent}</em>
             </h2>
           </div>
 
@@ -581,7 +548,7 @@ const Index = () => {
             <div>
               {[
                 ...contact.items.map((i) => ({ l: i.label, v: i.value, h: i.href, ext: /^https?:/.test(i.href), open: false })),
-                { l: "Availability", v: contact.availability, h: "", ext: false, open: true },
+                { l: h.availability, v: contact.availability, h: "", ext: false, open: true },
               ].map((c) => (
                 c.h ? (
                   <a

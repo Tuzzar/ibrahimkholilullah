@@ -5,14 +5,15 @@ import { NavSocialButtons } from "@/components/NavSocialButtons";
 import { openHireModal } from "@/components/HireModal";
 import { openCommandPalette } from "@/components/fx/CommandPalette";
 import { EMAIL, FACEBOOK, INSTAGRAM, LINKEDIN } from "@/lib/links";
+import { stripLang, useI18n } from "@/i18n";
 
 const LINKS = [
-  { l: "Home", h: "/" },
-  { l: "About", h: "/about" },
-  { l: "Services", h: "/services" },
-  { l: "Projects", h: "/projects" },
-  { l: "Blog", h: "/blog" },
-];
+  { key: "home", h: "/" },
+  { key: "about", h: "/about" },
+  { key: "services", h: "/services" },
+  { key: "projects", h: "/projects" },
+  { key: "blog", h: "/blog" },
+] as const;
 
 /** Below this scroll position the header is always shown and fully transparent. */
 const TOP_ZONE = 40;
@@ -22,7 +23,9 @@ const HIDE_AFTER = 160;
 const DELTA = 6;
 
 const SiteNav = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { t, to, switchTo } = useI18n();
+  const pathname = stripLang(location.pathname);
   const [atTop, setAtTop] = useState(true);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -125,7 +128,7 @@ const SiteNav = () => {
           }`}
         >
           <div className={`transition-all duration-500 ${atTop ? "" : "pl-1 md:pl-2"}`}>
-            <Logo to="/" size={atTop ? 44 : 34} />
+            <Logo to={to("/")} size={atTop ? 44 : 34} />
           </div>
 
           {/* Desktop links */}
@@ -142,9 +145,9 @@ const SiteNav = () => {
               style={{ left: pill.left, width: pill.width }}
             />
             {LINKS.map((i, idx) => (
-              <li key={i.l} ref={(el) => (itemRefs.current[idx] = el)}>
+              <li key={i.key} ref={(el) => (itemRefs.current[idx] = el)}>
                 <Link
-                  to={i.h}
+                  to={to(i.h)}
                   onMouseEnter={() => setHoverIdx(idx)}
                   aria-current={isActive(i.h) ? "page" : undefined}
                   className={`relative z-10 flex items-center gap-2 px-4 h-9 text-[11.5px] tracking-[2.5px] uppercase font-medium transition-colors ${
@@ -152,7 +155,7 @@ const SiteNav = () => {
                   }`}
                 >
                   {isActive(i.h) && <span aria-hidden className="w-1 h-1 rounded-full bg-[hsl(var(--gold))]" />}
-                  {i.l}
+                  {t.nav[i.key]}
                 </Link>
               </li>
             ))}
@@ -160,6 +163,14 @@ const SiteNav = () => {
 
           {/* Desktop actions */}
           <div className="hidden md:flex items-center gap-3">
+            <Link
+              to={switchTo}
+              title={t.nav.switchLabel}
+              aria-label={t.nav.switchLabel}
+              className="inline-flex items-center h-8 px-3 rounded-full border border-border text-[12px] text-txm hover:text-gold hover:border-[hsl(var(--gold))] transition-colors"
+            >
+              {t.nav.switchTo}
+            </Link>
             <button
               type="button"
               onClick={openCommandPalette}
@@ -180,7 +191,7 @@ const SiteNav = () => {
                 <span className="absolute inset-0 rounded-full bg-emerald-700 animate-ping opacity-60" />
                 <span className="relative w-2 h-2 rounded-full bg-emerald-700" />
               </span>
-              <span className="relative">Hire Me</span>
+              <span className="relative">{t.nav.hire}</span>
               <span aria-hidden className="relative transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
               <span aria-hidden className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
             </button>
@@ -224,12 +235,12 @@ const SiteNav = () => {
           <ul className="flex-1 list-none space-y-1">
             {LINKS.map((i, idx) => (
               <li
-                key={i.l}
+                key={i.key}
                 className={`transition-all duration-500 ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
                 style={{ transitionDelay: menuOpen ? `${100 + idx * 60}ms` : "0ms" }}
               >
                 <Link
-                  to={i.h}
+                  to={to(i.h)}
                   tabIndex={menuOpen ? 0 : -1}
                   onClick={() => setMenuOpen(false)}
                   className={`flex items-baseline gap-4 py-2 font-serif-display font-light text-[2.6rem] leading-tight ${
@@ -237,7 +248,7 @@ const SiteNav = () => {
                   }`}
                 >
                   <span className="font-body text-[11px] tracking-[2px] text-txf not-italic">0{idx + 1}</span>
-                  {i.l}
+                  {t.nav[i.key]}
                 </Link>
               </li>
             ))}
@@ -255,12 +266,15 @@ const SiteNav = () => {
               }}
               className="w-full h-14 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[12px] tracking-[2.5px] uppercase font-semibold cursor-pointer"
             >
-              Start a project ↗
+              {t.nav.startProject}
             </button>
             <div className="flex items-center justify-between">
               <a href={`mailto:${EMAIL}`} tabIndex={menuOpen ? 0 : -1} className="text-[13px] text-txm break-all">
                 {EMAIL}
               </a>
+              <Link to={switchTo} tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className="shrink-0 ml-3 inline-flex items-center h-8 px-3 rounded-full border border-border text-[12px] text-tx">
+                {t.nav.switchTo}
+              </Link>
             </div>
             <div className="flex items-center gap-5 text-[11.5px] tracking-[2px] uppercase text-txf">
               {[

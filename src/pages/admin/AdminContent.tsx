@@ -11,6 +11,7 @@ const SECTIONS: { id: SectionKey; label: string }[] = [
   { id: "stats", label: "Stats" },
   { id: "about", label: "About" },
   { id: "testimonials", label: "Testimonials" },
+  { id: "bn", label: "বাংলা" },
 ];
 
 const AdminContent = () => {
@@ -47,7 +48,7 @@ const AdminContent = () => {
     </div>
   );
 
-  const { hero, stats, about, testimonials, status } = content;
+  const { hero, stats, about, testimonials, status, bn } = content;
 
   return (
     <div>
@@ -233,6 +234,56 @@ const AdminContent = () => {
             {testimonials.length === 0 && <p className="text-[13px] text-txf text-center py-6">No testimonials yet.</p>}
           </div>
           <SaveBar k="testimonials" />
+        </Card>
+
+        {/* BANGLA */}
+        <Card>
+          <div id="bn" className="scroll-mt-32" />
+          <CardHeader title="বাংলা পেজের লেখা" hint="/bn পেজে যা দেখাবে। সংখ্যা, লিংক আর রিভিউ ইংরেজি অংশ থেকেই আসে।" />
+          <div className="grid sm:grid-cols-2 gap-4 p-5 md:p-6">
+            <Field label="নাম (প্রথম অংশ)">
+              <input className="input" value={bn.hero.firstName} onChange={(e) => set("bn", { ...bn, hero: { ...bn.hero, firstName: e.target.value } })} />
+            </Field>
+            <Field label="নাম (সোনালি অংশ)">
+              <input className="input" value={bn.hero.lastName} onChange={(e) => set("bn", { ...bn, hero: { ...bn.hero, lastName: e.target.value } })} />
+            </Field>
+            <Field label="নামের উপরের লাইন" className="sm:col-span-2">
+              <input className="input" value={bn.hero.eyebrow} onChange={(e) => set("bn", { ...bn, hero: { ...bn.hero, eyebrow: e.target.value } })} />
+            </Field>
+            <Field label="Roles" hint="নতুন লাইনের জন্য Enter চাপুন।" className="sm:col-span-2">
+              <textarea className="input" rows={2} value={bn.hero.roles} onChange={(e) => set("bn", { ...bn, hero: { ...bn.hero, roles: e.target.value } })} />
+            </Field>
+            {bn.statLabels.map((l, i) => (
+              <Field key={i} label={`Stat ${i + 1}-এর লেবেল`}>
+                <input className="input" value={l} onChange={(e) => set("bn", { ...bn, statLabels: bn.statLabels.map((x, j) => (j === i ? e.target.value : x)) })} />
+              </Field>
+            ))}
+            <Field label="About শিরোনাম">
+              <input className="input" value={bn.about.heading} onChange={(e) => set("bn", { ...bn, about: { ...bn.about, heading: e.target.value } })} />
+            </Field>
+            <Field label="About শিরোনাম (সোনালি অংশ)">
+              <input className="input" value={bn.about.headingAccent} onChange={(e) => set("bn", { ...bn, about: { ...bn.about, headingAccent: e.target.value } })} />
+            </Field>
+            <Field label="About অনুচ্ছেদ ১" className="sm:col-span-2">
+              <textarea className="input" rows={4} value={bn.about.p1} onChange={(e) => set("bn", { ...bn, about: { ...bn.about, p1: e.target.value } })} />
+            </Field>
+            <Field label="About অনুচ্ছেদ ২" className="sm:col-span-2">
+              <textarea className="input" rows={4} value={bn.about.p2} onChange={(e) => set("bn", { ...bn, about: { ...bn.about, p2: e.target.value } })} />
+            </Field>
+            <Field label="Availability">
+              <input className="input" value={bn.contact.availability} onChange={(e) => set("bn", { ...bn, contact: { ...bn.contact, availability: e.target.value } })} />
+            </Field>
+            <Field label="যোগাযোগ কার্ডের বাটন">
+              <input className="input" value={bn.contact.buttonLabel} onChange={(e) => set("bn", { ...bn, contact: { ...bn.contact, buttonLabel: e.target.value } })} />
+            </Field>
+            <Field label="যোগাযোগ কার্ডের শিরোনাম" className="sm:col-span-2">
+              <input className="input" value={bn.contact.cardTitle} onChange={(e) => set("bn", { ...bn, contact: { ...bn.contact, cardTitle: e.target.value } })} />
+            </Field>
+            <Field label="যোগাযোগ কার্ডের লেখা" className="sm:col-span-2">
+              <textarea className="input" rows={3} value={bn.contact.cardText} onChange={(e) => set("bn", { ...bn, contact: { ...bn.contact, cardText: e.target.value } })} />
+            </Field>
+          </div>
+          <SaveBar k="bn" />
         </Card>
 
         <AdvancedEditor />

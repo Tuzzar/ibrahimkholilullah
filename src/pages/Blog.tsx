@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { openHireModal } from "@/components/HireModal";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import { Seo, useI18n } from "@/i18n";
 
 interface BlogPost {
   id: string;
@@ -16,6 +15,8 @@ interface BlogPost {
 }
 
 const Blog = () => {
+  const { t, to, dateLocale } = useI18n();
+  const b = t.blog;
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -33,7 +34,7 @@ const Blog = () => {
 
   const fmtDate = (iso: string | null) => {
     if (!iso) return "";
-    return new Date(iso).toLocaleDateString("en-GB", {
+    return new Date(iso).toLocaleDateString(dateLocale, {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -42,38 +43,24 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
-      <Helmet>
-        <title>Blog — Web Development Insights | Ibrahim Kholilullah</title>
-        <meta
-          name="description"
-          content="Articles by Ibrahim Kholilullah on web design, development, Meta Ads, and growing a business online — from Dhaka, Bangladesh."
-        />
-        <link rel="canonical" href="https://ibrahimkholilullah.com/blog" />
-        <meta property="og:url" content="https://ibrahimkholilullah.com/blog" />
-        <meta property="og:title" content="Blog — Ibrahim Kholilullah" />
-        <meta
-          property="og:description"
-          content="Articles on web design, development, Meta Ads, and growing a business online."
-        />
-      </Helmet>
+      <Seo title={b.title} description={b.description} path="/blog" ogDescription={b.ogDescription} />
 
       <SiteNav />
 
       {/* HERO */}
       <section className="px-6 md:px-12 pt-40 pb-16 border-b border-border text-center">
         <p className="text-[11.5px] tracking-[4px] uppercase text-txf mb-6">
-          Dhaka, Bangladesh &nbsp;·&nbsp; Ibrahim Kholilullah
+          {b.eyebrow}
         </p>
         <h1
           className="font-serif-display font-light leading-[0.95] tracking-tight mb-6"
           style={{ fontSize: "clamp(2.8rem, 7vw, 5.5rem)" }}
         >
-          The <em className="italic text-gold">Blog</em>
+          {b.heading} <em className="italic text-gold">{b.headingAccent}</em>
         </h1>
         <div className="w-[60px] h-px bg-border mx-auto mb-7" />
         <p className="text-[13px] md:text-[14px] tracking-wide text-txm leading-[1.9] max-w-[560px] mx-auto">
-          Articles on web design, development, Meta Ads, and building a creative
-          practice in Dhaka — by Ibrahim Kholilullah (also known as Ibrahim Khalilullah).
+          {b.intro}
         </p>
       </section>
 
@@ -81,18 +68,18 @@ const Blog = () => {
       <section className="px-6 md:px-12 py-16 md:py-24 max-w-6xl mx-auto">
         {loading ? (
           <p className="text-txf text-[11px] tracking-[3px] uppercase text-center py-20">
-            Loading…
+            {t.common.loading}
           </p>
         ) : posts.length === 0 ? (
           <p className="text-txf text-[11px] tracking-[3px] uppercase text-center py-20">
-            No posts yet.
+            {b.empty}
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px border border-border">
             {posts.map((post) => (
               <Link
                 key={post.id}
-                to={`/blog/${post.slug}`}
+                to={to(`/blog/${post.slug}`)}
                 className="group flex flex-col p-7 md:p-8 border-border hover:bg-bgh transition-colors"
               >
                 {post.cover_image && (
@@ -114,7 +101,7 @@ const Blog = () => {
                   {post.excerpt}
                 </p>
                 <span className="mt-5 text-[11.5px] tracking-[2px] uppercase text-gold">
-                  Read →
+                  {b.read}
                 </span>
               </Link>
             ))}

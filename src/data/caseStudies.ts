@@ -1,3 +1,5 @@
+import { caseStudiesBn } from "./caseStudies.bn";
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -217,6 +219,13 @@ export const caseStudies: CaseStudy[] = [
     results: [],
   },
 ];
+
+/** The case study with its copy in the requested language. */
+export const localizedCaseStudy = (c: CaseStudy, lang: "en" | "bn"): CaseStudy => {
+  if (lang !== "bn") return c;
+  const bn = caseStudiesBn.find((x) => x.slug === c.slug);
+  return bn ? { ...c, ...bn } : c;
+};
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 

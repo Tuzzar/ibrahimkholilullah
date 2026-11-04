@@ -1,22 +1,26 @@
-import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams } from "react-router-dom";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { openHireModal } from "@/components/HireModal";
-import { caseStudies, caseStudyBySlug } from "@/data/caseStudies";
+import { caseStudies, caseStudyBySlug, localizedCaseStudy } from "@/data/caseStudies";
+import { Seo, localize, useI18n } from "@/i18n";
 
 const SITE = "https://ibrahimkholilullah.com";
 
 const CaseStudy = () => {
   const { slug } = useParams();
-  const cs = caseStudyBySlug(slug);
-  if (!cs) return <Navigate to="/projects" replace />;
+  const { t, to, lang } = useI18n();
+  const l = t.caseStudy;
+  const found = caseStudyBySlug(slug);
+  if (!found) return <Navigate to={to("/projects")} replace />;
+  const cs = localizedCaseStudy(found, lang);
+  const category = t.categories[cs.category] ?? cs.category;
 
   const idx = caseStudies.findIndex((c) => c.slug === cs.slug);
   const next = caseStudies[(idx + 1) % caseStudies.length];
-  const url = `${SITE}/projects/${cs.slug}`;
-  const title = `${cs.title} — Case Study | Ibrahim Kholilullah`;
-  const description = `${cs.tagline} How Ibrahim Kholilullah designed and built the ${cs.title} website.`;
+  const url = `${SITE}${localize(`/projects/${cs.slug}`, lang)}`;
+  const title = `${cs.title} — ${l.seoSuffix} | ${lang === "bn" ? "ইব্রাহিম খলিলুল্লাহ" : "Ibrahim Kholilullah"}`;
+  const description = `${cs.tagline} ${l.seoHow(cs.title)}`;
   const cover = cs.cover.startsWith("http") ? cs.cover : `${SITE}${cs.cover}`;
 
   const schema = {
@@ -33,26 +37,20 @@ const CaseStudy = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
-      <Helmet>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <link rel="canonical" href={url} />
+      <Seo title={title} description={description} path={`/projects/${cs.slug}`}>
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={url} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
         <meta property="og:image" content={cover} />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
-      </Helmet>
+      </Seo>
       <SiteNav />
 
       {/* HERO */}
       <header className="px-6 md:px-12 pt-36 md:pt-44 pb-14 max-w-6xl mx-auto">
-        <Link to="/projects" className="text-[11.5px] tracking-[2.5px] uppercase text-txf hover:text-gold transition-colors">
-          ← All projects
+        <Link to={to("/projects")} className="text-[11.5px] tracking-[2.5px] uppercase text-txf hover:text-gold transition-colors">
+          {l.back}
         </Link>
         <p className="text-[11.5px] tracking-[3px] uppercase text-gold mt-10 mb-5">
-          Case Study &nbsp;·&nbsp; {cs.category} &nbsp;·&nbsp; {cs.year}
+          {l.label} &nbsp;·&nbsp; {category} &nbsp;·&nbsp; {cs.year}
         </p>
         <h1 className="font-serif-display font-light leading-[0.95] tracking-tight" style={{ fontSize: "clamp(3rem, 8vw, 6.5rem)" }}>
           {cs.title}
@@ -66,19 +64,19 @@ const CaseStudy = () => {
       <section className="px-6 md:px-12 max-w-6xl mx-auto">
         <dl className="grid grid-cols-2 md:grid-cols-4 border-y border-border">
           <div className="py-6 pr-6 border-r border-border">
-            <dt className="text-[11px] tracking-[2.5px] uppercase text-txf mb-2">Client</dt>
+            <dt className="text-[11px] tracking-[2.5px] uppercase text-txf mb-2">{l.client}</dt>
             <dd className="text-[14px] text-tx">{cs.title}</dd>
           </div>
           <div className="py-6 px-6 md:border-r border-border">
-            <dt className="text-[11px] tracking-[2.5px] uppercase text-txf mb-2">Industry</dt>
-            <dd className="text-[14px] text-tx">{cs.category}</dd>
+            <dt className="text-[11px] tracking-[2.5px] uppercase text-txf mb-2">{l.industry}</dt>
+            <dd className="text-[14px] text-tx">{category}</dd>
           </div>
           <div className="py-6 pr-6 md:px-6 border-t md:border-t-0 border-r border-border">
-            <dt className="text-[11px] tracking-[2.5px] uppercase text-txf mb-2">My role</dt>
+            <dt className="text-[11px] tracking-[2.5px] uppercase text-txf mb-2">{l.role}</dt>
             <dd className="text-[14px] text-tx">{cs.role.join(", ")}</dd>
           </div>
           <div className="py-6 px-6 border-t md:border-t-0 border-border">
-            <dt className="text-[11px] tracking-[2.5px] uppercase text-txf mb-2">Live site</dt>
+            <dt className="text-[11px] tracking-[2.5px] uppercase text-txf mb-2">{l.liveSite}</dt>
             <dd>
               <a href={cs.live} target="_blank" rel="noopener noreferrer" className="text-[14px] text-gold hover:opacity-75 break-all">
                 {cs.live.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗
@@ -98,8 +96,8 @@ const CaseStudy = () => {
       {/* STORY */}
       <section className="px-6 md:px-12 pb-20 max-w-6xl mx-auto space-y-16">
         {[
-          { label: "Overview", body: cs.overview },
-          { label: "The challenge", body: cs.challenge },
+          { label: l.overview, body: cs.overview },
+          { label: l.challenge, body: cs.challenge },
         ].map((b) => (
           <div key={b.label} className="grid md:grid-cols-[190px_1fr] gap-4 md:gap-16">
             <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">{b.label}</h2>
@@ -110,7 +108,7 @@ const CaseStudy = () => {
         ))}
 
         <div className="grid md:grid-cols-[190px_1fr] gap-4 md:gap-16">
-          <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">The approach</h2>
+          <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">{l.approach}</h2>
           <ol className="space-y-5 max-w-3xl list-none">
             {cs.approach.map((a, i) => (
               <li key={a} className="flex gap-5 text-[15px] text-txm leading-[1.8]">
@@ -122,7 +120,7 @@ const CaseStudy = () => {
         </div>
 
         <div className="grid md:grid-cols-[190px_1fr] gap-4 md:gap-16">
-          <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">What was built</h2>
+          <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">{l.built}</h2>
           <div className="grid sm:grid-cols-2 gap-px bg-border border border-border max-w-3xl">
             {cs.features.map((f) => (
               <div key={f.t} data-spotlight className="bg-background p-6">
@@ -135,7 +133,7 @@ const CaseStudy = () => {
 
         {cs.results.length > 0 && (
           <div className="grid md:grid-cols-[190px_1fr] gap-4 md:gap-16">
-            <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">Results</h2>
+            <h2 className="text-[11.5px] tracking-[3px] uppercase text-txf pt-2">{l.results}</h2>
             <ul className="space-y-3 max-w-3xl list-none">
               {cs.results.map((r) => (
                 <li key={r} className="font-serif-display text-2xl text-tx">
@@ -153,19 +151,19 @@ const CaseStudy = () => {
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-end">
           <div>
             <h2 className="font-serif-display font-light italic leading-[1.1] mb-6" style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}>
-              Want a site like this<br />
-              <span className="text-gold">for your business?</span>
+              {l.ctaTitle}<br />
+              <span className="text-gold">{l.ctaAccent}</span>
             </h2>
             <button
               type="button"
               onClick={openHireModal}
               className="px-7 py-3.5 bg-[hsl(var(--gold))] text-[hsl(var(--background))] text-[11.5px] tracking-[2.5px] uppercase font-semibold hover:opacity-80 cursor-pointer"
             >
-              Start a project →
+              {l.cta}
             </button>
           </div>
-          <Link to={`/projects/${next.slug}`} className="group md:text-right">
-            <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-2">Next case study</p>
+          <Link to={to(`/projects/${next.slug}`)} className="group md:text-right">
+            <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-2">{l.next}</p>
             <p className="font-serif-display font-light text-tx group-hover:text-gold transition-colors" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}>
               {next.title} →
             </p>

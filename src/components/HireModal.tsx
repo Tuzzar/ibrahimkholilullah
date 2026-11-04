@@ -9,6 +9,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackCta } from "@/lib/analytics";
+import { useI18n } from "@/i18n";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { WhatsAppIcon, WHATSAPP_LINK } from "@/components/NavSocialButtons";
 
@@ -37,6 +38,7 @@ export const openHireModalWith = (prefill?: { message?: string }) => {
 };
 
 export const HireModalProvider = ({ children }: { children: React.ReactNode }) => {
+  const h = useI18n().t.hire;
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -76,15 +78,15 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
     const cleanMessage = message.trim();
 
     if (!cleanName) {
-      toast.error("Please enter your name");
+      toast.error(h.errName);
       return;
     }
     if (!cleanWhatsapp || cleanWhatsapp.length < 6) {
-      toast.error("Please enter a valid WhatsApp number");
+      toast.error(h.errWhatsapp);
       return;
     }
     if (!cleanMessage) {
-      toast.error("Please enter your message or project details");
+      toast.error(h.errMessage);
       return;
     }
 
@@ -102,10 +104,10 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
 
       setSubmitted(true);
       trackCta("hire_submit");
-      toast.success("Message sent successfully!");
+      toast.success(h.success);
     } catch (err: unknown) {
       const error = err as Error;
-      toast.error(error.message || "Failed to submit message. Please try again.");
+      toast.error(error.message || h.errSend);
     } finally {
       setLoading(false);
     }
@@ -134,27 +136,27 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
             <>
               <DialogHeader className="space-y-1.5 text-left">
                 <span className="text-[11.5px] tracking-[3px] uppercase text-gold font-medium">
-                  Let's Work Together
+                  {h.eyebrow}
                 </span>
                 <DialogTitle className="font-serif-display text-2xl sm:text-3xl font-light text-tx">
-                  Hire <em className="italic text-gold">Me</em>
+                  {h.title} <em className="italic text-gold">{h.accent}</em>
                 </DialogTitle>
                 <DialogDescription className="text-[13px] text-txm leading-relaxed pt-1">
-                  Fill in your details below and I will get back to you directly on WhatsApp.
+                  {h.intro}
                 </DialogDescription>
               </DialogHeader>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                 <div className="space-y-1.5">
                   <label className="block text-[11.5px] tracking-[2px] uppercase font-medium text-txf">
-                    Your Name <span className="text-gold">*</span>
+                    {h.name} <span className="text-gold">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. John Doe"
+                    placeholder={h.namePh}
                     disabled={loading}
                     className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-xs text-tx placeholder:text-txf/50 outline-none transition-colors"
                   />
@@ -162,14 +164,14 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
 
                 <div className="space-y-1.5">
                   <label className="block text-[11.5px] tracking-[2px] uppercase font-medium text-txf">
-                    WhatsApp Number <span className="text-gold">*</span>
+                    {h.whatsapp} <span className="text-gold">*</span>
                   </label>
                   <input
                     type="tel"
                     required
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
-                    placeholder="e.g. +880 1712 345678"
+                    placeholder={h.whatsappPh}
                     disabled={loading}
                     className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-xs text-tx placeholder:text-txf/50 outline-none transition-colors"
                   />
@@ -177,14 +179,14 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
 
                 <div className="space-y-1.5">
                   <label className="block text-[11.5px] tracking-[2px] uppercase font-medium text-txf">
-                    Project Details / Message <span className="text-gold">*</span>
+                    {h.message} <span className="text-gold">*</span>
                   </label>
                   <textarea
                     required
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Briefly describe your project, timeline, or requirements..."
+                    placeholder={h.messagePh}
                     disabled={loading}
                     className="w-full bg-[#161616] border border-border/80 focus:border-[hsl(var(--gold))] px-3.5 py-2.5 text-xs text-tx placeholder:text-txf/50 outline-none transition-colors resize-none leading-relaxed"
                   />
@@ -199,11 +201,11 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                     {loading ? (
                       <>
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Sending...</span>
+                        <span>{h.sending}</span>
                       </>
                     ) : (
                       <>
-                        <span>Submit Request</span>
+                        <span>{h.submit}</span>
                         <Send className="w-3.5 h-3.5" />
                       </>
                     )}
@@ -219,13 +221,13 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
 
               <div>
                 <span className="text-[11.5px] tracking-[3px] uppercase text-gold font-medium">
-                  Inquiry Received
+                  {h.received}
                 </span>
                 <h3 className="font-serif-display text-2xl font-medium text-tx mt-1">
-                  Thank You, {name || "Friend"}!
+                  {h.thanks(name)}
                 </h3>
                 <p className="text-[13px] text-txm leading-relaxed mt-2 max-w-xs mx-auto">
-                  Your message has been delivered. I will reach out to your WhatsApp (<span className="text-tx font-mono">{whatsapp}</span>) as soon as possible.
+                  {h.delivered} <span className="text-tx font-mono">{whatsapp}</span>
                 </p>
               </div>
 
@@ -237,14 +239,14 @@ export const HireModalProvider = ({ children }: { children: React.ReactNode }) =
                   className="py-2.5 px-4 border border-[hsl(var(--gold))] bg-[hsl(var(--gold))] text-background hover:bg-transparent hover:text-gold text-[11.5px] tracking-[2px] uppercase font-semibold transition-all flex items-center justify-center gap-2"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5" />
-                  <span>Chat on WhatsApp Now</span>
+                  <span>{h.chatNow}</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => handleOpenChange(false)}
                   className="py-2.5 px-4 border border-border text-txm hover:text-tx hover:border-txm text-[11.5px] tracking-[2px] uppercase font-semibold transition-all"
                 >
-                  Close
+                  {h.close}
                 </button>
               </div>
             </div>

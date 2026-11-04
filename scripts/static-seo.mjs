@@ -86,6 +86,55 @@ const STATIC_PAGES = [
   },
 ];
 
+/** Bangla versions of the static pages (titles mirror src/i18n/dict.ts). */
+const BN_PAGES = [
+  {
+    route: "/bn",
+    base: "/",
+    title: "ইব্রাহিম খলিলুল্লাহ — ঢাকার ওয়েব ডেভেলপার ও UI/UX ডিজাইনার",
+    description: "ইব্রাহিম খলিলুল্লাহ (Ibrahim Kholilullah) — ঢাকার কাস্টম ওয়েব ডেভেলপার ও UI/UX ডিজাইনার। React ও Next.js দিয়ে ওয়েবসাইট, ওয়েব অ্যাপ, অ্যাডমিন ড্যাশবোর্ড ও ই-কমার্স তৈরি করি।",
+    heading: "ইব্রাহিম খলিলুল্লাহ — ঢাকার ওয়েব ডেভেলপার ও UI/UX ডিজাইনার",
+    freq: "weekly",
+    pri: "0.9",
+  },
+  {
+    route: "/bn/about",
+    base: "/about",
+    title: "ইব্রাহিম খলিলুল্লাহ সম্পর্কে — ঢাকার ওয়েব ডেভেলপার",
+    description: "ইব্রাহিম খলিলুল্লাহ ঢাকার একজন ওয়েব ডিজাইনার ও ডেভেলপার। ৬ বছরের বেশি সময় ধরে ব্যবসার জন্য ওয়েবসাইট তৈরি করছেন।",
+    heading: "ইব্রাহিম খলিলুল্লাহ সম্পর্কে",
+    freq: "monthly",
+    pri: "0.7",
+  },
+  {
+    route: "/bn/projects",
+    base: "/projects",
+    title: "প্রজেক্ট ও কেস স্টাডি — ইব্রাহিম খলিলুল্লাহ",
+    description: "ইব্রাহিম খলিলুল্লাহর ডিজাইন ও ডেভেলপ করা কাস্টম ওয়েবসাইট, ই-কমার্স স্টোর ও ওয়েব অ্যাপ — নির্বাচিত কাজের কেস স্টাডিসহ।",
+    heading: "ইব্রাহিম খলিলুল্লাহর প্রজেক্ট",
+    freq: "weekly",
+    pri: "0.8",
+  },
+  {
+    route: "/bn/services",
+    base: "/services",
+    title: "সার্ভিস — কাস্টম ওয়েব ডেভেলপমেন্ট | ইব্রাহিম খলিলুল্লাহ",
+    description: "ইব্রাহিম খলিলুল্লাহর কাস্টম ওয়েবসাইট, ওয়েব অ্যাপ, অ্যাডমিন ড্যাশবোর্ড, ই-কমার্স সিস্টেম ও সার্ভার-সাইড ট্র্যাকিং সার্ভিস — ঢাকা থেকে।",
+    heading: "ইব্রাহিম খলিলুল্লাহর ওয়েব ডেভেলপমেন্ট সার্ভিস",
+    freq: "monthly",
+    pri: "0.8",
+  },
+  {
+    route: "/bn/blog",
+    base: "/blog",
+    title: "ব্লগ — ওয়েব ডেভেলপমেন্ট নিয়ে লেখা | ইব্রাহিম খলিলুল্লাহ",
+    description: "ওয়েব ডিজাইন, ডেভেলপমেন্ট, Meta Ads আর অনলাইনে ব্যবসা বড় করা নিয়ে ইব্রাহিম খলিলুল্লাহর লেখা — ঢাকা থেকে।",
+    heading: "ইব্রাহিম খলিলুল্লাহর ব্লগ",
+    freq: "weekly",
+    pri: "0.8",
+  },
+];
+
 const esc = (s = "") =>
   String(s)
     .replace(/&/g, "&amp;")
@@ -153,6 +202,15 @@ function renderPage(template, page, navLinks) {
   html = setTag(html, 'property="og:description"', "content", page.ogDescription ?? page.description);
   if (page.ogType) html = setTag(html, 'property="og:type"', "content", page.ogType);
 
+  // Language: <html lang> and hreflang alternates (blog posts exist once, so they have none).
+  if (page.route.startsWith("/bn")) html = html.replace(/<html lang="[^"]*"/, '<html lang="bn"');
+  const base = page.base ?? (page.route.startsWith("/blog/") ? null : page.route);
+  if (base) {
+    const bnPath = base === "/" ? "/bn" : `/bn${base}`;
+    const alt = (lang, p) => `<link rel="alternate" hreflang="${lang}" data-rh="true" href="${SITE_URL}${p}" />`;
+    html = html.replace("</head>", `${alt("en", base)}${alt("bn", bnPath)}${alt("x-default", base)}</head>`);
+  }
+
   const links = navLinks
     .map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`)
     .join("");
@@ -184,6 +242,22 @@ async function main() {
     })
   );
 
+  const caseBnSrc = fs.readFileSync(path.resolve(__dirname, "../src/data/caseStudies.bn.ts"), "utf8");
+  const titleOf = Object.fromEntries(casePages.map((c) => [c.route, c.title.split(" — ")[0]]));
+  const caseBnPages = [...caseBnSrc.matchAll(/slug: "([^"]+)",\s*tagline: "([^"]+)"/g)].map(([, slug, tagline]) => {
+    const title = titleOf[`/projects/${slug}`] ?? slug;
+    return {
+      route: `/bn/projects/${slug}`,
+      base: `/projects/${slug}`,
+      title: `${title} — কেস স্টাডি | ইব্রাহিম খলিলুল্লাহ`,
+      description: `${tagline} ইব্রাহিম খলিলুল্লাহ যেভাবে ${title}-এর ওয়েবসাইট ডিজাইন ও তৈরি করেছেন।`,
+      heading: `${title} — কেস স্টাডি`,
+      ogType: "article",
+      freq: "monthly",
+      pri: "0.6",
+    };
+  });
+
   const postPages = posts.map((p) => ({
     route: `/blog/${p.slug}`,
     title: /ibrahim|ইব্রাহিম/i.test(p.title) ? p.title : `${p.title} | Ibrahim Kholilullah`,
@@ -197,6 +271,7 @@ async function main() {
 
   const navLinks = [
     { href: "/", label: "Home — Ibrahim Kholilullah" },
+    { href: "/bn", label: "বাংলা — ইব্রাহিম খলিলুল্লাহ" },
     { href: "/about", label: "About Ibrahim Kholilullah" },
     { href: "/services", label: "Services" },
     { href: "/projects", label: "Projects" },
@@ -210,7 +285,8 @@ async function main() {
     { href: "https://www.pinterest.com/ibrahimkholilullahofficial/", label: "Pinterest" },
   ];
 
-  for (const page of [...STATIC_PAGES, ...casePages, ...postPages]) {
+  const allPages = [...STATIC_PAGES, ...casePages, ...BN_PAGES, ...caseBnPages, ...postPages];
+  for (const page of allPages) {
     const outDir = page.route === "/" ? DIST : path.join(DIST, page.route);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, "index.html"), renderPage(template, page, navLinks), "utf8");
@@ -220,7 +296,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...STATIC_PAGES, ...casePages, ...postPages]
+${allPages
   .map(
     (p) => `  <url>
     <loc>${SITE_URL}${p.route}</loc>
@@ -232,7 +308,7 @@ ${[...STATIC_PAGES, ...casePages, ...postPages]
   .join("\n")}
 </urlset>\n`;
   fs.writeFileSync(path.join(DIST, "sitemap.xml"), xml, "utf8");
-  console.log(`  🗺️  sitemap.xml: ${STATIC_PAGES.length + casePages.length + postPages.length} URLs\n`);
+  console.log(`  🗺️  sitemap.xml: ${allPages.length} URLs\n`);
 }
 
 main().catch((err) => {

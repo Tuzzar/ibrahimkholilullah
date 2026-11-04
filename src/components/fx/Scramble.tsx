@@ -9,7 +9,9 @@ const Scramble = ({ text, duration = 700 }: { text: string; duration?: number })
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setOut(text);
+    // Random Latin glyphs would break Bangla conjuncts mid-animation, so Bangla just appears.
+    if (!el || /[\u0980-\u09FF]/.test(text) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const io = new IntersectionObserver(
       ([entry]) => {

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSiteContent } from "@/lib/siteContent";
+import { useI18n } from "@/i18n";
 
 const LiveTimePill = () => {
   const [now, setNow] = useState(new Date());
   const { status } = useSiteContent();
+  const { t } = useI18n();
   const building = status.visible && status.text.trim();
 
   useEffect(() => {
@@ -27,12 +29,12 @@ const LiveTimePill = () => {
       </span>
       {building && (
         <>
-          <span className="text-[10.5px] tracking-[2px] uppercase text-txf">Now building</span>
+          <span className="text-[10.5px] tracking-[2px] uppercase text-txf">{t.pill.building}</span>
           <span className="text-[12px] text-tx max-w-[220px] truncate">{status.text}</span>
           <span className="w-px h-3 bg-border" />
         </>
       )}
-      <span className="text-[10.5px] tracking-[2.5px] uppercase text-txf">Dhaka</span>
+      <span className="text-[10.5px] tracking-[2.5px] uppercase text-txf">{t.pill.dhaka}</span>
       <span className="w-px h-3 bg-border" />
       <span className="font-serif-display text-[12px] text-gold tabular-nums">{time}</span>
     </div>

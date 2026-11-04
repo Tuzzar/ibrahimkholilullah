@@ -1,35 +1,39 @@
 import { Link } from "react-router-dom";
 import { openHireModal } from "@/components/HireModal";
+import { useI18n } from "@/i18n";
 import { EMAIL, FACEBOOK, INSTAGRAM, LINKEDIN, NEXNISH, PINTEREST, THREADS } from "@/lib/links";
 
-const SiteFooter = () => (
+const SiteFooter = () => {
+  const { t, to } = useI18n();
+  const f = t.footer;
+  return (
   <>
   {/* FOOTER */}
   <footer className="px-6 md:px-12 pt-20 pb-8 border-t border-border relative overflow-hidden">
     <div className="grid md:grid-cols-[1.4fr_1fr_1fr] gap-12 md:gap-16">
       <div>
-        <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-4">Have a project in mind?</p>
+        <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-4">{f.project}</p>
         <button
           type="button"
           onClick={openHireModal}
           className="text-left font-serif-display font-light leading-[1] text-tx hover:text-gold transition-colors cursor-pointer"
           style={{ fontSize: "clamp(2.4rem, 5vw, 4.2rem)" }}
         >
-          Let's talk <em className="italic text-gold">→</em>
+          {f.talk} <em className="italic text-gold">→</em>
         </button>
         <a href={`mailto:${EMAIL}`} className="block mt-6 text-[14px] text-txm hover:text-gold transition-colors break-all">
           {EMAIL}
         </a>
       </div>
       <nav aria-label="Footer">
-        <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-5">Explore</p>
+        <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-5">{f.explore}</p>
         <ul className="space-y-3 list-none">
           {[
-            { l: "About", h: "/about" },
-            { l: "Services", h: "/services" },
-            { l: "Projects", h: "/projects" },
-            { l: "Blog", h: "/blog" },
-            { l: "NexNish Agency", h: NEXNISH, ext: true },
+            { l: t.nav.about, h: to("/about") },
+            { l: t.nav.services, h: to("/services") },
+            { l: t.nav.projects, h: to("/projects") },
+            { l: t.nav.blog, h: to("/blog") },
+            { l: f.agency, h: NEXNISH, ext: true },
           ].map((i) => (
             <li key={i.l}>
               {i.ext ? (
@@ -46,7 +50,7 @@ const SiteFooter = () => (
         </ul>
       </nav>
       <div>
-        <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-5">Follow</p>
+        <p className="text-[11.5px] tracking-[3px] uppercase text-txf mb-5">{f.follow}</p>
         <ul className="space-y-3 list-none">
           {[
             { l: "LinkedIn", h: LINKEDIN },
@@ -69,11 +73,12 @@ const SiteFooter = () => (
         © {new Date().getFullYear()} Ibrahim Kholilullah
       </span>
       <span className="text-[11.5px] tracking-[2px] uppercase text-txf">
-        Dhaka &nbsp;·&nbsp; Bangladesh
+        {f.place}
       </span>
     </div>
   </footer>
   </>
-);
+  );
+};
 
 export default SiteFooter;

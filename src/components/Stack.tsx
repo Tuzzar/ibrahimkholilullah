@@ -1,65 +1,22 @@
 import { useEffect, useState } from "react";
+import { useI18n } from "@/i18n";
 
 /** "My stack" — pick a tool to see what it's used for. Cycles on its own until touched. */
 
 const STACK = [
-  {
-    name: "Next.js",
-    mono: "N",
-    role: "Fast, SEO-friendly websites and full web apps.",
-    uses: ["Server-rendered pages that rank on Google", "API routes and server actions", "Image and performance optimisation"],
-  },
-  {
-    name: "React",
-    mono: "R",
-    role: "Interfaces that feel instant and stay easy to grow.",
-    uses: ["Reusable component systems", "Rich interactions and dashboards", "Smooth, app-like navigation"],
-  },
-  {
-    name: "Vite",
-    mono: "V",
-    role: "Lightning-quick builds for single-page apps and tools.",
-    uses: ["Tiny, fast production bundles", "Admin panels and internal tools", "Rapid prototyping"],
-  },
-  {
-    name: "Node.js",
-    mono: "JS",
-    role: "The server side — logic, integrations and automation.",
-    uses: ["Custom APIs and webhooks", "Order and vendor workflows", "Server-side tracking events"],
-  },
-  {
-    name: "Supabase · Postgres",
-    mono: "DB",
-    role: "A real database for every project — not plugins.",
-    uses: ["Secure data with row-level access rules", "Auth, roles and team permissions", "File storage and realtime updates"],
-  },
-  {
-    name: "Tailwind CSS",
-    mono: "TW",
-    role: "Pixel-precise, consistent design straight in code.",
-    uses: ["Design tokens and themes", "Responsive layouts for every screen", "Small, clean stylesheets"],
-  },
-  {
-    name: "Cloudflare",
-    mono: "CF",
-    role: "Global edge hosting — fast and secure everywhere.",
-    uses: ["Edge deployment and caching", "SSL, redirects and security headers", "Serverless functions"],
-  },
-  {
-    name: "Meta Conversions API",
-    mono: "CAPI",
-    role: "Accurate ad tracking, even when browsers block pixels.",
-    uses: ["Purchase and lead events from the server", "Deduplication with the browser pixel", "Better data for ad optimisation"],
-  },
-  {
-    name: "Figma",
-    mono: "UX",
-    role: "UI/UX design before a single line of code.",
-    uses: ["User flows and wireframes", "High-fidelity screens", "Design systems handed off to code"],
-  },
+  { name: "Next.js", mono: "N" },
+  { name: "React", mono: "R" },
+  { name: "Vite", mono: "V" },
+  { name: "Node.js", mono: "JS" },
+  { name: "Supabase · Postgres", mono: "DB" },
+  { name: "Tailwind CSS", mono: "TW" },
+  { name: "Cloudflare", mono: "CF" },
+  { name: "Meta Conversions API", mono: "CAPI" },
+  { name: "Figma", mono: "UX" },
 ];
 
 const Stack = () => {
+  const { t } = useI18n();
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
 
@@ -74,15 +31,15 @@ const Stack = () => {
     setActive(i);
   };
 
-  const s = STACK[active];
+  const s = { ...STACK[active], ...t.stack[STACK[active].name] };
 
   return (
     <div className="grid lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-16 items-start">
       <ul className="flex lg:flex-col gap-2 lg:gap-0 overflow-x-auto no-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0 list-none" role="tablist">
-        {STACK.map((t, i) => {
+        {STACK.map((tool, i) => {
           const on = i === active;
           return (
-            <li key={t.name} className="shrink-0">
+            <li key={tool.name} className="shrink-0">
               <button
                 type="button"
                 role="tab"
@@ -99,7 +56,7 @@ const Stack = () => {
                     on ? "text-gold lg:translate-x-2 italic" : "text-txm group-hover:text-tx"
                   }`}
                 >
-                  {t.name}
+                  {tool.name}
                 </span>
               </button>
             </li>
