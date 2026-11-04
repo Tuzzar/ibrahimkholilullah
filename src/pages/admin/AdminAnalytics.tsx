@@ -29,7 +29,27 @@ const formatTime = (s: number) => {
   return total % 60 ? `${m}m ${total % 60}s` : `${m}m`;
 };
 
-const dayKey = (d: Date) => d.toISOString().slice(0, 10);
+/** Calendar day in the admin's own timezone, so a 1am visit in Dhaka counts on that day. */
+const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+/** The database returns at most 1,000 rows per request, so read the range page by page. */
+const PAGE_SIZE = 1000;
+const MAX_EVENTS = 100000;
+const fetchEvents = async (since: string) => {
+  const rows: Ev[] = [];
+  for (let from = 0; from < MAX_EVENTS; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("site_events")
+      .select("*")
+      .gte("created_at", since)
+      .order("created_at", { ascending: false })
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) return { rows, error };
+    rows.push(...((data ?? []) as Ev[]));
+    if (!data || data.length < PAGE_SIZE) break;
+  }
+  return { rows, error: null };
+};
 
 const top = (items: (string | null)[], n = 6) => {
   const m = new Map<string, number>();
@@ -62,23 +82,22 @@ const AdminAnalytics = () => {
   const [needsTimeSetup, setNeedsTimeSetup] = useState(false);
 
   useEffect(() => {
+    let alive = true;
     setEvents(null);
     const since = new Date(Date.now() - days * 86400000).toISOString();
-    supabase
-      .from("site_events")
-      .select("*")
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(20000)
-      .then(({ data, error }) => {
-        if (error) {
-          setMissing(/site_events|relation|schema cache/i.test(error.message));
-          setEvents([]);
-        } else {
-          setEvents(data ?? []);
-          setNeedsTimeSetup(!!data?.length && !("seconds" in data[0]));
-        }
-      });
+    fetchEvents(since).then(({ rows, error }) => {
+      if (!alive) return;
+      if (error) {
+        setMissing(/site_events|relation|schema cache/i.test(error.message));
+        setEvents([]);
+      } else {
+        setEvents(rows);
+        setNeedsTimeSetup(!!rows.length && !("seconds" in rows[0]));
+      }
+    });
+    return () => {
+      alive = false;
+    };
   }, [days]);
 
   const s = useMemo(() => {
@@ -91,7 +110,7 @@ const AdminAnalytics = () => {
     const byDay = new Map<string, number>();
     for (let i = days - 1; i >= 0; i--) byDay.set(dayKey(new Date(Date.now() - i * 86400000)), 0);
     for (const v of views) {
-      const k = v.created_at.slice(0, 10);
+      const k = dayKey(new Date(v.created_at));
       if (byDay.has(k)) byDay.set(k, (byDay.get(k) ?? 0) + 1);
     }
     const mobile = views.filter((v) => v.device === "mobile").length;
@@ -201,7 +220,7 @@ const AdminAnalytics = () => {
                   style={{ height: `${(v / maxDay) * 100}%`, opacity: v ? 1 : 0.25 }}
                 />
                 <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-background border border-white/10 px-2 py-1 text-[11px] text-tx opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                  {new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · {v}
+                  {new Date(`${d}T00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · {v}
                 </span>
               </div>
             ))}

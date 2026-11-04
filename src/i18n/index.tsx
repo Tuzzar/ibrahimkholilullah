@@ -40,12 +40,15 @@ type SeoProps = {
   image?: string;
   /** Page exists in one language only (blog posts): canonical stays on this path, no alternates. */
   single?: boolean;
+  /** Language of the content when it differs from the URL (a Bangla post at /blog/…). */
+  contentLang?: Lang;
   children?: React.ReactNode;
 };
 
 /** Title, description, canonical, hreflang and <html lang> for a public page. */
-export const Seo = ({ title, description, path, ogTitle, ogDescription, ogType = "website", image, single, children }: SeoProps) => {
-  const { lang } = useI18n();
+export const Seo = ({ title, description, path, ogTitle, ogDescription, ogType = "website", image, single, contentLang, children }: SeoProps) => {
+  const { lang: urlLang } = useI18n();
+  const lang = contentLang ?? urlLang;
   const url = (p: string) => `${SITE}${p === "/" ? "/" : p}`;
   const self = single ? url(path) : url(localize(path, lang));
   return (

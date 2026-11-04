@@ -67,7 +67,15 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
-      <Seo title={seoTitle} description={post.excerpt} path={`/blog/${post.slug}`} ogType="article" image={post.cover_image ?? undefined} single>
+      <Seo
+        title={seoTitle}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        ogType="article"
+        image={post.cover_image ?? undefined}
+        single
+        contentLang={/[ঀ-৿]/.test(post.title) ? "bn" : undefined}
+      >
         <meta name="author" content="Ibrahim Kholilullah" />
 
         {/* Article schema — helps Google Feature Snippets */}

@@ -32,13 +32,17 @@ const AdminMessages = () => {
   }, []);
 
   const toggleRead = async (m: Msg) => {
-    await supabase.from("contact_messages").update({ read: !m.read }).eq("id", m.id);
+    const { error } = await supabase.from("contact_messages").update({ read: !m.read }).eq("id", m.id);
+    if (error) toast.error(error.message);
     load();
   };
 
   const remove = async (id: string) => {
     if (!confirm("Delete this message?")) return;
-    await supabase.from("contact_messages").delete().eq("id", id);
+    const { data, error } = await supabase.from("contact_messages").delete().eq("id", id).select("id");
+    if (error) return toast.error(error.message);
+    if (!data?.length) return toast.error("Not deleted — your account may not have permission.");
+    toast.success("Deleted");
     setOpen(null);
     load();
   };
@@ -83,11 +87,12 @@ const AdminMessages = () => {
 
       {open && (
         <div
-          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6"
+          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 sm:p-6"
           onClick={() => setOpen(null)}
         >
           <div
-            className="bg-[hsl(0_0%_7%)] border border-white/10 rounded-2xl shadow-2xl max-w-lg w-full p-8"
+            data-lenis-prevent
+            className="bg-[hsl(0_0%_7%)] border border-white/10 rounded-2xl shadow-2xl max-w-lg w-full max-h-[85dvh] overflow-y-auto overscroll-contain p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-[11px] tracking-[2px] uppercase text-gold">From</p>

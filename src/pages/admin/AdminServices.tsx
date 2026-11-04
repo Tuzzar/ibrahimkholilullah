@@ -21,14 +21,27 @@ const AdminServices = () => {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    let alive = true;
     fetchOverrides(true).then((o) => {
+      if (!alive) return;
       const d = { ...defaults(lang), ...o.services[lang] };
       setDraft(d);
       setSaved(JSON.stringify(d));
     });
+    return () => {
+      alive = false;
+    };
   }, [lang]);
 
-  const dirty = JSON.stringify(draft) !== saved;
+  // `saved` is empty until the first load finishes, which isn't an unsaved edit.
+  const dirty = !!saved && JSON.stringify(draft) !== saved;
+
+  const switchLang = (next: Lang) => {
+    if (next === lang) return;
+    if (dirty && !confirm("You have unsaved changes. Switch language and discard them?")) return;
+    setSaved("");
+    setLang(next);
+  };
 
   const save = async () => {
     setBusy(true);
@@ -58,7 +71,7 @@ const AdminServices = () => {
         description="The Services page, its FAQ, and the service cards on the homepage."
         actions={
           <>
-            <LangTabs lang={lang} onChange={setLang} />
+            <LangTabs lang={lang} onChange={switchLang} />
             <button className={btn.ghost} onClick={reset}>
               <RotateCcw size={13} /> Reset
             </button>

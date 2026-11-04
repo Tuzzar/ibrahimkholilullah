@@ -15,15 +15,26 @@ const AdminCaseStudies = () => {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    let alive = true;
     fetchOverrides(true).then((o) => {
+      if (!alive) return;
       setEdits(o.cases[lang]);
       setSaved(JSON.stringify(o.cases[lang]));
     });
+    return () => {
+      alive = false;
+    };
   }, [lang]);
 
   const base = useMemo(() => localizedCaseStudy(caseStudies.find((c) => c.slug === slug)!, lang), [slug, lang]);
   const cs: CaseStudy = { ...base, ...edits[slug] };
   const dirty = JSON.stringify(edits) !== saved;
+
+  const switchLang = (next: Lang) => {
+    if (next === lang) return;
+    if (dirty && !confirm("You have unsaved changes. Switch language and discard them?")) return;
+    setLang(next);
+  };
 
   const set = (patch: Partial<CaseStudy>) => setEdits({ ...edits, [slug]: { ...edits[slug], ...patch } });
 
@@ -53,7 +64,7 @@ const AdminCaseStudies = () => {
         description="Edit the story behind each project. Add real results whenever you have them."
         actions={
           <>
-            <LangTabs lang={lang} onChange={setLang} />
+            <LangTabs lang={lang} onChange={switchLang} />
             <button className={btn.primary} onClick={save} disabled={!dirty || busy}>
               <Save size={14} /> {busy ? "Saving…" : dirty ? "Save changes" : "Saved"}
             </button>

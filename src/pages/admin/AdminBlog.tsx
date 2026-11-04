@@ -81,45 +81,50 @@ const AdminBlog = () => {
       return;
     }
     setSaving(true);
-    if (editing.id) {
-      // Update
-      await supabase.from("blog_posts").update({
-        title: editing.title,
-        slug: editing.slug,
-        excerpt: editing.excerpt,
-        content: editing.content ?? "",
-        cover_image: editing.cover_image ?? null,
-        published: editing.published ?? false,
-      }).eq("id", editing.id);
-    } else {
-      // Insert
-      await supabase.from("blog_posts").insert({
-        title: editing.title,
-        slug: editing.slug,
-        excerpt: editing.excerpt,
-        content: editing.content ?? "",
-        cover_image: editing.cover_image ?? null,
-        published: editing.published ?? false,
-      });
-    }
+    const fields = {
+      title: editing.title,
+      slug: editing.slug,
+      excerpt: editing.excerpt,
+      content: editing.content ?? "",
+      cover_image: editing.cover_image ?? null,
+      published: editing.published ?? false,
+    };
+    const { data, error } = editing.id
+      ? await supabase.from("blog_posts").update(fields).eq("id", editing.id).select("id")
+      : await supabase.from("blog_posts").insert(fields).select("id");
     setSaving(false);
+    // Keep the editor open on failure so nothing that was typed is lost.
+    if (error) {
+      toast.error(error.code === "23505" ? "This slug is already used by another post. Change the slug and save again." : error.message);
+      return;
+    }
+    if (!data?.length) {
+      toast.error("Not saved — your account may not have permission.");
+      return;
+    }
+    toast.success("Saved");
     close();
     load();
   };
 
   const togglePublish = async (p: Post) => {
-    await supabase
+    const { data, error } = await supabase
       .from("blog_posts")
       .update({ published: !p.published })
-      .eq("id", p.id);
+      .eq("id", p.id)
+      .select("id");
+    if (error) toast.error(error.message);
+    else if (!data?.length) toast.error("Not changed — your account may not have permission.");
     load();
   };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this post? This cannot be undone.")) return;
     setDeleting(id);
-    await supabase.from("blog_posts").delete().eq("id", id);
+    const { data, error } = await supabase.from("blog_posts").delete().eq("id", id).select("id");
     setDeleting(null);
+    if (error) toast.error(error.message);
+    else if (!data?.length) toast.error("Not deleted — your account may not have permission.");
     load();
   };
 
