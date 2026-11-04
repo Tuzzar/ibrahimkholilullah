@@ -14,18 +14,25 @@
     <link rel="canonical" data-rh="true" href="https://ibrahimkholilullah.com/" />
     <meta property="og:title" data-rh="true" content="Ibrahim Kholilullah — Custom Web Developer & UI/UX Designer" />
     <meta property="og:description" data-rh="true" content="Custom websites, web apps, admin dashboards and e-commerce systems — built with React, Next.js and Node.js." />
-    <meta property="og:image" content="https://ibrahimkholilullah.com/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ibrahim Kholilullah — Custom Web Developer & UI/UX Designer in Dhaka" />
+    <meta property="og:image" data-rh="true" content="https://ibrahimkholilullah.com/og-image.png" />
+    <meta property="og:image:width" data-rh="true" content="1200" />
+    <meta property="og:image:height" data-rh="true" content="630" />
+    <meta property="og:image:alt" data-rh="true" content="Ibrahim Kholilullah — Custom Web Developer & UI/UX Designer in Dhaka" />
     <meta property="og:site_name" content="Ibrahim Kholilullah" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ibrahim Kholilullah — Custom Web Developer & UI/UX Designer" />
-    <meta name="twitter:description" content="Custom websites, web apps, admin dashboards and e-commerce systems — built with React, Next.js and Node.js." />
-    <meta name="twitter:image" content="https://ibrahimkholilullah.com/og-image.png" />
+    <meta name="twitter:title" data-rh="true" content="Ibrahim Kholilullah — Custom Web Developer & UI/UX Designer" />
+    <meta name="twitter:description" data-rh="true" content="Custom websites, web apps, admin dashboards and e-commerce systems — built with React, Next.js and Node.js." />
+    <meta name="twitter:image" data-rh="true" content="https://ibrahimkholilullah.com/og-image.png" />
 
+    <script>
+      // Hide the pre-rendered page until React takes over, so visitors don't see it flash and
+      // re-animate. Search engines and no-JS browsers still get the full HTML.
+      document.documentElement.classList.add("pre-boot");
+      setTimeout(function () { document.documentElement.classList.remove("pre-boot"); }, 4000);
+    </script>
     <style>
+      html.pre-boot #root { visibility: hidden; }
       /* Paint the dark theme before the app's CSS/JS arrive (no white flash). */
       html, body { background: #151413; color: #f1ece4; }
       /* Crawlable summary written by scripts/static-seo.mjs — readable by search

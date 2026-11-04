@@ -69,7 +69,7 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
             </h3>
 
             {/* Action row — slide up on hover */}
-            <div className="flex items-center gap-4 mt-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+            <div className="flex items-center gap-4 mt-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 transition-all duration-500">
               {project.live && (
                 <a
                   href={project.live}

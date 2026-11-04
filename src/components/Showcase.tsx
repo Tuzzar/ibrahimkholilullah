@@ -23,7 +23,7 @@ const Card = ({ p, i, total }: { p: Project; i: number; total: number }) => {
   const caseStudy = caseStudyPathFor(p.title);
   const full = FULL.has(slugOf(p.title));
   return (
-    <article className="group shrink-0 w-[84vw] sm:w-[70vw] md:w-[min(54vw,780px)] snap-center">
+    <article className="group shrink-0 w-[84vw] sm:w-[70vw] md:w-[min(54vw,780px,calc((100vh-330px)*1.6))] snap-center">
       {/* Browser frame */}
       <div data-spotlight className="rounded-2xl border border-white/[0.08] bg-[hsl(var(--bgc))] overflow-hidden shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]">
         <div className="flex items-center gap-2 px-4 h-9 border-b border-white/[0.06]">

@@ -6,6 +6,7 @@ import { dict } from "./dict";
 export type Lang = "en" | "bn";
 
 const SITE = "https://ibrahimkholilullah.com";
+const DEFAULT_IMAGE = `${SITE}/og-image.png`;
 
 export const langOf = (pathname: string): Lang => (pathname === "/bn" || pathname.startsWith("/bn/") ? "bn" : "en");
 
@@ -35,13 +36,15 @@ type SeoProps = {
   path: string;
   ogTitle?: string;
   ogDescription?: string;
+  ogType?: "website" | "article";
+  image?: string;
   /** Page exists in one language only (blog posts): canonical stays on this path, no alternates. */
   single?: boolean;
   children?: React.ReactNode;
 };
 
 /** Title, description, canonical, hreflang and <html lang> for a public page. */
-export const Seo = ({ title, description, path, ogTitle, ogDescription, single, children }: SeoProps) => {
+export const Seo = ({ title, description, path, ogTitle, ogDescription, ogType = "website", image, single, children }: SeoProps) => {
   const { lang } = useI18n();
   const url = (p: string) => `${SITE}${p === "/" ? "/" : p}`;
   const self = single ? url(path) : url(localize(path, lang));
@@ -57,7 +60,12 @@ export const Seo = ({ title, description, path, ogTitle, ogDescription, single, 
       <meta property="og:url" content={self} />
       <meta property="og:title" content={ogTitle ?? title} />
       <meta property="og:description" content={ogDescription ?? description} />
+      <meta property="og:type" content={ogType} />
+      <meta property="og:image" content={image ?? DEFAULT_IMAGE} />
       <meta property="og:locale" content={lang === "bn" ? "bn_BD" : "en_US"} />
+      <meta name="twitter:title" content={ogTitle ?? title} />
+      <meta name="twitter:description" content={ogDescription ?? description} />
+      <meta name="twitter:image" content={image ?? DEFAULT_IMAGE} />
       {children}
     </Helmet>
   );

@@ -46,9 +46,7 @@ const CaseStudy = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
-      <Seo title={title} description={description} path={`/projects/${cs.slug}`}>
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content={cover} />
+      <Seo title={title} description={description} path={`/projects/${cs.slug}`} ogType="article" image={cover}>
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Seo>
       <SiteNav />

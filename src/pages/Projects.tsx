@@ -81,7 +81,7 @@ const Projects = () => {
       </header>
 
       {/* FILTER BAR */}
-      <section className="sticky top-[68px] z-40 bg-background/95 backdrop-blur-md border-b border-border">
+      <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-6 md:px-12 py-4 flex gap-1 md:gap-2 overflow-x-auto scrollbar-none">
           {availableCategories.map((cat) => {
             const active = filter === cat;

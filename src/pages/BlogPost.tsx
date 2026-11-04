@@ -66,10 +66,8 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-background text-tx font-body">
-      <Seo title={seoTitle} description={post.excerpt} path={`/blog/${post.slug}`} single>
+      <Seo title={seoTitle} description={post.excerpt} path={`/blog/${post.slug}`} ogType="article" image={post.cover_image ?? undefined} single>
         <meta name="author" content="Ibrahim Kholilullah" />
-        <meta property="og:type" content="article" />
-        {post.cover_image && <meta property="og:image" content={post.cover_image} />}
 
         {/* Article schema — helps Google Feature Snippets */}
         <script type="application/ld+json">{JSON.stringify({
