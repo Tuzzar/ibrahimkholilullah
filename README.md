@@ -12,7 +12,7 @@ Designed and built end to end by me: UI/UX, front end, database, admin, analytic
 - **Bilingual site.** Full English and Bangla versions (`/` and `/bn/...`) with hreflang, localized routing and Bangla typography rules.
 - **Admin CMS.** Role-based admin to edit homepage copy, stats, testimonials, services, FAQs, case studies, projects and blog posts in both languages. Edits go live without a redeploy.
 - **Image uploads.** Project covers and blog images are uploaded to object storage (Supabase Storage).
-- **User management.** Admins invite users and manage roles through a server-side edge function, so the service key never reaches the browser.
+- **User management.** Admins create and remove users, reset passwords and assign roles through a server-side edge function, so the service key never reaches the browser.
 - **First-party analytics.** Cookie-free page views, unique visitors, time on page, referrers and contact clicks, shown in an admin dashboard.
 - **Lead capture.** A project estimator sends the brief to WhatsApp and also saves it to the admin inbox.
 - **SEO.** Every route is prerendered at build time with Puppeteer, with structured data (Person, Article, FAQ), canonical tags, a sitemap and Open Graph images.
